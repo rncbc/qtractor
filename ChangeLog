@@ -6,6 +6,9 @@ ChangeLog
 
 GIT HEAD
 
+- Fixed an incredible and terrible mishap when playing a loop set
+  across hash-linked audio clips. (EXPERIMENTAL)
+
 - VST3 Plug-ins: fix heap-use-after-free in DataExchange freeBlock
   lambda; fixed state-machine violations on session reload (VST3
   Host Checker plugin).

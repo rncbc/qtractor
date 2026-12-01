@@ -4,38 +4,38 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1202"/>
+        <location filename="../qtractorAudioClip.cpp" line="1175"/>
         <source>
 Audio:	%1 channels, %2 Hz</source>
         <translation>
 音频：	%1 声道，%2 Hz</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1207"/>
+        <location filename="../qtractorAudioClip.cpp" line="1180"/>
         <source> (%1 dB)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1211"/>
+        <location filename="../qtractorAudioClip.cpp" line="1184"/>
         <source> (%1 pan)</source>
         <translation> (%1 声像)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1214"/>
+        <location filename="../qtractorAudioClip.cpp" line="1187"/>
         <source>
 	(%1% time stretch)</source>
         <translation>
 	(%1% 时间拉伸)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1217"/>
+        <location filename="../qtractorAudioClip.cpp" line="1190"/>
         <source>
 	(%1 semitones pitch shift)</source>
         <translation>
 	(%1 半音 移调)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1345"/>
+        <location filename="../qtractorAudioClip.cpp" line="1318"/>
         <source>Audio file save: &quot;%1&quot;.</source>
         <translation>音频文件保存：&quot;%1&quot;。</translation>
     </message>
@@ -355,36 +355,36 @@ End:	%3	Length:	%4</source>
         <translation>%1 - 音色库 %2</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1310"/>
+        <location filename="../qtractorMidiClip.cpp" line="1313"/>
         <source>(format %1)
 MIDI:	</source>
         <translation>(格式 %1)
 MIDI：	</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1312"/>
+        <location filename="../qtractorMidiClip.cpp" line="1315"/>
         <location filename="../qtractorMidiListView.cpp" line="73"/>
         <source>Channel %1</source>
         <translation>通道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1314"/>
+        <location filename="../qtractorMidiClip.cpp" line="1317"/>
         <location filename="../qtractorMidiListView.cpp" line="67"/>
         <source>Track %1</source>
         <translation>轨道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1317"/>
+        <location filename="../qtractorMidiClip.cpp" line="1320"/>
         <source>, %1 tracks, %2 tpqn</source>
         <translation>，%1 轨道，%2 tpqn</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1324"/>
+        <location filename="../qtractorMidiClip.cpp" line="1327"/>
         <source> (%1% vol)</source>
         <translation> (%1% 音量)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1356"/>
+        <location filename="../qtractorMidiClip.cpp" line="1359"/>
         <source>MIDI file save: &quot;%1&quot;, track-channel: %2.</source>
         <translation>MIDI 文件保存：&quot;%1&quot;，轨道-通道：%2。</translation>
     </message>
@@ -698,12 +698,12 @@ MIDI：	</translation>
         <translation>更改拍号</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>step input</source>
         <translation>步进输入</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>overdub</source>
         <translation>叠加录音</translation>
     </message>

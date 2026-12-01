@@ -4,37 +4,37 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1202"/>
+        <location filename="../qtractorAudioClip.cpp" line="1175"/>
         <source>
 Audio:	%1 channels, %2 Hz</source>
         <translation>
 Audio:	%1 canales, %2 Hz</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1207"/>
+        <location filename="../qtractorAudioClip.cpp" line="1180"/>
         <source> (%1 dB)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1211"/>
+        <location filename="../qtractorAudioClip.cpp" line="1184"/>
         <source> (%1 pan)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1214"/>
+        <location filename="../qtractorAudioClip.cpp" line="1187"/>
         <source>
 	(%1% time stretch)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1217"/>
+        <location filename="../qtractorAudioClip.cpp" line="1190"/>
         <source>
 	(%1 semitones pitch shift)</source>
         <translation>
 	(%1  tranponer semitonos)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1345"/>
+        <location filename="../qtractorAudioClip.cpp" line="1318"/>
         <source>Audio file save: &quot;%1&quot;.</source>
         <translation>Guardar archivo de audio: &quot;%1&quot;.</translation>
     </message>
@@ -442,36 +442,36 @@ Fin:	%3	Duración:	%4</translation>
         <translation>%1 - Banco %2</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1310"/>
+        <location filename="../qtractorMidiClip.cpp" line="1313"/>
         <source>(format %1)
 MIDI:	</source>
         <translation>(formato %1)
 MIDI:	</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1312"/>
+        <location filename="../qtractorMidiClip.cpp" line="1315"/>
         <location filename="../qtractorMidiListView.cpp" line="73"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1314"/>
+        <location filename="../qtractorMidiClip.cpp" line="1317"/>
         <location filename="../qtractorMidiListView.cpp" line="67"/>
         <source>Track %1</source>
         <translation>Pista %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1317"/>
+        <location filename="../qtractorMidiClip.cpp" line="1320"/>
         <source>, %1 tracks, %2 tpqn</source>
         <translation>, %1 pistas, %2 tpqn</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1324"/>
+        <location filename="../qtractorMidiClip.cpp" line="1327"/>
         <source> (%1% vol)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1356"/>
+        <location filename="../qtractorMidiClip.cpp" line="1359"/>
         <source>MIDI file save: &quot;%1&quot;, track-channel: %2.</source>
         <translation>Guardar archivo MIDI: &quot;%1&quot;, pista/canal %2.</translation>
     </message>
@@ -785,12 +785,12 @@ MIDI:	</translation>
         <translation>cambiar compás.</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>step input</source>
         <translation>entrada por pasos</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>overdub</source>
         <translation>sobregrabar</translation>
     </message>
