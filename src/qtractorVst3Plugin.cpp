@@ -2841,19 +2841,21 @@ bool qtractorVst3Plugin::Impl::process_reset (
 		g_hostContext.registerDataExchangeReceiver(m_processor, recv);
 
 	// Setup processor audio I/O buffers...
+	const unsigned short iChannels = m_pPlugin->channels();
+
 	m_buffers_in.silenceFlags      = 0;
-	m_buffers_in.numChannels       = pType->audioIns();
+	m_buffers_in.numChannels       = iChannels;
 	m_buffers_in.channelBuffers32  = nullptr;
 
 	m_buffers_out.silenceFlags     = 0;
-	m_buffers_out.numChannels      = pType->audioOuts();
+	m_buffers_out.numChannels      = iChannels;
 	m_buffers_out.channelBuffers32 = nullptr;
 
 	// Setup processor data struct...
 	m_process_data.numSamples             = pAudioEngine->blockSize();
 	m_process_data.symbolicSampleSize     = Vst::kSample32;
 
-	if (pType->audioIns() > 0) {
+	if (pType->audioIns() >= iChannels) {
 		m_process_data.numInputs          = 1;
 		m_process_data.inputs             = &m_buffers_in;
 	} else {
@@ -2861,7 +2863,7 @@ bool qtractorVst3Plugin::Impl::process_reset (
 		m_process_data.inputs             = nullptr;
 	}
 
-	if (pType->audioOuts() > 0) {
+	if (pType->audioOuts() >= iChannels) {
 		m_process_data.numOutputs         = 1;
 		m_process_data.outputs            = &m_buffers_out;
 	} else {
@@ -3002,11 +3004,6 @@ void qtractorVst3Plugin::Impl::process (
 		return;
 
 	if (!m_processing)
-		return;
-
-	qtractorVst3PluginType *pType
-		= static_cast<qtractorVst3PluginType *> (m_pPlugin->type());
-	if (pType == nullptr)
 		return;
 
 //	m_params_out.clear();
