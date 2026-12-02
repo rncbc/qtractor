@@ -441,8 +441,10 @@ bool qtractorClapPluginType::open (void)
 	if (!plugin)
 		return false;
 
+	static QRegularExpression rxLabelSanitize("[\\s|\\.|\\-]+");
+
 	m_sName = QString::fromUtf8(descriptor->name);
-	m_sLabel = m_sName.simplified().replace(QRegularExpression("[\\s|\\.|\\-]+"), "_");
+	m_sLabel = m_sName.simplified().replace(rxLabelSanitize, "_");
 	m_iUniqueID = qHash(QString(descriptor->id));
 
 	m_iAudioIns = 0;
@@ -1639,23 +1641,33 @@ bool qtractorClapPlugin::Impl::process_reset (
 	m_nframes = pAudioEngine->bufferSize();
 	m_nframes_max = pAudioEngine->bufferSizeEx();
 
+	// Setup processor I/O buffers...
+	const unsigned short iChannels = m_pPlugin->channels();
+
 	::memset(&m_audio_ins, 0, sizeof(m_audio_ins));
-	m_audio_ins.channel_count = pType->audioIns();
+	m_audio_ins.channel_count = iChannels;
 
 	::memset(&m_audio_outs, 0, sizeof(m_audio_outs));
-	m_audio_outs.channel_count = pType->audioOuts();
+	m_audio_outs.channel_count = iChannels;
 
 	m_events_in.clear();
 	m_events_out.clear();
 
 	::memset(&m_process, 0, sizeof(m_process));
-	if (pType->audioIns() > 0) {
+	if (pType->audioIns() >= iChannels) {
 		m_process.audio_inputs = &m_audio_ins;
 		m_process.audio_inputs_count = 1;
+	} else {
+		m_process.audio_inputs = nullptr;
+		m_process.audio_inputs_count = 0;
 	}
-	if (pType->audioOuts() > 0) {
+
+	if (pType->audioOuts() >= iChannels) {
 		m_process.audio_outputs = &m_audio_outs;
 		m_process.audio_outputs_count = 1;
+	} else {
+		m_process.audio_outputs = nullptr;
+		m_process.audio_outputs_count = 0;
 	}
 	m_process.in_events  = m_events_in.ins();
 	m_process.out_events = m_events_out.outs();
@@ -3300,6 +3312,7 @@ void qtractorClapPlugin::openEditor ( QWidget *pParent )
 		}
 		m_pEditorWidget = new EditorWidget(pParent, wflags);
 		m_pEditorWidget->setAttribute(Qt::WA_QuitOnClose, false);
+		m_pEditorWidget->setAttribute(Qt::WA_NativeWindow);
 		m_pEditorWidget->setWindowTitle(sTitle);
 		m_pEditorWidget->setWindowIcon(QIcon::fromTheme("qtractorPlugin"));
 		w.x11 = m_pEditorWidget->parentWinId();

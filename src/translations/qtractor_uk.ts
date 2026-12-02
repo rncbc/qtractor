@@ -78,7 +78,7 @@ Audio:	%1 channels, %2 Hz</source>
     </message>
     <message>
         <location filename="../qtractorAudioFile.cpp" line="137"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1594"/>
         <source>All files (*.*)</source>
         <translation>усі файли (*.*)</translation>
     </message>
@@ -113,32 +113,32 @@ Audio:	%1 channels, %2 Hz</source>
         <translation>Немає</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
+        <location filename="../qtractorClapPlugin.cpp" line="558"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1670"/>
         <source>Name: </source>
         <translation>Назва: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="671"/>
+        <location filename="../qtractorClapPlugin.cpp" line="564"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="674"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1676"/>
         <source>Version: </source>
         <translation>Версія: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="663"/>
+        <location filename="../qtractorClapPlugin.cpp" line="580"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="666"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1703"/>
         <source>Vendor: </source>
         <translation>Виробник: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="593"/>
         <source>Manual: </source>
         <translation>Підручник: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="599"/>
         <source>Support: </source>
         <translation>Підтримка: </translation>
     </message>
@@ -508,12 +508,12 @@ End:	%3	Length:	%4</source>
         <translation>Скинути тип (інтерфейс) редактора додатка?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3903"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
         <source>plugin parameters</source>
         <translation>параметри додатка</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4330"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translation>Відкрити файл</translation>
@@ -958,12 +958,12 @@ Track: &quot;%1&quot; Input: &quot;%2&quot; Output: &quot;%3&quot;</source>
         <translation>Категорії: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="655"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="658"/>
         <source>Product: </source>
         <translation>Продукт: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="1588"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
         <source>%1 (*.%2)</source>
         <translation></translation>
     </message>

@@ -62,7 +62,7 @@ Audio:	%1 canali, %2 Hz</translation>
     </message>
     <message>
         <location filename="../qtractorAudioFile.cpp" line="137"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1594"/>
         <source>All files (*.*)</source>
         <translation>Tutti i file (*.*)</translation>
     </message>
@@ -830,36 +830,36 @@ Traccia: &quot;%1&quot; Ingresso: &quot;%2&quot; Uscita: &quot;%3&quot;</transla
         <translation>Sconosciuto</translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="655"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="658"/>
         <source>Product: </source>
         <translation>Prodotto:</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="663"/>
+        <location filename="../qtractorClapPlugin.cpp" line="580"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="666"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1703"/>
         <source>Vendor: </source>
         <translation>Produttore: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="593"/>
         <source>Manual: </source>
         <translation>Manuale: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="599"/>
         <source>Support: </source>
         <translation>Supporto: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="671"/>
+        <location filename="../qtractorClapPlugin.cpp" line="564"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="674"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1676"/>
         <source>Version: </source>
         <translation>Versione: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="1588"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
         <source>%1 (*.%2)</source>
         <translation></translation>
     </message>
@@ -930,12 +930,12 @@ Traccia: &quot;%1&quot; Ingresso: &quot;%2&quot; Uscita: &quot;%3&quot;</transla
         <translation>Reimpostare il tipo di editor (GUI) del plug-in?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3903"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
         <source>plugin parameters</source>
         <translation>parametri della plugin</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4330"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translation>Apri file</translation>
@@ -952,7 +952,7 @@ Traccia: &quot;%1&quot; Ingresso: &quot;%2&quot; Uscita: &quot;%3&quot;</transla
         <translation>%1: File di automazione/curva non trovato.</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
+        <location filename="../qtractorClapPlugin.cpp" line="558"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1670"/>
         <source>Name: </source>
         <translation>Nome: </translation>
