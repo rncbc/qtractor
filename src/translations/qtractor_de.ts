@@ -835,24 +835,24 @@ Spur: &quot;%1&quot; Eingang: &quot;%2&quot; Ausgang: &quot;%3&quot;</translatio
         <translation>Produkt: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="580"/>
+        <location filename="../qtractorClapPlugin.cpp" line="578"/>
         <location filename="../qtractorVst2Plugin.cpp" line="666"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1703"/>
         <source>Vendor: </source>
         <translation>Anbieter: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="593"/>
+        <location filename="../qtractorClapPlugin.cpp" line="591"/>
         <source>Manual: </source>
         <translation>Handbuch:</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="599"/>
+        <location filename="../qtractorClapPlugin.cpp" line="597"/>
         <source>Support: </source>
         <translation>Unterstützung:</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="564"/>
+        <location filename="../qtractorClapPlugin.cpp" line="562"/>
         <location filename="../qtractorVst2Plugin.cpp" line="674"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1676"/>
         <source>Version: </source>
@@ -952,7 +952,7 @@ Spur: &quot;%1&quot; Eingang: &quot;%2&quot; Ausgang: &quot;%3&quot;</translatio
         <translation>%1: Automatisierungs-/Kurvendatei nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="558"/>
+        <location filename="../qtractorClapPlugin.cpp" line="556"/>
         <location filename="../qtractorVst3Plugin.cpp" line="1670"/>
         <source>Name: </source>
         <translation></translation>

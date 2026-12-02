@@ -36,8 +36,6 @@
 
 #include <clap/clap.h>
 
-#include <atomic>
-
 #include <QFileInfo>
 #include <QWidget>
 #include <QIcon>
@@ -881,45 +879,42 @@ public:
 				event.param_id = ev->param_id;
 			}
 
-			const uint32_t head
-				= m_head.load(std::memory_order_relaxed);
-			const uint32_t tail
-				= m_tail.load(std::memory_order_acquire);
+			const uint32_t head = ATOMIC_GET(&m_head);
+			const uint32_t tail = ATOMIC_GET(&m_tail);
 			if (head - tail >= Capacity) {
-				m_overflow.store(true, std::memory_order_release);
+				ATOMIC_SET(&m_overflow, true);
 				return false;
 			}
 
 			m_events[head % Capacity] = event;
-			m_head.store(head + 1, std::memory_order_release);
+			ATOMIC_SET(&m_head, head + 1);
 			return true;
 		}
 
 		bool pop ( Event& event )
 		{
-			const uint32_t tail
-				= m_tail.load(std::memory_order_relaxed);
-			if (tail == m_head.load(std::memory_order_acquire))
+			const uint32_t tail = ATOMIC_GET(&m_tail);
+			if (tail == ATOMIC_GET(&m_head))
 				return false;
 
 			event = m_events[tail % Capacity];
-			m_tail.store(tail + 1, std::memory_order_release);
+			ATOMIC_SET(&m_tail, tail + 1);
 			return true;
 		}
 
 		bool takeOverflow ()
-			{ return m_overflow.exchange(false, std::memory_order_acq_rel); }
+			{ return ATOMIC_TAZ(&m_overflow); }
 
 		void discardPending ()
-			{ m_tail.store(m_head.load(std::memory_order_acquire),
-				std::memory_order_release); }
+			{ ATOMIC_SET(&m_tail, ATOMIC_GET(&m_head)); }
 
 	private:
 
 		Event m_events[Capacity];
-		std::atomic<uint32_t> m_head;
-		std::atomic<uint32_t> m_tail;
-		std::atomic_bool m_overflow;
+
+		qtractorAtomic m_head;
+		qtractorAtomic m_tail;
+		qtractorAtomic m_overflow;
 	};
 
 	// Event buffer accessors.
@@ -1169,12 +1164,12 @@ private:
 
 	const clap_plugin_note_name *m_note_names;
 
-	std::atomic_bool m_params_flush;
+	qtractorAtomic m_params_flush;
 
-	std::atomic_bool m_activated;
-	std::atomic_bool m_sleeping;
-	std::atomic_bool m_processing;
-	std::atomic_bool m_restarting;
+	qtractorAtomic m_activated;
+	qtractorAtomic m_sleeping;
+	qtractorAtomic m_processing;
+	qtractorAtomic m_restarting;
 
 	clap_host m_host;
 
@@ -1581,10 +1576,10 @@ void qtractorClapPlugin::Impl::activate (void)
 	if (!m_plugin)
 		return;
 
-	if (m_sleeping.exchange(false, std::memory_order_acq_rel))
+	if (ATOMIC_TAZ(&m_sleeping))
 		return;
 
-	if (m_activated.load(std::memory_order_acquire))
+	if (ATOMIC_GET(&m_activated))
 		return;
 
 	if (m_srate < 2 || m_nframes < 2 || m_nframes_max < 2)
@@ -1595,7 +1590,7 @@ void qtractorClapPlugin::Impl::activate (void)
 	if (!m_plugin->activate(m_plugin, double(m_srate), m_nframes, m_nframes_max))
 		return;
 
-	m_activated.store(true, std::memory_order_release);
+	ATOMIC_SET(&m_activated, true);
 
 #ifdef CONFIG_DEBUG
 	qDebug("qtractorClapPlugin::Impl[%p]::activate() processing=%d", this, int(m_processing));
@@ -1608,15 +1603,15 @@ void qtractorClapPlugin::Impl::deactivate ( bool force )
 	if (!m_plugin)
 		return;
 
-	if (!m_activated.load(std::memory_order_acquire))
+	if (!ATOMIC_GET(&m_activated))
 		return;
 
-	if (!m_sleeping.load(std::memory_order_acquire) && !force) {
-		m_sleeping.store(true, std::memory_order_release);
+	if (!ATOMIC_GET(&m_sleeping) && !force) {
+		ATOMIC_SET(&m_sleeping, true);
 		return;
 	}
 
-	m_activated.store(false, std::memory_order_release);
+	ATOMIC_SET(&m_activated, false);
 
 	m_plugin->deactivate(m_plugin);
 
@@ -1790,32 +1785,32 @@ void qtractorClapPlugin::Impl::process (
 	if (!m_plugin)
 		return;
 
-	if (!m_activated.load(std::memory_order_acquire))
+	if (!ATOMIC_GET(&m_activated))
 		return;
 
-	if (!m_processing.load(std::memory_order_acquire)
-		&& !m_sleeping.load(std::memory_order_acquire)
-		&& !m_restarting.load(std::memory_order_acquire)) {
+	if (!ATOMIC_GET(&m_processing)
+		&& !ATOMIC_GET(&m_sleeping)
+		&& !ATOMIC_GET(&m_restarting)) {
 		plugin_params_flush();
 		if (m_plugin->start_processing(m_plugin)) {
 			g_host.transportAddRef();
-			m_processing.store(true, std::memory_order_release);
+			ATOMIC_SET(&m_processing, true);
 		}
 	}
-	else if (m_processing.load(std::memory_order_acquire)
-		&& (m_sleeping.load(std::memory_order_acquire) ||
-			m_restarting.load(std::memory_order_acquire))) {
+	else
+	if (ATOMIC_GET(&m_processing)
+		&& (ATOMIC_GET(&m_sleeping) ||
+			ATOMIC_GET(&m_restarting))) {
 		m_plugin->stop_processing(m_plugin);
-		m_processing.store(false, std::memory_order_release);
+		ATOMIC_SET(&m_processing, false);
 		g_host.transportReleaseRef();
-		if (m_plugin->reset &&
-			!m_restarting.load(std::memory_order_acquire))
+		if (m_plugin->reset && !ATOMIC_GET(&m_restarting))
 			m_plugin->reset(m_plugin);
-		if (m_restarting.load(std::memory_order_acquire))
+		if (ATOMIC_GET(&m_restarting))
 			plugin_queue_restart();
 	}
 
-	if (m_processing.load(std::memory_order_acquire)) {
+	if (ATOMIC_GET(&m_processing)) {
 		// Run main processing...
 		m_audio_ins.data32 = ins;
 		m_audio_outs.data32 = outs;
@@ -2002,8 +1997,7 @@ void qtractorClapPlugin::Impl::plugin_params_flush (void)
 	if (!m_plugin)
 		return;
 
-	if (m_processing.load(std::memory_order_acquire) ||
-		!m_params_flush.exchange(false, std::memory_order_acq_rel))
+	if (ATOMIC_GET(&m_processing) || !ATOMIC_TAZ(&m_params_flush))
 		return;
 
 	m_events_in.clear();
@@ -2103,7 +2097,7 @@ void qtractorClapPlugin::Impl::host_request_callback ( const clap_host *host )
 //
 void qtractorClapPlugin::Impl::plugin_request_restart (void)
 {
-	m_restarting.store(true, std::memory_order_release);
+	ATOMIC_SET(&m_restarting, true);
 	plugin_queue_restart();
 }
 
@@ -2120,8 +2114,7 @@ void qtractorClapPlugin::Impl::plugin_queue_restart (void)
 
 void qtractorClapPlugin::Impl::plugin_service_restart (void)
 {
-	if (!m_restarting.load(std::memory_order_acquire)
-		|| m_processing.load(std::memory_order_acquire))
+	if (!ATOMIC_GET(&m_restarting) || ATOMIC_GET(&m_processing))
 		return;
 
 	deactivate(true);
@@ -2131,7 +2124,7 @@ void qtractorClapPlugin::Impl::plugin_service_restart (void)
 
 	activate();
 
-	m_restarting.store(false, std::memory_order_release);
+	ATOMIC_SET(&m_restarting, false);
 }
 
 
@@ -2416,7 +2409,7 @@ void qtractorClapPlugin::Impl::plugin_params_clear (
 
 void qtractorClapPlugin::Impl::plugin_params_request_flush (void)
 {
-	m_params_flush.store(true, std::memory_order_release);
+	ATOMIC_SET(&m_params_flush, true);
 
 //	plugin_params_flush();
 }
