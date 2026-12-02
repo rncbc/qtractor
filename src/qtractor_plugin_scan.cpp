@@ -1508,7 +1508,7 @@ public:
 		}
 
 		m_sName = desc->name;
-		m_iUniqueID = qHash(desc->id);
+		m_iUniqueID = qHash(QString(desc->id));
 
 		const clap_plugin_audio_ports *audio_ports
 			= static_cast<const clap_plugin_audio_ports *> (
