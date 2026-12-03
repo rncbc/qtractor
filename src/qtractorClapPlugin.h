@@ -67,6 +67,11 @@ public:
 	const QString& aboutText()
 		{ return m_sAboutText; }
 
+	int audioPortIns() const
+		{ return m_iAudioPortIns; }
+	int audioPortOuts() const
+		{ return m_iAudioPortOuts; }
+
 	int midiDialectIns() const
 		{ return m_iMidiDialectIns; }
 	int midiDialectOuts() const
@@ -90,6 +95,9 @@ private:
 
 	// Instance variables.   
 	Impl *m_pImpl;
+
+	int m_iAudioPortIns;
+	int m_iAudioPortOuts;
 
 	int m_iMidiDialectIns;
 	int m_iMidiDialectOuts;
@@ -231,14 +239,6 @@ private:
 	bool m_bEditorVisible;
 
 	EditorWidget *m_pEditorWidget;
-
-	// Audio I/O buffer pointers.
-	float **m_ppIBuffer;
-	float **m_ppOBuffer;
-
-	// Dummy I/O buffers.
-	float *m_pfIDummy;
-	float *m_pfODummy;
 
 	// MIDI Event decoder.
 	snd_midi_event_t *m_pMidiParser;

@@ -922,26 +922,26 @@ Pista: &quot;%1&quot; Entrada: &quot;%2&quot; Salida: &quot;%3&quot;</translatio
         <translation>Producto: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
+        <location filename="../qtractorClapPlugin.cpp" line="581"/>
         <location filename="../qtractorVst2Plugin.cpp" line="666"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1703"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1731"/>
         <source>Vendor: </source>
         <translation>Fabricante: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="594"/>
         <source>Manual: </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="600"/>
         <source>Support: </source>
         <translation>Soporte: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
+        <location filename="../qtractorClapPlugin.cpp" line="565"/>
         <location filename="../qtractorVst2Plugin.cpp" line="674"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1676"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1704"/>
         <source>Version: </source>
         <translation>Versión: </translation>
     </message>
@@ -951,18 +951,18 @@ Pista: &quot;%1&quot; Entrada: &quot;%2&quot; Salida: &quot;%3&quot;</translatio
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1670"/>
+        <location filename="../qtractorClapPlugin.cpp" line="559"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1698"/>
         <source>Name: </source>
         <translation>Nombre: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1690"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1718"/>
         <source>Category: </source>
         <translation>Categoría: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1697"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1725"/>
         <source>Categories: </source>
         <translation>Categorías: </translation>
     </message>

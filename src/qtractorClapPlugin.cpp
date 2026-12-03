@@ -400,6 +400,7 @@ void qtractorClapPluginType::Impl::close (void)
 qtractorClapPluginType::qtractorClapPluginType (
 	qtractorPluginFile *pFile, unsigned long iIndex )
 	: qtractorPluginType(pFile, iIndex, Clap), m_pImpl(new Impl(pFile)),
+		m_iAudioPortIns(0), m_iAudioPortOuts(0),
 		m_iMidiDialectIns(0), m_iMidiDialectOuts(0),
 		m_iMidiPortIn(-1), m_iMidiPortOut(-1)
 {
@@ -447,22 +448,24 @@ bool qtractorClapPluginType::open (void)
 
 	m_iAudioIns = 0;
 	m_iAudioOuts = 0;
+	m_iAudioPortIns = 0;
+	m_iAudioPortOuts = 0;
 
 	const clap_plugin_audio_ports *audio_ports
 		= static_cast<const clap_plugin_audio_ports *> (
 			plugin->get_extension(plugin, CLAP_EXT_AUDIO_PORTS));
 	if (audio_ports && audio_ports->count && audio_ports->get) {
 		clap_audio_port_info info;
-		const uint32_t nins = audio_ports->count(plugin, true);
-		for (uint32_t i = 0; i < nins; ++i) {
+		m_iAudioPortIns = audio_ports->count(plugin, true);
+		for (uint32_t i = 0; i < m_iAudioPortIns; ++i) {
 			::memset(&info, 0, sizeof(info));
 			if (audio_ports->get(plugin, i, true, &info)) {
 				if (info.flags & CLAP_AUDIO_PORT_IS_MAIN)
 					m_iAudioIns += info.channel_count;
 			}
 		}
-		const uint32_t nouts = audio_ports->count(plugin, false);
-		for (uint32_t i = 0; i < nouts; ++i) {
+		m_iAudioPortOuts = audio_ports->count(plugin, false);
+		for (uint32_t i = 0; i < m_iAudioPortOuts; ++i) {
 			::memset(&info, 0, sizeof(info));
 			if (audio_ports->get(plugin, i, false, &info)) {
 				if (info.flags & CLAP_AUDIO_PORT_IS_MAIN)
@@ -1182,6 +1185,14 @@ private:
 	clap_audio_buffer m_audio_ins;
 	clap_audio_buffer m_audio_outs;
 
+	// Audio I/O buffer pointers.
+	float **m_ppIBuffer;
+	float **m_ppOBuffer;
+
+	// Dummy I/O buffers.
+	float *m_pfIDummy;
+	float *m_pfODummy;
+
 	// Events processor buffers.
 	EventList m_events_in;
 	EventList m_events_out;
@@ -1467,7 +1478,9 @@ qtractorClapPlugin::Impl::Impl ( qtractorClapPlugin *pPlugin )
 		m_gui(nullptr), m_state(nullptr), m_note_names(nullptr),
 		m_params_flush(false), m_activated(false), m_sleeping(false),
 		m_processing(false), m_restarting(false),
-		m_srate(44100), m_nframes(0), m_nframes_max(0)
+		m_srate(44100), m_nframes(0), m_nframes_max(0),
+		m_ppIBuffer(nullptr), m_ppOBuffer(nullptr),
+		m_pfIDummy(nullptr), m_pfODummy(nullptr)
 {
 	qtractorClapPluginHost::setup(&m_host, this);
 	m_host.get_extension = qtractorClapPlugin::Impl::get_extension;
@@ -1517,6 +1530,14 @@ void qtractorClapPlugin::Impl::initialize (void)
 		m_plugin->get_extension(m_plugin, CLAP_EXT_NOTE_NAME));
 
 	addParamInfos();
+
+	// Allocate I/O audio buffer pointers.
+	const unsigned short iAudioIns  = pType->audioIns();
+	const unsigned short iAudioOuts = pType->audioOuts();
+	if (iAudioIns > 0)
+		m_ppIBuffer = new float * [iAudioIns];
+	if (iAudioOuts > 0)
+		m_ppOBuffer = new float * [iAudioOuts];
 }
 
 
@@ -1542,6 +1563,25 @@ void qtractorClapPlugin::Impl::deinitialize (void)
 	m_gui = nullptr;
 	m_state = nullptr;
 	m_note_names = nullptr;
+
+	// Deallocate I/O audio buffer pointers.
+	if (m_ppIBuffer) {
+		delete [] m_ppIBuffer;
+		m_ppIBuffer = nullptr;
+	}
+	if (m_ppOBuffer) {
+		delete [] m_ppOBuffer;
+		m_ppOBuffer = nullptr;
+	}
+
+	if (m_pfIDummy) {
+		delete [] m_pfIDummy;
+		m_pfIDummy = nullptr;
+	}
+	if (m_pfODummy) {
+		delete [] m_pfODummy;
+		m_pfODummy = nullptr;
+	}
 }
 
 
@@ -1632,24 +1672,50 @@ bool qtractorClapPlugin::Impl::process_reset (
 
 	deactivate();
 
+	const unsigned int iBufferSizeEx
+		= pAudioEngine->bufferSizeEx();
+
 	m_srate = pAudioEngine->sampleRate();
 	m_nframes = pAudioEngine->bufferSize();
-	m_nframes_max = pAudioEngine->bufferSizeEx();
+	m_nframes_max = iBufferSizeEx;
 
 	// Setup processor I/O buffers...
-	const unsigned short iChannels = m_pPlugin->channels();
+	const unsigned short iChannels  = m_pPlugin->channels();
+	const unsigned short iAudioIns  = pType->audioIns();
+	const unsigned short iAudioOuts = pType->audioOuts();
+
+	if (iChannels < iAudioIns) {
+		if (m_pfIDummy)
+			delete [] m_pfIDummy;
+		m_pfIDummy = new float [iBufferSizeEx];
+		::memset(m_pfIDummy, 0, iBufferSizeEx * sizeof(float));
+	}
+
+	if (iChannels < iAudioOuts) {
+		if (m_pfODummy)
+			delete [] m_pfODummy;
+		m_pfODummy = new float [iBufferSizeEx];
+	//	::memset(m_pfODummy, 0, iBufferSizeEx * sizeof(float));
+	}
+
+	// For each audio input port...
+	unsigned short i;
+	for (i = 0; i < iAudioIns; ++i)
+		m_ppIBuffer[i] = m_pfIDummy;
+	for (i = 0; i < iAudioOuts; ++i)
+		m_ppOBuffer[i] = m_pfODummy;
 
 	::memset(&m_audio_ins, 0, sizeof(m_audio_ins));
-	m_audio_ins.channel_count = iChannels;
+	m_audio_ins.channel_count = iAudioIns;//iChannels;
 
 	::memset(&m_audio_outs, 0, sizeof(m_audio_outs));
-	m_audio_outs.channel_count = iChannels;
+	m_audio_outs.channel_count = iAudioOuts;//iChannels;
 
 	m_events_in.clear();
 	m_events_out.clear();
 
 	::memset(&m_process, 0, sizeof(m_process));
-	if (pType->audioIns() >= iChannels) {
+	if (iAudioIns >= iChannels) {
 		m_process.audio_inputs = &m_audio_ins;
 		m_process.audio_inputs_count = 1;
 	} else {
@@ -1657,15 +1723,17 @@ bool qtractorClapPlugin::Impl::process_reset (
 		m_process.audio_inputs_count = 0;
 	}
 
-	if (pType->audioOuts() >= iChannels) {
+	if (iAudioOuts >= iChannels) {
 		m_process.audio_outputs = &m_audio_outs;
 		m_process.audio_outputs_count = 1;
 	} else {
 		m_process.audio_outputs = nullptr;
 		m_process.audio_outputs_count = 0;
 	}
+
 	m_process.in_events  = m_events_in.ins();
 	m_process.out_events = m_events_out.outs();
+
 	m_process.frames_count = pAudioEngine->blockSize();
 	m_process.steady_time = 0;
 	m_process.transport = g_host.transport();
@@ -1810,25 +1878,53 @@ void qtractorClapPlugin::Impl::process (
 			plugin_queue_restart();
 	}
 
-	if (ATOMIC_GET(&m_processing)) {
-		// Run main processing...
-		m_audio_ins.data32 = ins;
-		m_audio_outs.data32 = outs;
-		m_events_out.clear();
-		m_process.frames_count = nframes;
-		const clap_process_status status
-			= m_plugin->process(m_plugin, &m_process);
-		m_process.steady_time += nframes;
-		m_events_in.clear();
-		if (status == CLAP_PROCESS_ERROR) {
-			for (uint32_t i = 0; i < m_audio_outs.channel_count; ++i)
-				::memset(outs[i], 0, nframes * sizeof(float));
-			m_events_out.clear();
-		} else {
-			// Transfer parameter changes...
-			process_params_out();
-		}
+	if (!ATOMIC_GET(&m_processing))
+		return;
+
+	// Run main processing (effectively)...
+	//
+	const unsigned short iChannels  = m_pPlugin->channels();
+	const unsigned short iAudioIns  = m_pPlugin->audioIns();
+	const unsigned short iAudioOuts = m_pPlugin->audioOuts();
+
+	unsigned short iIChannel = 0;
+	unsigned short iOChannel = 0;
+	unsigned short i;
+
+	// For each audio input port...
+	for (i = 0; i < iChannels; ++i) {
+		if (iIChannel < iAudioIns)
+			m_ppIBuffer[i] = ins[iIChannel++];
 	}
+
+	// For each audio output port...
+	for (i = 0; i < iChannels; ++i) {
+		if (iOChannel < iAudioOuts)
+			m_ppOBuffer[i] = outs[iOChannel++];
+	}
+
+	m_audio_ins.data32  = m_ppIBuffer;
+	m_audio_outs.data32 = m_ppOBuffer;
+
+	m_events_out.clear();
+
+	m_process.frames_count = nframes;
+	const clap_process_status status
+		= m_plugin->process(m_plugin, &m_process);
+	m_process.steady_time += nframes;
+
+	m_events_in.clear();
+
+	if (status == CLAP_PROCESS_ERROR) {
+		m_events_out.clear();
+	} else {
+		// Transfer parameter changes...
+		process_params_out();
+	}
+
+	// Wrap dangling output channels?...
+	for (i = iOChannel; i < iChannels; ++i)
+		::memset(outs[i], 0, nframes * sizeof(float));
 }
 
 
@@ -2817,9 +2913,8 @@ qtractorClapPlugin::qtractorClapPlugin (
    qtractorPluginList *pList, qtractorClapPluginType *pType )
 	: qtractorPlugin(pList, pType), m_pImpl(new Impl(this)),
 		m_bEditorCreated(false),
-		m_bEditorVisible(false), m_pEditorWidget(nullptr),
-		m_ppIBuffer(nullptr), m_ppOBuffer(nullptr),
-		m_pfIDummy(nullptr), m_pfODummy(nullptr),
+		m_bEditorVisible(false),
+		m_pEditorWidget(nullptr),
 		m_pMidiParser(nullptr)
 {
 	initialize();
@@ -2840,14 +2935,6 @@ void qtractorClapPlugin::initialize (void)
 {
 	addParams();
 
-	// Allocate I/O audio buffer pointers.
-	const unsigned short iAudioIns  = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-	if (iAudioIns > 0)
-		m_ppIBuffer = new float * [iAudioIns];
-	if (iAudioOuts > 0)
-		m_ppOBuffer = new float * [iAudioOuts];
-
 	if (midiIns() > 0 &&
 		snd_midi_event_new(c_iMaxMidiData, &m_pMidiParser) == 0)
 		snd_midi_event_no_status(m_pMidiParser, 1);
@@ -2865,25 +2952,6 @@ void qtractorClapPlugin::deinitialize (void)
 
 	clearParams();
 	clearNoteNames();
-
-	// Deallocate I/O audio buffer pointers.
-	if (m_ppIBuffer) {
-		delete [] m_ppIBuffer;
-		m_ppIBuffer = nullptr;
-	}
-	if (m_ppOBuffer) {
-		delete [] m_ppOBuffer;
-		m_ppOBuffer = nullptr;
-	}
-
-	if (m_pfIDummy) {
-		delete [] m_pfIDummy;
-		m_pfIDummy = nullptr;
-	}
-	if (m_pfODummy) {
-		delete [] m_pfODummy;
-		m_pfODummy = nullptr;
-	}
 
 	// Deallocate MIDI decoder.
 	if (m_pMidiParser) {
@@ -2942,26 +3010,6 @@ void qtractorClapPlugin::setChannels ( unsigned short iChannels )
 	qtractorAudioEngine *pAudioEngine = pSession->audioEngine();
 	if (pAudioEngine == nullptr)
 		return;
-
-	const unsigned int iBufferSizeEx = pAudioEngine->bufferSizeEx();
-
-	// Allocate the dummy audio I/O buffers...
-	const unsigned short iAudioIns = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-
-	if (iChannels < iAudioIns) {
-		if (m_pfIDummy)
-			delete [] m_pfIDummy;
-		m_pfIDummy = new float [iBufferSizeEx];
-		::memset(m_pfIDummy, 0, iBufferSizeEx * sizeof(float));
-	}
-
-	if (iChannels < iAudioOuts) {
-		if (m_pfODummy)
-			delete [] m_pfODummy;
-		m_pfODummy = new float [iBufferSizeEx];
-	//	::memset(m_pfODummy, 0, iBufferSizeEx * sizeof(float));
-	}
 
 	if (m_pMidiParser)
 		snd_midi_event_reset_decode(m_pMidiParser);
@@ -3561,37 +3609,9 @@ void qtractorClapPlugin::process (
 		}
 	}
 
-	const unsigned short iChannels  = channels();
-	const unsigned short iAudioIns  = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-
-	unsigned short iIChannel = 0;
-	unsigned short iOChannel = 0;
-	unsigned short i;
-
-	// For each audio input port...
-	for (i = 0; i < iAudioIns; ++i) {
-		if (iIChannel < iChannels)
-			m_ppIBuffer[i] = ppIBuffer[iIChannel++];
-		else
-			m_ppIBuffer[i] = m_pfIDummy; // dummy input!
-	}
-
-	// For each audio output port...
-	for (i = 0; i < iAudioOuts; ++i) {
-		if (iOChannel < iChannels)
-			m_ppOBuffer[i] = ppOBuffer[iOChannel++];
-		else
-			m_ppOBuffer[i] = m_pfODummy; // dummy output!
-	}
-
 	// Run the main processor routine...
 	//
-	m_pImpl->process(m_ppIBuffer, m_ppOBuffer, nframes);
-
-	// Wrap dangling output channels?...
-	for (i = iOChannel; i < iChannels; ++i)
-		::memset(ppOBuffer[i], 0, nframes * sizeof(float));
+	m_pImpl->process(ppIBuffer, ppOBuffer, nframes);
 
 	// Process MIDI output stream, if any...
 	if (pMidiManager) {
