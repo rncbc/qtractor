@@ -27,6 +27,8 @@ GIT HEAD
 - Reversed the Shift/Ctrl modifier behavior of the Rescan button
   on whether to perform a full rescan or simply a cache refreshe.
 
+- Updated to CLAP v1.2.11
+
 
 1.7.0  2026-11-14  A Mid-Fall'26 Release.
 
