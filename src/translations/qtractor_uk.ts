@@ -4,38 +4,38 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1202"/>
+        <location filename="../qtractorAudioClip.cpp" line="1175"/>
         <source>
 Audio:	%1 channels, %2 Hz</source>
         <translation>
 Звук:	%1 каналів, %2 Гц</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1207"/>
+        <location filename="../qtractorAudioClip.cpp" line="1180"/>
         <source> (%1 dB)</source>
         <translation> (%1 дБ)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1211"/>
+        <location filename="../qtractorAudioClip.cpp" line="1184"/>
         <source> (%1 pan)</source>
         <translation> (панорамування %1)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1214"/>
+        <location filename="../qtractorAudioClip.cpp" line="1187"/>
         <source>
 	(%1% time stretch)</source>
         <translation>
 	(%1% розтягування часу)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1217"/>
+        <location filename="../qtractorAudioClip.cpp" line="1190"/>
         <source>
 	(%1 semitones pitch shift)</source>
         <translation>
 	(зсування тону півтонів %1)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1345"/>
+        <location filename="../qtractorAudioClip.cpp" line="1318"/>
         <source>Audio file save: &quot;%1&quot;.</source>
         <translation>Збереження файла звукових даних: «%1».</translation>
     </message>
@@ -78,7 +78,7 @@ Audio:	%1 channels, %2 Hz</source>
     </message>
     <message>
         <location filename="../qtractorAudioFile.cpp" line="137"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1594"/>
         <source>All files (*.*)</source>
         <translation>усі файли (*.*)</translation>
     </message>
@@ -113,32 +113,32 @@ Audio:	%1 channels, %2 Hz</source>
         <translation>Немає</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1653"/>
+        <location filename="../qtractorClapPlugin.cpp" line="559"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1698"/>
         <source>Name: </source>
         <translation>Назва: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="671"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1659"/>
+        <location filename="../qtractorClapPlugin.cpp" line="565"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="674"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1704"/>
         <source>Version: </source>
         <translation>Версія: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="663"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1686"/>
+        <location filename="../qtractorClapPlugin.cpp" line="581"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="666"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1731"/>
         <source>Vendor: </source>
         <translation>Виробник: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="594"/>
         <source>Manual: </source>
         <translation>Підручник: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="600"/>
         <source>Support: </source>
         <translation>Підтримка: </translation>
     </message>
@@ -508,47 +508,47 @@ End:	%3	Length:	%4</source>
         <translation>Скинути тип (інтерфейс) редактора додатка?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3903"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
         <source>plugin parameters</source>
         <translation>параметри додатка</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4330"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1310"/>
+        <location filename="../qtractorMidiClip.cpp" line="1313"/>
         <source>(format %1)
 MIDI:	</source>
         <translation>(формат %1)
 MIDI:	</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1312"/>
+        <location filename="../qtractorMidiClip.cpp" line="1315"/>
         <location filename="../qtractorMidiListView.cpp" line="73"/>
         <source>Channel %1</source>
         <translation>Канал %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1314"/>
+        <location filename="../qtractorMidiClip.cpp" line="1317"/>
         <location filename="../qtractorMidiListView.cpp" line="67"/>
         <source>Track %1</source>
         <translation>Доріжка %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1317"/>
+        <location filename="../qtractorMidiClip.cpp" line="1320"/>
         <source>, %1 tracks, %2 tpqn</source>
         <translation>, %1 доріжок, %2 tpqn</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1324"/>
+        <location filename="../qtractorMidiClip.cpp" line="1327"/>
         <source> (%1% vol)</source>
         <translation> (гучн. %1%)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1356"/>
+        <location filename="../qtractorMidiClip.cpp" line="1359"/>
         <source>MIDI file save: &quot;%1&quot;, track-channel: %2.</source>
         <translation>Збереження файла MIDI: «%1», доріжка-канал: %2.</translation>
     </message>
@@ -563,12 +563,12 @@ MIDI:	</translation>
         <translation>скинути контролер</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>step input</source>
         <translation>кроковий вхід</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>overdub</source>
         <translation>перекриття</translation>
     </message>
@@ -948,22 +948,22 @@ Track: &quot;%1&quot; Input: &quot;%2&quot; Output: &quot;%3&quot;</source>
         <translation>Невідомо</translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1673"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1718"/>
         <source>Category: </source>
         <translation>Категорія: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1680"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1725"/>
         <source>Categories: </source>
         <translation>Категорії: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="655"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="658"/>
         <source>Product: </source>
         <translation>Продукт: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="1588"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
         <source>%1 (*.%2)</source>
         <translation></translation>
     </message>

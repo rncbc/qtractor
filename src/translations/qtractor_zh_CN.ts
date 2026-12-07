@@ -4,38 +4,38 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1202"/>
+        <location filename="../qtractorAudioClip.cpp" line="1175"/>
         <source>
 Audio:	%1 channels, %2 Hz</source>
         <translation>
 音频：	%1 声道，%2 Hz</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1207"/>
+        <location filename="../qtractorAudioClip.cpp" line="1180"/>
         <source> (%1 dB)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1211"/>
+        <location filename="../qtractorAudioClip.cpp" line="1184"/>
         <source> (%1 pan)</source>
         <translation> (%1 声像)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1214"/>
+        <location filename="../qtractorAudioClip.cpp" line="1187"/>
         <source>
 	(%1% time stretch)</source>
         <translation>
 	(%1% 时间拉伸)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1217"/>
+        <location filename="../qtractorAudioClip.cpp" line="1190"/>
         <source>
 	(%1 semitones pitch shift)</source>
         <translation>
 	(%1 半音 移调)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1345"/>
+        <location filename="../qtractorAudioClip.cpp" line="1318"/>
         <source>Audio file save: &quot;%1&quot;.</source>
         <translation>音频文件保存：&quot;%1&quot;。</translation>
     </message>
@@ -62,7 +62,7 @@ Audio:	%1 channels, %2 Hz</source>
     </message>
     <message>
         <location filename="../qtractorAudioFile.cpp" line="137"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1594"/>
         <source>All files (*.*)</source>
         <translation>所有文件 (*.*)</translation>
     </message>
@@ -355,36 +355,36 @@ End:	%3	Length:	%4</source>
         <translation>%1 - 音色库 %2</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1310"/>
+        <location filename="../qtractorMidiClip.cpp" line="1313"/>
         <source>(format %1)
 MIDI:	</source>
         <translation>(格式 %1)
 MIDI：	</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1312"/>
+        <location filename="../qtractorMidiClip.cpp" line="1315"/>
         <location filename="../qtractorMidiListView.cpp" line="73"/>
         <source>Channel %1</source>
         <translation>通道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1314"/>
+        <location filename="../qtractorMidiClip.cpp" line="1317"/>
         <location filename="../qtractorMidiListView.cpp" line="67"/>
         <source>Track %1</source>
         <translation>轨道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1317"/>
+        <location filename="../qtractorMidiClip.cpp" line="1320"/>
         <source>, %1 tracks, %2 tpqn</source>
         <translation>，%1 轨道，%2 tpqn</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1324"/>
+        <location filename="../qtractorMidiClip.cpp" line="1327"/>
         <source> (%1% vol)</source>
         <translation> (%1% 音量)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1356"/>
+        <location filename="../qtractorMidiClip.cpp" line="1359"/>
         <source>MIDI file save: &quot;%1&quot;, track-channel: %2.</source>
         <translation>MIDI 文件保存：&quot;%1&quot;，轨道-通道：%2。</translation>
     </message>
@@ -698,12 +698,12 @@ MIDI：	</translation>
         <translation>更改拍号</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>step input</source>
         <translation>步进输入</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>overdub</source>
         <translation>叠加录音</translation>
     </message>
@@ -830,36 +830,36 @@ Track: &quot;%1&quot; Input: &quot;%2&quot; Output: &quot;%3&quot;</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="655"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="658"/>
         <source>Product: </source>
         <translation>产品：</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="663"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1686"/>
+        <location filename="../qtractorClapPlugin.cpp" line="581"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="666"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1731"/>
         <source>Vendor: </source>
         <translation>厂商：</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="594"/>
         <source>Manual: </source>
         <translation>手册：</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="600"/>
         <source>Support: </source>
         <translation>支持：</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="671"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1659"/>
+        <location filename="../qtractorClapPlugin.cpp" line="565"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="674"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1704"/>
         <source>Version: </source>
         <translation>版本：</translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="1588"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
         <source>%1 (*.%2)</source>
         <translation></translation>
     </message>
@@ -930,12 +930,12 @@ Track: &quot;%1&quot; Input: &quot;%2&quot; Output: &quot;%3&quot;</source>
         <translation>重置插件的编辑器 (GUI) 类型 ?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3903"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
         <source>plugin parameters</source>
         <translation>插件参数</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4330"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translation>打开文件</translation>
@@ -952,18 +952,18 @@ Track: &quot;%1&quot; Input: &quot;%2&quot; Output: &quot;%3&quot;</source>
         <translation>%1：未找到自动化/曲线文件。</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1653"/>
+        <location filename="../qtractorClapPlugin.cpp" line="559"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1698"/>
         <source>Name: </source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1673"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1718"/>
         <source>Category: </source>
         <translation>类别：</translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1680"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1725"/>
         <source>Categories: </source>
         <translation>类别：</translation>
     </message>

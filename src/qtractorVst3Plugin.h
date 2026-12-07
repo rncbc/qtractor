@@ -66,6 +66,11 @@ public:
 	// Instance cached-deferred accessors.
 	const QString& aboutText();
 
+	int audioBusIns() const
+		{ return m_iAudioBusIns; }
+	int audioBusOuts() const
+		{ return m_iAudioBusOuts; }
+
 	// Forward decls.
 	class Impl;
 
@@ -75,6 +80,9 @@ private:
 
 	// Instance variables.
 	Impl *m_pImpl;
+
+	int m_iAudioBusIns;
+	int m_iAudioBusOuts;
 };
 
 
@@ -195,14 +203,6 @@ private:
 
 	EditorFrame  *m_pEditorFrame;
 	EditorWidget *m_pEditorWidget;
-
-	// Audio I/O buffer pointers.
-	float **m_ppIBuffer;
-	float **m_ppOBuffer;
-
-	// Dummy I/O buffers.
-	float *m_pfIDummy;
-	float *m_pfODummy;
 
 	// MIDI Event decoder.
 	snd_midi_event_t *m_pMidiParser;

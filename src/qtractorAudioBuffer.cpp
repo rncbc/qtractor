@@ -762,7 +762,7 @@ int qtractorAudioBuffer::readMix ( float **ppFrames, unsigned int iFrames,
 	// Mix the (remaining) data around...
 	nread = readMixFrames(ppFrames, iFrames, iChannels, iOffset, fGain);
 	m_iReadOffset = (ro + nread);
-	if (m_iReadOffset >= re) {
+	if (m_iReadOffset >= re && m_iLoopStart >= m_iLoopEnd) {
 		// Force out-of-sync...
 		setSyncFlag(ReadSync, false);
 	}
@@ -977,7 +977,7 @@ void qtractorAudioBuffer::initSync (void)
 		m_bIntegral = true;
 		deleteIOBuffers();
 	}
-	else // Re-sync if loop falls short in initial area... 
+	else // Re-sync if loop falls short in initial area...
 	if (m_iLoopStart < m_iLoopEnd
 		&& m_iWriteOffset >= m_iOffset + m_iLoopEnd) {
 		// Will do it again, but now we're
@@ -1038,12 +1038,24 @@ bool qtractorAudioBuffer::inSync (
 		long(m_iReadOffset) - long(iFrameStart + m_iOffset));
 #endif
 
-	if (m_iReadOffset == iFrameStart + m_iOffset) {
+	const unsigned long iTarget = iFrameStart + m_iOffset;
+	if (m_iReadOffset == iTarget) {
 		setSyncFlag(ReadSync);
 		return true;
 	}
 
-	seek(iFrameEnd);
+	if (!ATOMIC_GET(&m_seekPending)) {
+		if (m_iReadOffset < iTarget) {
+			const unsigned long iSkip = iTarget - m_iReadOffset;
+			if (m_pRingBuffer->readable() >= iSkip + (iFrameEnd - iFrameStart)) {
+				m_pRingBuffer->setReadIndex(m_pRingBuffer->readIndex() + iSkip);
+				m_iReadOffset = iTarget;
+				setSyncFlag(ReadSync);
+				return true;
+			}
+		}
+		seek(iFrameEnd);
+	}
 	return false;
 }
 

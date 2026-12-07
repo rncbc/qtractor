@@ -257,9 +257,6 @@ protected:
 	// Private cleanup.
 	void closeAudioFile();
 
-	// Alternating overlap test.
-	bool isOverlap(unsigned int iOverlapSize) const;
-
 	// Gain/panning fractionalizer(tm)...
 	void updateFractGains(qtractorAudioBuffer *pBuff);
 
