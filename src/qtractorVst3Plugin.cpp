@@ -67,6 +67,7 @@
 #include <QRegularExpression>
 
 #include <limits>
+#include <memory>
 #include <time.h>
 
 #ifdef CONFIG_VST3_XCB
@@ -196,13 +197,17 @@ private:
 	struct DataExchangeQueue
 	{
 		DataExchangeQueue()	: processor(nullptr), receiver(nullptr),
-			userContextID(0), blockSize(0), alignment(0) {}
+			userContextID(0), blockSize(0), alignment(0),
+			open(std::make_shared<bool>(true)) {}
 
 		Vst::IAudioProcessor          *processor;
 		Vst::IDataExchangeReceiver    *receiver;  // edit-controller side
 		Vst::DataExchangeUserContextID userContextID;
 		uint32                         blockSize;
 		uint32                         alignment;
+		// Shared lifetime guard: set to false before the receiver is destroyed,
+		// so that any already-queued freeBlock lambdas skip the callback.
+		std::shared_ptr<bool>          open;
 
 		struct Block
 		{
@@ -878,6 +883,10 @@ tresult qtractorVst3PluginHost::closeQueue (
 	if (!queue)
 		return kResultFalse;
 
+	// Invalidate the lifetime guard so that any pending freeBlock lambdas
+	// already posted to the main thread skip the receiver callback.
+	*queue->open = false;
+
 	// Notify the edit-controller that the queue is closing (main thread).
 	if (queue->receiver)
 		queue->receiver->queueClosed(queue->userContextID);
@@ -932,13 +941,19 @@ tresult qtractorVst3PluginHost::freeBlock (
 	if (sendToController && queue->receiver) {
 		// Copy the block data here in the RT thread, then schedule
 		// delivery to the edit-controller on the main/UI thread.
+		// Capture the shared lifetime guard so that if the queue (and its
+		// receiver) is closed/destroyed before this lambda fires, the
+		// callback is skipped and no use-after-free occurs.
 		const uint32 sz = queue->blockSize;
 		QByteArray copy(reinterpret_cast<const char *> (b.data), int(sz));
 		Vst::IDataExchangeReceiver *receiver = queue->receiver;
 		const Vst::DataExchangeUserContextID ctxID = queue->userContextID;
+		std::shared_ptr<bool> isOpen = queue->open;
 		QMetaObject::invokeMethod(
 			QCoreApplication::instance(),
-			[receiver, ctxID, copy]() mutable {
+			[receiver, ctxID, copy, isOpen]() mutable {
+				if (!*isOpen)
+					return;
 				Vst::DataExchangeBlock blk;
 				blk.data    = copy.data();
 				blk.size    = uint32(copy.size());
@@ -1214,6 +1229,8 @@ void qtractorVst3PluginHost::clear (void)
 
 	// Clean up any leaked data-exchange queues.
 	foreach (DataExchangeQueue *queue, m_dataExchangeQueues) {
+		// Invalidate the guard so that pending freeBlock lambdas skip the receiver.
+		*queue->open = false;
 		foreach (const DataExchangeQueue::Block& block, queue->blocks)
 			::free(block.data);
 		delete queue;
@@ -1272,6 +1289,7 @@ public:
 	unsigned long uniqueID () const
 		{ return m_iUniqueID; }
 
+	int numBuses (Vst::MediaType type, Vst::BusDirection direction) const;
 	int numChannels (Vst::MediaType type, Vst::BusDirection direction) const;
 
 private:
@@ -1535,6 +1553,29 @@ void qtractorVst3PluginType::Impl::close (void)
 }
 
 
+int qtractorVst3PluginType::Impl::numBuses (
+	Vst::MediaType type, Vst::BusDirection direction ) const
+{
+	if (!m_component)
+		return -1;
+
+	int nbuses = 0;
+
+	const int32 ncount = m_component->getBusCount(type, direction);
+	for (int32 i = 0; i < ncount; ++i) {
+		Vst::BusInfo busInfo;
+		if (m_component->getBusInfo(type, direction, i, busInfo) == kResultOk) {
+			if (busInfo.busType == Vst::kMain
+				&& (busInfo.flags & Vst::BusInfo::kDefaultActive)) {
+				++nbuses;
+			}
+		}
+	}
+
+	return nbuses;
+}
+
+
 int qtractorVst3PluginType::Impl::numChannels (
 	Vst::MediaType type, Vst::BusDirection direction ) const
 {
@@ -1542,21 +1583,19 @@ int qtractorVst3PluginType::Impl::numChannels (
 		return -1;
 
 	int nchannels = 0;
-	int nactive = 0;
 
-	const int32 nbuses = m_component->getBusCount(type, direction);
-	for (int32 i = 0; i < nbuses; ++i) {
+	const int32 ncount = m_component->getBusCount(type, direction);
+	for (int32 i = 0; i < ncount; ++i) {
 		Vst::BusInfo busInfo;
 		if (m_component->getBusInfo(type, direction, i, busInfo) == kResultOk) {
-			if (busInfo.busType == Vst::kMain) {
+			if (busInfo.busType == Vst::kMain
+				&& (busInfo.flags & Vst::BusInfo::kDefaultActive)) {
 				nchannels += busInfo.channelCount;
-				if (busInfo.flags & Vst::BusInfo::kDefaultActive)
-					nactive += busInfo.channelCount;
 			}
 		}
 	}
 
-	return (nactive > 0 ? nactive : nchannels);
+	return nchannels;
 }
 
 
@@ -1567,7 +1606,8 @@ int qtractorVst3PluginType::Impl::numChannels (
 // Constructor.
 qtractorVst3PluginType::qtractorVst3PluginType (
 	qtractorPluginFile *pFile, unsigned long iIndex )
-	: qtractorPluginType(pFile, iIndex, Vst3), m_pImpl(new Impl(pFile))
+	: qtractorPluginType(pFile, iIndex, Vst3), m_pImpl(new Impl(pFile)),
+		m_iAudioBusIns(0), m_iAudioBusOuts(0)
 {
 }
 
@@ -1597,15 +1637,20 @@ bool qtractorVst3PluginType::open (void)
 	if (!m_pImpl->open(index()))
 		return false;
 
+	static QRegularExpression rxLabelSanitize("[\\s|\\.|\\-]+");
+
 	// Properties...
 	m_sName = m_pImpl->name();
-	m_sLabel = m_sName.simplified().replace(QRegularExpression("[\\s|\\.|\\-]+"), "_");
+	m_sLabel = m_sName.simplified().replace(rxLabelSanitize, "_");
 	m_iUniqueID = m_pImpl->uniqueID();
 
 	m_iAudioIns  = m_pImpl->numChannels(Vst::kAudio, Vst::kInput);
 	m_iAudioOuts = m_pImpl->numChannels(Vst::kAudio, Vst::kOutput);
 	m_iMidiIns   = m_pImpl->numChannels(Vst::kEvent, Vst::kInput);
 	m_iMidiOuts  = m_pImpl->numChannels(Vst::kEvent, Vst::kOutput);
+
+	m_iAudioBusIns  = m_pImpl->numBuses(Vst::kAudio, Vst::kInput);
+	m_iAudioBusOuts = m_pImpl->numBuses(Vst::kAudio, Vst::kOutput);
 
 	Vst::IEditController *controller = m_pImpl->controller();
 	if (controller) {
@@ -2100,6 +2145,10 @@ protected:
 	// Cleanup.
 	void clear ();
 
+	// Create an audio bus/buffer array.
+	Vst::AudioBusBuffers *createAudioBusBuffers (Vst::IComponent *component,
+		Vst::BusDirection direction, unsigned short nbuses) const;
+
 	// Channel/bus (de)activation helper method.
 	void activate (Vst::IComponent *component,
 		Vst::MediaType type, Vst::BusDirection direction, bool state);
@@ -2115,6 +2164,7 @@ private:
 	Vst::IAudioProcessor *m_processor;
 
 	volatile bool m_processing;
+	bool          m_initialized;
 
 	ParamChanges m_params_in;
 //	ParamChanges m_params_out;
@@ -2123,8 +2173,16 @@ private:
 	EventList m_events_out;
 
 	// Processor buffers.
-	Vst::AudioBusBuffers m_buffers_in;
-	Vst::AudioBusBuffers m_buffers_out;
+	Vst::AudioBusBuffers *m_buffers_in;
+	Vst::AudioBusBuffers *m_buffers_out;
+
+	// Audio I/O buses counters.
+	unsigned short m_iAudioBusIns;
+	unsigned short m_iAudioBusOuts;
+
+	// Dummy I/O buffers.
+	float *m_pfIDummy;
+	float *m_pfODummy;
 
 	// Processor data.
 	Vst::ProcessData m_process_data;
@@ -2506,7 +2564,10 @@ IMPLEMENT_FUNKNOWN_METHODS (qtractorVst3Plugin::Stream, IBStream, IBStream::iid)
 // Constructor.
 qtractorVst3Plugin::Impl::Impl ( qtractorVst3Plugin *pPlugin )
 	: m_pPlugin(pPlugin), m_handler(nullptr), m_plugView(nullptr),
-		m_processor(nullptr), m_processing(false)
+		m_processor(nullptr), m_processing(false), m_initialized(false),
+		m_buffers_in(nullptr), m_buffers_out(nullptr),
+		m_iAudioBusIns(0), m_iAudioBusOuts(0),
+		m_pfIDummy(nullptr), m_pfODummy(nullptr)
 {
 	initialize();
 }
@@ -2522,6 +2583,8 @@ qtractorVst3Plugin::Impl::~Impl (void)
 // Plugin module initializer.
 void qtractorVst3Plugin::Impl::initialize (void)
 {
+	m_initialized = false;
+
 	clear();
 
 	qtractorVst3PluginType *pType
@@ -2616,12 +2679,26 @@ void qtractorVst3Plugin::Impl::initialize (void)
 			}
 		}
 	}
+
+	// Allocate audio bus/buffer inputs...
+	const unsigned short iAudioBusIns = pType->audioBusIns();
+	m_buffers_in = createAudioBusBuffers(component, Vst::kInput, iAudioBusIns);
+	if (m_buffers_in)
+		m_iAudioBusIns = iAudioBusIns;
+
+	// Allocate audio bus/buffer outputs...
+	const unsigned short iAudioBusOuts = pType->audioBusOuts();
+	m_buffers_out = createAudioBusBuffers(component, Vst::kOutput, iAudioBusOuts);
+	if (m_buffers_out)
+		m_iAudioBusOuts = iAudioBusOuts;
 }
 
 
 // Plugin module (de)initializer.
 void qtractorVst3Plugin::Impl::deinitialize (void)
 {
+	m_initialized = false;
+
 	closeEditor();
 
 	deactivate();
@@ -2650,12 +2727,47 @@ void qtractorVst3Plugin::Impl::deinitialize (void)
 	m_handler = nullptr;
 
 	clear();
+
+	// Deallocate I/O audio buffer pointers.
+	if (m_buffers_in) {
+		for (unsigned short i = 0; i < m_iAudioBusIns; ++i)
+			delete [] m_buffers_in[i].channelBuffers32;
+		delete [] m_buffers_in;
+		m_buffers_in = nullptr;
+		m_iAudioBusIns = 0;
+	}
+
+	if (m_buffers_out) {
+		for (unsigned short i = 0; i < m_iAudioBusOuts; ++i)
+			delete [] m_buffers_out[i].channelBuffers32;
+		delete [] m_buffers_out;
+		m_buffers_out = nullptr;
+		m_iAudioBusOuts = 0;
+	}
+
+	if (m_pfIDummy) {
+		delete [] m_pfIDummy;
+		m_pfIDummy = nullptr;
+	}
+
+	if (m_pfODummy) {
+		delete [] m_pfODummy;
+		m_pfODummy = nullptr;
+	}
 }
 
 
 // Do the actual (de)activation.
 void qtractorVst3Plugin::Impl::activate (void)
 {
+	// Guard against setActive(true) before setupProcessing() has been called.
+	// This can happen when setActivated() is called from loadPlugin() while
+	// the plugin list still has zero channels (and therefore process_reset()
+	// / setupProcessing() have not run yet).  The VST3 state machine requires
+	// Initialized → setupProcessing() → Setup Done before setActive(true).
+	if (!m_initialized)
+		return;
+
 	qtractorVst3PluginType *pType
 		= static_cast<qtractorVst3PluginType *> (m_pPlugin->type());
 	if (pType) {
@@ -2781,11 +2893,14 @@ bool qtractorVst3Plugin::Impl::process_reset (
 	m_events_in.clear();
 	m_events_out.clear();
 
+	const unsigned int iBufferSizeEx
+		= pAudioEngine->bufferSizeEx();
+
 	Vst::ProcessSetup setup;
 	const bool bFreewheel    = pAudioEngine->isFreewheel();
 	setup.processMode        = (bFreewheel ? Vst::kOffline :Vst::kRealtime);
 	setup.symbolicSampleSize = Vst::kSample32;
-	setup.maxSamplesPerBlock = pAudioEngine->bufferSizeEx();
+	setup.maxSamplesPerBlock = iBufferSizeEx;
 	setup.sampleRate         = float(pAudioEngine->sampleRate());
 
 	if (m_processor->setupProcessing(setup) != kResultOk)
@@ -2810,30 +2925,58 @@ bool qtractorVst3Plugin::Impl::process_reset (
 	if (recv)
 		g_hostContext.registerDataExchangeReceiver(m_processor, recv);
 
-	// Setup processor audio I/O buffers...
-	m_buffers_in.silenceFlags      = 0;
-	m_buffers_in.numChannels       = pType->audioIns();
-	m_buffers_in.channelBuffers32  = nullptr;
+	// Setup processor I/O buffers...
+	const unsigned short iChannels  = m_pPlugin->channels();
 
-	m_buffers_out.silenceFlags     = 0;
-	m_buffers_out.numChannels      = pType->audioOuts();
-	m_buffers_out.channelBuffers32 = nullptr;
+	if (m_buffers_in) {
+		if (m_pfIDummy)
+			delete [] m_pfIDummy;
+		m_pfIDummy = new float [iBufferSizeEx];
+		::memset(m_pfIDummy, 0, iBufferSizeEx * sizeof(float));
+	}
+
+	if (m_buffers_out) {
+		if (m_pfODummy)
+			delete [] m_pfODummy;
+		m_pfODummy = new float [iBufferSizeEx];
+	//	::memset(m_pfODummy, 0, iBufferSizeEx * sizeof(float));
+	}
+
+	// For each audio i/o bus/buffer...
+	//
+	if (m_buffers_in) {
+		for (unsigned short i = 0; i < m_iAudioBusIns; ++i) {
+			Vst::AudioBusBuffers& buffer = m_buffers_in[i];
+			for (int32 k = 0; k < buffer.numChannels; ++k) {
+				buffer.channelBuffers32[k] = m_pfIDummy;
+			}
+		}
+	}
+
+	if (m_buffers_out) {
+		for (unsigned short i = 0; i < m_iAudioBusOuts; ++i) {
+			Vst::AudioBusBuffers& buffer = m_buffers_out[i];
+			for (int32 k = 0; k < buffer.numChannels; ++k) {
+				buffer.channelBuffers32[k] = m_pfODummy;
+			}
+		}
+	}
 
 	// Setup processor data struct...
 	m_process_data.numSamples             = pAudioEngine->blockSize();
 	m_process_data.symbolicSampleSize     = Vst::kSample32;
 
-	if (pType->audioIns() > 0) {
-		m_process_data.numInputs          = 1;
-		m_process_data.inputs             = &m_buffers_in;
+	if (m_buffers_in) {
+		m_process_data.numInputs          = m_iAudioBusIns;
+		m_process_data.inputs             = &m_buffers_in[0];
 	} else {
 		m_process_data.numInputs          = 0;
 		m_process_data.inputs             = nullptr;
 	}
 
-	if (pType->audioOuts() > 0) {
-		m_process_data.numOutputs         = 1;
-		m_process_data.outputs            = &m_buffers_out;
+	if (m_buffers_out) {
+		m_process_data.numOutputs         = m_iAudioBusOuts;
+		m_process_data.outputs            = &m_buffers_out[0];
 	} else {
 		m_process_data.numOutputs         = 0;
 		m_process_data.outputs            = nullptr;
@@ -2854,6 +2997,12 @@ bool qtractorVst3Plugin::Impl::process_reset (
 	}
 
 //	activate();
+
+	// Mark that setupProcessing() has been called successfully; activate()
+	// checks this flag before issuing setActive(true) to avoid a VST3 state
+	// machine violation when the plugin is activated before process_reset()
+	// has had a chance to run (e.g. during session reload with a 0-channel list).
+	m_initialized = true;
 
 	return true;
 }
@@ -2968,16 +3117,35 @@ void qtractorVst3Plugin::Impl::process (
 	if (!m_processing)
 		return;
 
-	qtractorVst3PluginType *pType
-		= static_cast<qtractorVst3PluginType *> (m_pPlugin->type());
-	if (pType == nullptr)
-		return;
-
 //	m_params_out.clear();
 	m_events_out.clear();
 
-	m_buffers_in.channelBuffers32 = ins;
-	m_buffers_out.channelBuffers32 = outs;
+	// Run main processing (effectively)...
+	//
+	const unsigned short iChannels = m_pPlugin->channels();
+
+	unsigned short i;
+	unsigned short iIChannel = 0;
+	unsigned short iOChannel = 0;
+
+	// For each audio input channel...
+	if (m_buffers_in) {
+		Vst::AudioBusBuffers& buffer = m_buffers_in[0];
+		for (i = 0; i < iChannels; ++i) {
+			if (iIChannel < buffer.numChannels)
+				buffer.channelBuffers32[iIChannel++] = ins[i];
+		}
+	}
+
+	// For each audio output channel...
+	if (m_buffers_out) {
+		Vst::AudioBusBuffers& buffer = m_buffers_out[0];
+		for (i = 0; i < iChannels; ++i) {
+			if (iOChannel < buffer.numChannels)
+				buffer.channelBuffers32[iOChannel++] = outs[i];
+		}
+	}
+
 	m_process_data.numSamples = nframes;
 
 	if (m_processor->process(m_process_data) != kResultOk) {
@@ -2986,6 +3154,10 @@ void qtractorVst3Plugin::Impl::process (
 
 	m_events_in.clear();
 	m_params_in.clear();
+
+	// Wrap dangling output channels?...
+	for (i = iOChannel; i < iChannels; ++i)
+		::memset(outs[i], 0, nframes * sizeof(float));
 }
 
 
@@ -3183,6 +3355,41 @@ void qtractorVst3Plugin::Impl::clear (void)
 }
 
 
+// Create an audio bus/buffer array.
+Vst::AudioBusBuffers *qtractorVst3Plugin::Impl::createAudioBusBuffers (
+	Vst::IComponent *component, Vst::BusDirection direction,
+	unsigned short nbuses ) const
+{
+	if (!component)
+		return nullptr;
+
+	if (nbuses < 1)
+		return nullptr;
+
+	Vst::AudioBusBuffers *buffers = new Vst::AudioBusBuffers [nbuses];
+
+	unsigned short k = 0;
+	const int32 ncount = component->getBusCount(Vst::kAudio, direction);
+	for (int32 i = 0; i < ncount; ++i) {
+		Vst::BusInfo busInfo;
+		if (component->getBusInfo(Vst::kAudio, direction, i, busInfo) == kResultOk) {
+			if (busInfo.busType == Vst::kMain
+				&& (busInfo.flags & Vst::BusInfo::kDefaultActive)) {
+				Vst::AudioBusBuffers& buffer = buffers[k];
+				::memset(&buffer, 0, sizeof(buffer));
+				buffer.numChannels = busInfo.channelCount;
+				buffer.channelBuffers32 = new float * [buffer.numChannels];
+				if (++k >= nbuses)
+					break;
+			}
+		}
+	}
+
+	return buffers;
+}
+
+
+// Channel/bus (de)activation helper method.
 void qtractorVst3Plugin::Impl::activate ( Vst::IComponent *component,
 	Vst::MediaType type, Vst::BusDirection direction, bool state )
 {
@@ -3190,7 +3397,8 @@ void qtractorVst3Plugin::Impl::activate ( Vst::IComponent *component,
 	for (int32 i = 0; i < nbuses; ++i) {
 		Vst::BusInfo busInfo;
 		if (component->getBusInfo(type, direction, i, busInfo) == kResultOk) {
-			if (busInfo.flags & Vst::BusInfo::kDefaultActive) {
+			if (busInfo.busType == Vst::kMain
+				&& (busInfo.flags & Vst::BusInfo::kDefaultActive)) {
 				component->activateBus(type, direction, i, state);
 			}
 		}
@@ -3344,8 +3552,6 @@ qtractorVst3Plugin::qtractorVst3Plugin (
 	qtractorPluginList *pList, qtractorVst3PluginType *pType )
 	: qtractorPlugin(pList, pType), m_pImpl(new Impl(this)),
 		m_pEditorFrame(nullptr), m_pEditorWidget(nullptr),
-		m_ppIBuffer(nullptr), m_ppOBuffer(nullptr),
-		m_pfIDummy(nullptr), m_pfODummy(nullptr),
 		m_pMidiParser(nullptr)
 {
 	initialize();
@@ -3364,14 +3570,6 @@ qtractorVst3Plugin::~qtractorVst3Plugin (void)
 // Plugin instance initializer.
 void qtractorVst3Plugin::initialize (void)
 {
-	// Allocate I/O audio buffer pointers.
-	const unsigned short iAudioIns  = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-	if (iAudioIns > 0)
-		m_ppIBuffer = new float * [iAudioIns];
-	if (iAudioOuts > 0)
-		m_ppOBuffer = new float * [iAudioOuts];
-
 	const int32 nparams = m_pImpl->parameterCount();
 #if CONFIG_DEBUG
 	qDebug(" --- Parameters (nparams = %d) ---", nparams);
@@ -3393,9 +3591,13 @@ void qtractorVst3Plugin::initialize (void)
 		snd_midi_event_new(c_iMaxMidiData, &m_pMidiParser) == 0)
 		snd_midi_event_no_status(m_pMidiParser, 1);
 
-	freezeConfigs();
-
 	// Instantiate each instance properly...
+	// NB. freezeConfigs() must NOT be called here: it invokes
+	// IComponent::getState() before setupProcessing() (which happens
+	// inside setChannels → process_reset), violating the VST3 state
+	// machine (Initialized → Setup Done transition would be skipped).
+	// Any saved state stored in m_configs is applied by realizeConfigs()
+	// inside setChannels() after setupProcessing() completes.
 	setChannels(channels());
 }
 
@@ -3405,17 +3607,6 @@ void qtractorVst3Plugin::deinitialize (void)
 {
 	// Cleanup all plugin instances...
 	cleanup();	// setChannels(0);
-
-	// Deallocate I/O audio buffer pointers.
-	if (m_ppIBuffer)
-		delete [] m_ppIBuffer;
-	if (m_ppOBuffer)
-		delete [] m_ppOBuffer;
-
-	if (m_pfIDummy)
-		delete [] m_pfIDummy;
-	if (m_pfODummy)
-		delete [] m_pfODummy;
 
 	// Deallocate MIDI decoder.
 	if (m_pMidiParser)
@@ -3467,26 +3658,6 @@ void qtractorVst3Plugin::setChannels ( unsigned short iChannels )
 	qtractorAudioEngine *pAudioEngine = pSession->audioEngine();
 	if (pAudioEngine == nullptr)
 		return;
-
-	const unsigned int iBufferSizeEx = pAudioEngine->bufferSizeEx();
-
-	// Allocate the dummy audio I/O buffers...
-	const unsigned short iAudioIns = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-
-	if (iChannels < iAudioIns) {
-		if (m_pfIDummy)
-			delete [] m_pfIDummy;
-		m_pfIDummy = new float [iBufferSizeEx];
-		::memset(m_pfIDummy, 0, iBufferSizeEx * sizeof(float));
-	}
-
-	if (iChannels < iAudioOuts) {
-		if (m_pfODummy)
-			delete [] m_pfODummy;
-		m_pfODummy = new float [iBufferSizeEx];
-	//	::memset(m_pfODummy, 0, iBufferSizeEx * sizeof(float));
-	}
 
 	if (m_pMidiParser)
 		snd_midi_event_reset_decode(m_pMidiParser);
@@ -3734,6 +3905,7 @@ void qtractorVst3Plugin::openEditor ( QWidget *pParent )
 
 	m_pEditorWidget = new EditorWidget(pParent, wflags);
 	m_pEditorWidget->setAttribute(Qt::WA_QuitOnClose, false);
+	m_pEditorWidget->setAttribute(Qt::WA_NativeWindow);
 	m_pEditorWidget->setWindowTitle(pType->name());
 	m_pEditorWidget->setWindowIcon(QIcon::fromTheme("qtractorPlugin"));
 	m_pEditorWidget->setPlugin(this);
@@ -3869,37 +4041,9 @@ void qtractorVst3Plugin::process (
 		}
 	}
 
-	const unsigned short iChannels  = channels();
-	const unsigned short iAudioIns  = audioIns();
-	const unsigned short iAudioOuts = audioOuts();
-
-	unsigned short iIChannel = 0;
-	unsigned short iOChannel = 0;
-	unsigned short i;
-
-	// For each audio input port...
-	for (i = 0; i < iAudioIns; ++i) {
-		if (iIChannel < iChannels)
-			m_ppIBuffer[i] = ppIBuffer[iIChannel++];
-		else
-			m_ppIBuffer[i] = m_pfIDummy; // dummy input!
-	}
-
-	// For each audio output port...
-	for (i = 0; i < iAudioOuts; ++i) {
-		if (iOChannel < iChannels)
-			m_ppOBuffer[i] = ppOBuffer[iOChannel++];
-		else
-			m_ppOBuffer[i] = m_pfODummy; // dummy output!
-	}
-
 	// Run the main processor routine...
 	//
-	m_pImpl->process(m_ppIBuffer, m_ppOBuffer, nframes);
-
-	// Wrap dangling output channels?...
-	for (i = iOChannel; i < iChannels; ++i)
-		::memset(ppOBuffer[i], 0, nframes * sizeof(float));
+	m_pImpl->process(ppIBuffer, ppOBuffer, nframes);
 
 	// Process MIDI output stream, if any...
 	if (pMidiManager) {

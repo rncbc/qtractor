@@ -385,6 +385,9 @@ bool qtractorMidiClip::openMidiFile (
 		m_pKey  = new Key(this);
 		m_pData = g_hashTable.value(*m_pKey, nullptr);
 		if (m_pData) {
+			// Make sure there won't be duplicates...
+			m_pData->detach(this);
+			// Hash-linked in alright...
 			m_pData->attach(this);
 			qtractorMidiSequence *pSeq = m_pData->sequence();
 			// Initial statistics...

@@ -3705,6 +3705,7 @@ void qtractorLv2Plugin::openEditor ( QWidget *pParent )
 		// Create the new parent frame...
 		QWidget *pQtWidget = new QWidget(pParent, wflags);
 		pQtWidget->setAttribute(Qt::WA_QuitOnClose, false);
+		pQtWidget->setAttribute(Qt::WA_NativeWindow);
 		QWidget *pQtContainer = QWidget::createWindowContainer(pQtWindow, pQtWidget);
 		QVBoxLayout *pVBoxLayout = new QVBoxLayout();
 		pVBoxLayout->setContentsMargins(0, 0, 0, 0);
@@ -4611,6 +4612,7 @@ bool qtractorLv2Plugin::lv2_ui_instantiate (
 		// Create the new parent frame...
 		QWidget *pQtWidget = new QWidget(pParent, wflags);
 		pQtWidget->setAttribute(Qt::WA_QuitOnClose, false);
+		pQtWidget->setAttribute(Qt::WA_NativeWindow);
 		// Add/prepare some needed features...
 		if (!m_lv2_ui_no_user_resize) {
 			m_lv2_ui_resize.handle = pQtWidget;
