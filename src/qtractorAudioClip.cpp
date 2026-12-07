@@ -237,34 +237,10 @@ qtractorAudioClip::qtractorAudioClip ( const qtractorAudioClip& clip )
 // Destructor.
 qtractorAudioClip::~qtractorAudioClip (void)
 {
-	close();
+	qtractorAudioClip::close();
 
 	if (m_pPeak)
 		delete m_pPeak;
-}
-
-
-// Alternating overlap test.
-bool qtractorAudioClip::isOverlap ( unsigned int iOverlapSize ) const
-{
-	if (m_pData == nullptr)
-		return false;
-
-	const unsigned long iClipStart = clipStart();
-	const unsigned long iClipEnd = iClipStart + clipLength() + iOverlapSize;
-
-	QListIterator<qtractorClip *> iter(m_pData->clips());
-	while (iter.hasNext()) {
-		qtractorClip *pClip = iter.next();
-		const unsigned long iClipStart2 = pClip->clipStart();
-		const unsigned long iClipEnd2
-			= iClipStart2 + pClip->clipLength() + iOverlapSize;
-		if ((iClipStart >= iClipStart2 && iClipEnd2 >  iClipStart) ||
-			(iClipEnd   >  iClipStart2 && iClipEnd2 >= iClipEnd))
-			return true;
-	}
-
-	return false;
 }
 
 
@@ -317,32 +293,29 @@ bool qtractorAudioClip::openAudioFile ( const QString& sFilename, int iMode )
 		m_pKey  = new Key(this);
 		m_pData = g_hashTable.value(*m_pKey, nullptr);
 		if (m_pData) {
-			// First check if current clip overlaps any other...
-			const unsigned int iOverlapSize
-				= pSession->audioEngine()->bufferSize() << 1;
-			if (isOverlap(iOverlapSize)) {
-				qtractorAudioBuffer *pBuff
-					= new qtractorAudioBuffer(pTrack->syncThread(), iChannels);
-				pBuff->setOffset(clipOffset());
-				pBuff->setLength(clipLength());
-				pBuff->setGain(clipGain());
-				pBuff->setPanning(clipPanning());
-				pBuff->setTimeStretch(m_fTimeStretch);
-				pBuff->setPitchShift(m_fPitchShift);
-				pBuff->setStretcherFlags(m_iStretcherFlags);
-				if (!pBuff->open(sFilename)) {
-					delete pBuff;
-					delete m_pKey;
-					m_pKey = nullptr;
-					m_pData = nullptr;
-					return false;
-				}
-				m_pBuff = pBuff;
-				m_bBuff = true;
-			} else {
-				m_pBuff = m_pData->buffer();
-				m_bBuff = false;
+			// Make sure there won't be duplicates...
+			m_pData->detach(this);
+			// Formerly it checked if it overlapped any other
+			// but now creates it's own audio buffer, always!
+			qtractorAudioBuffer *pBuff
+				= new qtractorAudioBuffer(pTrack->syncThread(), iChannels);
+			pBuff->setOffset(clipOffset());
+			pBuff->setLength(clipLength());
+			pBuff->setGain(clipGain());
+			pBuff->setPanning(clipPanning());
+			pBuff->setTimeStretch(m_fTimeStretch);
+			pBuff->setPitchShift(m_fPitchShift);
+			pBuff->setStretcherFlags(m_iStretcherFlags);
+			if (!pBuff->open(sFilename)) {
+				delete pBuff;
+				delete m_pKey;
+				m_pKey = nullptr;
+				m_pData = nullptr;
+				return false;
 			}
+			m_pBuff = pBuff;
+			m_bBuff = true;
+			// Hash-linked in alright...
 			m_pData->attach(this);
 			// Peak files should also be created on-the-fly...
 			if (m_pPeak == nullptr || bFilenameChanged) {

@@ -193,7 +193,7 @@ Fim:	%3	Tamanho:	%4</translation>
         <translation>%1 Saída</translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="1588"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
         <source>%1 (*.%2)</source>
         <translation></translation>
     </message>
@@ -203,12 +203,12 @@ Fim:	%3	Tamanho:	%4</translation>
         <translation>Mostrar ajuda sobre opções em linha de comando</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1324"/>
+        <location filename="../qtractorMidiClip.cpp" line="1327"/>
         <source> (%1% vol)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1356"/>
+        <location filename="../qtractorMidiClip.cpp" line="1359"/>
         <source>MIDI file save: &quot;%1&quot;, track-channel: %2.</source>
         <translation>Salvar arquivo MIDI: &quot;%1&quot;, canal da pista: %2.</translation>
     </message>
@@ -324,7 +324,7 @@ Fim:	%3	Tamanho:	%4</translation>
         <translation>Uso: %1 [opções] [arquivo-da-sessão]</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1312"/>
+        <location filename="../qtractorMidiClip.cpp" line="1315"/>
         <location filename="../qtractorMidiListView.cpp" line="73"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
@@ -349,24 +349,24 @@ Fim:	%3	Tamanho:	%4</translation>
 %5</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1310"/>
+        <location filename="../qtractorMidiClip.cpp" line="1313"/>
         <source>(format %1)
 MIDI:	</source>
         <translation>(formato %1)
 MIDI:	</translation>
     </message>
     <message>
-        <location filename="../qtractorVst2Plugin.cpp" line="655"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="658"/>
         <source>Product: </source>
         <translation>Produto: </translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>step input</source>
         <translation>entrada em passos</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1842"/>
+        <location filename="../qtractorMidiClip.cpp" line="1845"/>
         <source>overdub</source>
         <translation>sobregravação</translation>
     </message>
@@ -459,12 +459,12 @@ MIDI:	</translation>
         <translation>Redefinir o tipo de editor (GUI) do plugin?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3903"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
         <source>plugin parameters</source>
         <translation>parametros do plugin</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4330"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translatorcomment>parametro_para_requisição_da_interface_lv2</translatorcomment>
@@ -627,14 +627,14 @@ MIDI:	</translation>
         <translation>Nome:	%1</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1217"/>
+        <location filename="../qtractorAudioClip.cpp" line="1190"/>
         <source>
 	(%1 semitones pitch shift)</source>
         <translation>
 	(%1 mudança de altura em semitons)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1314"/>
+        <location filename="../qtractorMidiClip.cpp" line="1317"/>
         <location filename="../qtractorMidiListView.cpp" line="67"/>
         <source>Track %1</source>
         <translation>Pista %1</translation>
@@ -671,19 +671,19 @@ MIDI:	</translation>
         <translation>Nomear sessão (uuid)</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="562"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="671"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1659"/>
+        <location filename="../qtractorClapPlugin.cpp" line="565"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="674"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1704"/>
         <source>Version: </source>
         <translation>Versão: </translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="591"/>
+        <location filename="../qtractorClapPlugin.cpp" line="594"/>
         <source>Manual: </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="597"/>
+        <location filename="../qtractorClapPlugin.cpp" line="600"/>
         <source>Support: </source>
         <translation>Ajuda: </translation>
     </message>
@@ -738,24 +738,24 @@ MIDI:	</translation>
         <translation>toma %1</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1207"/>
+        <location filename="../qtractorAudioClip.cpp" line="1180"/>
         <source> (%1 dB)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1211"/>
+        <location filename="../qtractorAudioClip.cpp" line="1184"/>
         <source> (%1 pan)</source>
         <translation> (%1 panorâmico)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1214"/>
+        <location filename="../qtractorAudioClip.cpp" line="1187"/>
         <source>
 	(%1% time stretch)</source>
         <translation>
 	(%1% distorcer-tempo)</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1345"/>
+        <location filename="../qtractorAudioClip.cpp" line="1318"/>
         <source>Audio file save: &quot;%1&quot;.</source>
         <translation>Salvar arquivo de áudio: &quot;%1&quot;.</translation>
     </message>
@@ -776,7 +776,7 @@ MIDI:	</translation>
     </message>
     <message>
         <location filename="../qtractorAudioFile.cpp" line="137"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="1591"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="1594"/>
         <source>All files (*.*)</source>
         <translation>Tudo (*.*)</translation>
     </message>
@@ -791,7 +791,7 @@ MIDI:	</translation>
         <translation>mover nó de tempo</translation>
     </message>
     <message>
-        <location filename="../qtractorAudioClip.cpp" line="1202"/>
+        <location filename="../qtractorAudioClip.cpp" line="1175"/>
         <source>
 Audio:	%1 channels, %2 Hz</source>
         <translation>
@@ -809,9 +809,9 @@ Audio:	%1 channels, %2 Hz</source>
         <translation>Arquivos de áudio (%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="578"/>
-        <location filename="../qtractorVst2Plugin.cpp" line="663"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1686"/>
+        <location filename="../qtractorClapPlugin.cpp" line="581"/>
+        <location filename="../qtractorVst2Plugin.cpp" line="666"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1731"/>
         <source>Vendor: </source>
         <translation>Fornecedor: </translation>
     </message>
@@ -856,7 +856,7 @@ Pista: &quot;%1&quot; Entrada: &quot;%2&quot; Saída: &quot;%3&quot;</translatio
         <translation>nó de atualização de tempo</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiClip.cpp" line="1317"/>
+        <location filename="../qtractorMidiClip.cpp" line="1320"/>
         <source>, %1 tracks, %2 tpqn</source>
         <translation>, %1 pistas, %2 tpqn</translation>
     </message>
@@ -953,18 +953,18 @@ Pista: &quot;%1&quot; Entrada: &quot;%2&quot; Saída: &quot;%3&quot;</translatio
         <translation>%1(%2): %3 plugin não encontrado.</translation>
     </message>
     <message>
-        <location filename="../qtractorClapPlugin.cpp" line="556"/>
-        <location filename="../qtractorVst3Plugin.cpp" line="1653"/>
+        <location filename="../qtractorClapPlugin.cpp" line="559"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1698"/>
         <source>Name: </source>
         <translation>Nome: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1673"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1718"/>
         <source>Category: </source>
         <translation>Categoria: </translation>
     </message>
     <message>
-        <location filename="../qtractorVst3Plugin.cpp" line="1680"/>
+        <location filename="../qtractorVst3Plugin.cpp" line="1725"/>
         <source>Categories: </source>
         <translation>Categorias: </translation>
     </message>

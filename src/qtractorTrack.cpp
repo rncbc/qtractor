@@ -748,7 +748,8 @@ void qtractorTrack::updateTrackName (void)
 
 QString qtractorTrack::shortTrackName ( const QString& sTrackName )
 {
-	return QString(sTrackName).remove(QRegularExpression("\n.+")).simplified();
+	static QRegularExpression rxAllAfterNewLine("\n.+");
+	return QString(sTrackName).remove(rxAllAfterNewLine).simplified();
 }
 
 
