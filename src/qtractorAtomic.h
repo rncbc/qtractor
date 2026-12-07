@@ -1,7 +1,7 @@
 // qtractorAtomic.h
 //
 /****************************************************************************
-   Copyright (C) 2005-2023, rncbc aka Rui Nuno Capela. All rights reserved.
+   Copyright (C) 2005-2026, rncbc aka Rui Nuno Capela. All rights reserved.
 
    This program is free software; you can redistribute it and/or
    modify it under the terms of the GNU General Public License
@@ -148,7 +148,7 @@ static inline int ATOMIC_CAS ( qtractorAtomic *pVal,
 #endif	// !HAVE_QATOMIC_H
 
 
-// Strict test-and-set primite.
+// Strict test-and-set primitive.
 static inline int ATOMIC_TAS ( qtractorAtomic *pVal )
 {
 	return ATOMIC_CAS(pVal, 0, 1);

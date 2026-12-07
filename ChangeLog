@@ -6,6 +6,13 @@ ChangeLog
 
 GIT HEAD
 
+- Fixed an incredible and terrible mishap when playing a loop set
+  across hash-linked audio clips. (EXPERIMENTAL)
+
+- VST3 Plug-ins: fix heap-use-after-free in DataExchange freeBlock
+  lambda; fixed state-machine violations on session reload (VST3
+  Host Checker plugin).
+
 - Fixed a potential issue with the validation of MIDI file header
   'division' field (ticks-per-beat; SMF).
 
@@ -19,6 +26,8 @@ GIT HEAD
 
 - Reversed the Shift/Ctrl modifier behavior of the Rescan button
   on whether to perform a full rescan or simply a cache refreshe.
+
+- Updated to CLAP v1.2.11
 
 
 1.7.0  2026-11-14  A Mid-Fall'26 Release.

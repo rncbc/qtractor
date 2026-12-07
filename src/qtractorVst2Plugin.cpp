@@ -194,7 +194,10 @@ public:
 		m_pWindow(nullptr),
 	#endif
 		m_pVst2Plugin(nullptr)
-		{ QWidget::setAttribute(Qt::WA_QuitOnClose, false); }
+	{
+		QWidget::setAttribute(Qt::WA_QuitOnClose, false);
+		QWidget::setAttribute(Qt::WA_NativeWindow);
+	}
 
 	// Destructor.
 	~EditorWidget() { close(); }
