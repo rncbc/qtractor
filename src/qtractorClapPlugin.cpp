@@ -1928,25 +1928,37 @@ void qtractorClapPlugin::Impl::process (
 	//
 	const unsigned short iChannels  = m_pPlugin->channels();
 
-	unsigned short i;
+	unsigned short i, k;
 	unsigned short iIChannel = 0;
 	unsigned short iOChannel = 0;
 
 	// For each audio input channel...
 	if (m_buffers_in) {
+		k = 0;
+		clap_audio_buffer& buffer = m_buffers_in[k];
 		for (i = 0; i < iChannels; ++i) {
-			clap_audio_buffer& buffer = m_buffers_in[0];
-			if (iIChannel < buffer.channel_count)
-				buffer.data32[iIChannel++] = ins[i];
+			if (iIChannel >= buffer.channel_count) {
+				if (++k >= m_iAudioPortIns)
+					break;
+				buffer = m_buffers_in[k];
+				iIChannel = 0;
+			}
+			buffer.data32[iIChannel++] = ins[i];
 		}
 	}
 
 	// For each audio output channel...
 	if (m_buffers_out) {
+		k = 0;
+		clap_audio_buffer& buffer = m_buffers_out[k];
 		for (i = 0; i < iChannels; ++i) {
-			clap_audio_buffer& buffer = m_buffers_out[0];
-			if (iOChannel < buffer.channel_count)
-				buffer.data32[iOChannel++] = outs[i];
+			if (iOChannel >= buffer.channel_count) {
+				if (++k >= m_iAudioPortOuts)
+					break;
+				buffer = m_buffers_out[k];
+				iOChannel = 0;
+			}
+			buffer.data32[iOChannel++] = outs[i];
 		}
 	}
 
@@ -1967,7 +1979,7 @@ void qtractorClapPlugin::Impl::process (
 	}
 
 	// Wrap dangling output channels?...
-	for (i = iOChannel; i < iChannels; ++i)
+	for (i = iOChannel; i < iChannels && k < 1; ++i)
 		::memset(outs[i], 0, nframes * sizeof(float));
 }
 
