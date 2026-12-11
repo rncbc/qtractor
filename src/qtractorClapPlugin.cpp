@@ -1715,10 +1715,7 @@ bool qtractorClapPlugin::Impl::process_reset (
 	m_nframes_max = iBufferSizeEx;
 
 	// Setup processor I/O buffers...
-	const unsigned short iChannels  = m_pPlugin->channels();
-	const unsigned short iAudioIns  = pType->audioIns();
-	const unsigned short iAudioOuts = pType->audioOuts();
-
+	//
 	if (m_buffers_in) {
 		if (m_pfIDummy)
 			delete [] m_pfIDummy;
@@ -1760,7 +1757,7 @@ bool qtractorClapPlugin::Impl::process_reset (
 
 	if (m_buffers_in) {
 		m_process.audio_inputs_count = m_iAudioPortIns;
-		m_process.audio_inputs = &m_buffers_in[0];
+		m_process.audio_inputs = m_buffers_in;
 	} else {
 		m_process.audio_inputs_count = 0;
 		m_process.audio_inputs = nullptr;
@@ -1768,7 +1765,7 @@ bool qtractorClapPlugin::Impl::process_reset (
 
 	if (m_buffers_out) {
 		m_process.audio_outputs_count = m_iAudioPortOuts;
-		m_process.audio_outputs = &m_buffers_out[0];
+		m_process.audio_outputs = m_buffers_out;
 	} else {
 		m_process.audio_outputs_count = 0;
 		m_process.audio_outputs = nullptr;
@@ -1935,30 +1932,28 @@ void qtractorClapPlugin::Impl::process (
 	// For each audio input channel...
 	if (m_buffers_in) {
 		k = 0;
-		clap_audio_buffer& buffer = m_buffers_in[k];
 		for (i = 0; i < iChannels; ++i) {
-			if (iIChannel >= buffer.channel_count) {
+			clap_audio_buffer& buffer = m_buffers_in[k];
+			buffer.data32[iIChannel] = ins[i];
+			if (++iIChannel >= buffer.channel_count) {
 				if (++k >= m_iAudioPortIns)
 					break;
-				buffer = m_buffers_in[k];
 				iIChannel = 0;
 			}
-			buffer.data32[iIChannel++] = ins[i];
 		}
 	}
 
 	// For each audio output channel...
 	if (m_buffers_out) {
 		k = 0;
-		clap_audio_buffer& buffer = m_buffers_out[k];
 		for (i = 0; i < iChannels; ++i) {
-			if (iOChannel >= buffer.channel_count) {
+			clap_audio_buffer& buffer = m_buffers_out[k];
+			buffer.data32[iOChannel] = outs[i];
+			if (++iOChannel >= buffer.channel_count) {
 				if (++k >= m_iAudioPortOuts)
 					break;
-				buffer = m_buffers_out[k];
 				iOChannel = 0;
 			}
-			buffer.data32[iOChannel++] = outs[i];
 		}
 	}
 
