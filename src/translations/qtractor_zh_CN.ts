@@ -11174,7 +11174,7 @@ Data: </source>
     <name>qtractorMidiEditorForm</name>
     <message>
         <location filename="../qtractorMidiEditorForm.ui" line="34"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2746"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2744"/>
         <source>MIDI Editor</source>
         <translation>MIDI 编辑器</translation>
     </message>
@@ -11732,7 +11732,7 @@ Data: </source>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.ui" line="846"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2994"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2992"/>
         <source>&amp;None</source>
         <translation>无(&amp;N)</translation>
     </message>
@@ -12984,7 +12984,7 @@ Data: </source>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="360"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2781"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2779"/>
         <source>MOD</source>
         <translation>修改</translation>
     </message>
@@ -12995,7 +12995,7 @@ Data: </source>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="368"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2786"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2784"/>
         <source>REC</source>
         <translation>录音</translation>
     </message>
@@ -13006,7 +13006,7 @@ Data: </source>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="376"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2795"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2793"/>
         <source>MUTE</source>
         <translation>静音</translation>
     </message>
@@ -13059,22 +13059,22 @@ Do you want to save the changes?</source>
         <translation>所有文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2607"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2605"/>
         <source>MIDI Editor Shortcuts</source>
         <translation>MIDI 编辑器快捷方式</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2761"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2759"/>
         <source>Channel %1</source>
         <translation>通道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2764"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2762"/>
         <source>Track %1</source>
         <translation>轨道 %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2771"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2769"/>
         <source>[modified]</source>
         <translation>[修改]</translation>
     </message>
