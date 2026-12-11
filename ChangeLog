@@ -7,10 +7,13 @@ ChangeLog
 GIT HEAD
 
 - MIDI clip editor (aka. piano-roll): fixed Transport/Step/Forward
-  and Transport/Step/Note/Forward actions to be operational again.
+  and Transport/Step/Note/Forward actions to be operational again;
+  added visual guides for all non-chromatic Scales.
 
 - Fixed an incredible and terrible mishap when playing a loop set
-  across hash-linked audio clips. (EXPERIMENTAL)
+  across hash-linked audio clips.
+
+- VST3 and CLAP Plug-ins: complete multi-audio bus/port compliance.
 
 - VST3 Plug-ins: fix heap-use-after-free in DataExchange freeBlock
   lambda; fixed state-machine violations on session reload (VST3
@@ -22,7 +25,7 @@ GIT HEAD
 - Audio clip editor: introducing the local thumb view and toolbar.
   (View/Toolbars/Thumb)
 
-- Improved MP3 audio file length estimation. (EXPERIMENTAL)
+- Improved MP3 audio file length estimation.
 
 - Audio clip editor: avoid working with read-only audio file types
   (eg. MP3).
