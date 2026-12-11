@@ -11171,7 +11171,7 @@ Données :</translation>
     <name>qtractorMidiEditorForm</name>
     <message>
         <location filename="../qtractorMidiEditorForm.ui" line="34"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2746"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2744"/>
         <source>MIDI Editor</source>
         <translation>Éditeur MIDI</translation>
     </message>
@@ -11729,7 +11729,7 @@ Données :</translation>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.ui" line="846"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2994"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2992"/>
         <source>&amp;None</source>
         <translation>&amp;Rien</translation>
     </message>
@@ -12981,7 +12981,7 @@ Données :</translation>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="360"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2781"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2779"/>
         <source>MOD</source>
         <translation></translation>
     </message>
@@ -12992,7 +12992,7 @@ Données :</translation>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="368"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2786"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2784"/>
         <source>REC</source>
         <translation>ENR</translation>
     </message>
@@ -13003,7 +13003,7 @@ Données :</translation>
     </message>
     <message>
         <location filename="../qtractorMidiEditorForm.cpp" line="376"/>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2795"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2793"/>
         <source>MUTE</source>
         <translation>MUET</translation>
     </message>
@@ -13056,22 +13056,22 @@ Voulez-vous sauvegarder les changements ?</translation>
         <translation>Tous les fichiers (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2607"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2605"/>
         <source>MIDI Editor Shortcuts</source>
         <translation>Raccourcis de l’éditeur MIDI</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2761"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2759"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2764"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2762"/>
         <source>Track %1</source>
         <translation>Piste %1</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEditorForm.cpp" line="2771"/>
+        <location filename="../qtractorMidiEditorForm.cpp" line="2769"/>
         <source>[modified]</source>
         <translation>[modifié]</translation>
     </message>
