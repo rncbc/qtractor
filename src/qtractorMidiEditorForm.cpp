@@ -2391,7 +2391,6 @@ void qtractorMidiEditorForm::transportStepForward (void)
 	if (iPlayHead < iClipStart) {
 		iPlayHead = iClipStart;
 	} else {
-		unsigned long iPlayHead = pSession->playHead();
 		const unsigned short iSnapPerBeat = pTimeScale->snapPerBeat();
 		if (iSnapPerBeat > 0) {
 			// Step-forward a beat/fraction...
@@ -2539,7 +2538,6 @@ void qtractorMidiEditorForm::transportStepNoteForward (void)
 	} else {
 		const bool bSendNotes
 			= m_pMidiEditor->isSendNotesEx();
-		unsigned long iPlayHead = pSession->playHead();
 		qtractorMidiSequence *pSeq = m_pMidiEditor->sequence();
 		if (pSeq) {
 			// Step-forward a note event...
