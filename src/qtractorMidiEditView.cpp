@@ -144,7 +144,7 @@ void qtractorMidiEditView::updateContentsHeight (void)
 	qtractorScrollView::resizeContents(
 		qtractorScrollView::contentsWidth(),
 		m_pEditor->editList()->contentsHeight());
-	
+
 //	updateContents();
 }
 
@@ -343,12 +343,31 @@ void qtractorMidiEditView::updatePixmap ( int cx, int cy )
 	const int ch = qtractorScrollView::contentsHeight() - cy;
 	const int q = (cy / h1);
 
+	const int iScaleKey  = m_pEditor->snapToScaleKey();
+	const int iScaleType = m_pEditor->snapToScaleType();
+	const bool bScaleGuide = (iScaleType > 0 && !m_pEditor->isDrumMode());
+
+	QColor rgbScaleKey = pal.highlight().color();
+	rgbScaleKey.setAlpha(60);
+
+	const QBrush brushOutOfScale(
+		bDark ? QColor(200, 200, 200, 30) : QColor(50, 50, 50, 40),
+		Qt::DiagCrossPattern);
+
 	int n = 127 - q;
 	int y = q * h1 - cy;
-	while (y < h && y < ch) {
+	while (y < h && y < ch && n >= 0) {
 		const int k = (n % 12);
-		if (k == 1 || k == 3 || k == 6 || k == 8 || k == 10)
-			painter.fillRect(0, y + 1, w, h1, rgbDark);
+		const bool bOutOfScale = (bScaleGuide
+			&& qtractorMidiEditor::snapToScale(n, iScaleKey, iScaleType) != n);
+		if (bOutOfScale) {
+			painter.fillRect(0, y + 1, w, h1, brushOutOfScale);
+		} else {
+			if (k == 1 || k == 3 || k == 6 || k == 8 || k == 10)
+				painter.fillRect(0, y + 1, w, h1, rgbDark);
+			if (bScaleGuide && k == iScaleKey)
+				painter.fillRect(0, y + 1, w, h1, rgbScaleKey);
+		}
 		if (k == 11) {
 			painter.setPen(rgbLine);
 			painter.drawLine(0, y - 1, w, y - 1);

@@ -2685,7 +2685,7 @@ void qtractorMidiEditorForm::stabilizeForm (void)
 	qtractorMidiClip *pMidiClip = m_pMidiEditor->midiClip();
 	if (pMidiClip)
 		pTrack = pMidiClip->track();
-	
+
 	m_ui.fileSaveAction->setEnabled(m_iDirtyCount > 0);
 	m_ui.fileMuteAction->setEnabled(pMidiClip != nullptr);
 	m_ui.fileMuteAction->setChecked(pMidiClip && pMidiClip->isClipMute());
@@ -3009,8 +3009,8 @@ void qtractorMidiEditorForm::updateZoomMenu (void)
 	m_ui.viewZoomAllAction->setChecked(
 		iZoomMode == qtractorMidiEditor::ZoomAll);
 }
- 
- 
+
+
 // Snap-per-beat view menu builder.
 void qtractorMidiEditorForm::updateSnapMenu (void)
 {
@@ -3239,12 +3239,14 @@ void qtractorMidiEditorForm::snapPerBeatChanged ( int iSnap )
 void qtractorMidiEditorForm::snapToScaleKeyChanged ( int iSnapToScaleKey )
 {
 	m_pMidiEditor->setSnapToScaleKey(iSnapToScaleKey);
+	m_pMidiEditor->updateContents();
 }
 
 
 void qtractorMidiEditorForm::snapToScaleTypeChanged ( int iSnapToScaleType )
 {
 	m_pMidiEditor->setSnapToScaleType(iSnapToScaleType);
+	m_pMidiEditor->updateContents();
 }
 
 
@@ -3337,4 +3339,3 @@ void qtractorMidiEditorForm::sizeChanged (void)
 
 
 // end of qtractorMidiEditorForm.cpp
-
