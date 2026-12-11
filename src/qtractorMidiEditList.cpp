@@ -175,7 +175,7 @@ void qtractorMidiEditList::updatePixmap ( int /*cx*/, int cy )
 	const int ch = qtractorScrollView::contentsHeight() - cy;
 
 	const float hk = (12.0f * m_iItemHeight) / 7.0f;	// Key height.
-	const int wk = (w << 1) / 3;						// Key width.
+	const int wk = qMin(32, (w << 1) / 3);				// Key width.
 	const int w3 = (wk * 6) / 10;
 
 	const int q0 = (cy / m_iItemHeight);
@@ -260,6 +260,49 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
 			? QColor(255,   0, 120, 120)
 			: QColor(120, 120, 255, 120));
 	}
+
+	// Draw note/drum names above the highlight when panel is widened...
+	const int w = qtractorScrollView::viewport()->width();
+	const int wk = qMin(32, (w << 1) / 3);
+	const int x = w - wk;
+	if (x > 36 && m_iItemHeight >= 10) {
+		const int cy = qtractorScrollView::contentsY();
+		const int ch = qtractorScrollView::contentsHeight() - cy;
+		const int h  = qtractorScrollView::viewport()->height();
+		const int q0 = (cy / m_iItemHeight);
+
+		painter.setFont(qtractorScrollView::font());
+		painter.setPen(Qt::darkGray);
+
+		const int wAvail = x - 36;
+		const int wNum   = (wAvail > 38 ? 22 : 0);
+
+		int n = 127 - q0;
+		int y = q0 * m_iItemHeight - cy;
+		while (y < h && y < ch && n >= 0) {
+			painter.setPen(n == m_iNoteOn ? Qt::white : Qt::darkGray);
+			const QString sName = m_pEditor->noteName(n);
+			const QString sStd  = qtractorMidiEditor::defaultNoteName(n, false);
+			QString sLabel = sName;
+			if (sName == sStd && sLabel.contains('/')) {
+				const int iSlash = sLabel.indexOf('/');
+				const int iOct   = (n / 12) - 1;
+				sLabel = sLabel.left(iSlash) + QString::number(iOct);
+			}
+			painter.drawText(
+				QRect(32, y, wAvail - wNum, m_iItemHeight),
+				Qt::AlignVCenter | Qt::AlignLeft,
+				sLabel);
+			if (wNum > 0) {
+				painter.drawText(
+					QRect(x - 4 - wNum, y, wNum, m_iItemHeight),
+					Qt::AlignVCenter | Qt::AlignRight,
+					QString::number(n));
+			}
+			y += m_iItemHeight;
+			--n;
+		}
+	}
 }
 
 
@@ -287,7 +330,9 @@ int qtractorMidiEditList::noteAt ( const QPoint& pos ) const
 	const int ch = qtractorScrollView::contentsHeight();
 
 	QWidget *pViewport = qtractorScrollView::viewport();
-	const int xk = (pViewport->width() << 1) / 3;
+	const int w = pViewport->width();
+	const int wk = qMin(32, (w << 1) / 3);
+	const int xk = w - wk + (wk * 6) / 10;
 	int iNote = (ch - pos.y()) / m_iItemHeight;
 	if (pos.x() >=  xk) {
 		int k = (iNote % 12);
@@ -363,7 +408,7 @@ QPainterPath qtractorMidiEditList::notePath ( int iNote ) const
 	// This stands for the keyboard area...
 	QWidget *pViewport = qtractorScrollView::viewport();
 	const int w = pViewport->width();
-	const float wk = float(w << 1) / 3.0f;
+	const float wk = float(qMin(32, (w << 1) / 3));
 	const float xk = float(w - wk) + 2.0f;
 	float yk, hk;
 	int k = (iNote % 12);
@@ -396,6 +441,14 @@ QPainterPath qtractorMidiEditList::notePath ( int iNote ) const
 		path.addRect(xk, yk, wk, hk);
 	}
 #endif
+
+	// Extend highlight across the label area when widened...
+	if (xk > 34.0f) {
+		QPainterPath pathLabel;
+		pathLabel.addRect(32.0f, float(127 - iNote) * float(m_iItemHeight) + 1.0f,
+			xk - 34.0f, float(m_iItemHeight));
+		path = path.united(pathLabel);
+	}
 
 	const QRect&  rect = path.boundingRect().toRect();
 	const QPoint& cpos = rect.topLeft();
