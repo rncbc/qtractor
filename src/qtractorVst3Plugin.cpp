@@ -2926,8 +2926,7 @@ bool qtractorVst3Plugin::Impl::process_reset (
 		g_hostContext.registerDataExchangeReceiver(m_processor, recv);
 
 	// Setup processor I/O buffers...
-	const unsigned short iChannels  = m_pPlugin->channels();
-
+	//
 	if (m_buffers_in) {
 		if (m_pfIDummy)
 			delete [] m_pfIDummy;
@@ -2968,7 +2967,7 @@ bool qtractorVst3Plugin::Impl::process_reset (
 
 	if (m_buffers_in) {
 		m_process_data.numInputs          = m_iAudioBusIns;
-		m_process_data.inputs             = &m_buffers_in[0];
+		m_process_data.inputs             = m_buffers_in;
 	} else {
 		m_process_data.numInputs          = 0;
 		m_process_data.inputs             = nullptr;
@@ -2976,7 +2975,7 @@ bool qtractorVst3Plugin::Impl::process_reset (
 
 	if (m_buffers_out) {
 		m_process_data.numOutputs         = m_iAudioBusOuts;
-		m_process_data.outputs            = &m_buffers_out[0];
+		m_process_data.outputs            = m_buffers_out;
 	} else {
 		m_process_data.numOutputs         = 0;
 		m_process_data.outputs            = nullptr;
@@ -3124,25 +3123,35 @@ void qtractorVst3Plugin::Impl::process (
 	//
 	const unsigned short iChannels = m_pPlugin->channels();
 
-	unsigned short i;
+	unsigned short i, k;
 	unsigned short iIChannel = 0;
 	unsigned short iOChannel = 0;
 
 	// For each audio input channel...
 	if (m_buffers_in) {
-		Vst::AudioBusBuffers& buffer = m_buffers_in[0];
+		k = 0;
 		for (i = 0; i < iChannels; ++i) {
-			if (iIChannel < buffer.numChannels)
-				buffer.channelBuffers32[iIChannel++] = ins[i];
+			Vst::AudioBusBuffers& buffer = m_buffers_in[k];
+			buffer.channelBuffers32[iIChannel] = ins[i];
+			if (++iIChannel >= buffer.numChannels) {
+				if (++k >= m_iAudioBusIns)
+					break;
+				iIChannel = 0;
+			}
 		}
 	}
 
 	// For each audio output channel...
 	if (m_buffers_out) {
-		Vst::AudioBusBuffers& buffer = m_buffers_out[0];
+		k = 0;
 		for (i = 0; i < iChannels; ++i) {
-			if (iOChannel < buffer.numChannels)
-				buffer.channelBuffers32[iOChannel++] = outs[i];
+			Vst::AudioBusBuffers& buffer = m_buffers_out[k];
+			buffer.channelBuffers32[iOChannel] = outs[i];
+			if (++iOChannel >= buffer.numChannels) {
+				if (++k >= m_iAudioBusOuts)
+					break;
+				iOChannel = 0;
+			}
 		}
 	}
 
@@ -3156,7 +3165,7 @@ void qtractorVst3Plugin::Impl::process (
 	m_params_in.clear();
 
 	// Wrap dangling output channels?...
-	for (i = iOChannel; i < iChannels; ++i)
+	for (i = iOChannel; i < iChannels && k < 1; ++i)
 		::memset(outs[i], 0, nframes * sizeof(float));
 }
 
@@ -3378,7 +3387,7 @@ Vst::AudioBusBuffers *qtractorVst3Plugin::Impl::createAudioBusBuffers (
 				Vst::AudioBusBuffers& buffer = buffers[k];
 				::memset(&buffer, 0, sizeof(buffer));
 				buffer.numChannels = busInfo.channelCount;
-				buffer.channelBuffers32 = new float * [buffer.numChannels];
+				buffer.channelBuffers32 = new float * [busInfo.channelCount];
 				if (++k >= nbuses)
 					break;
 			}

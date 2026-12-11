@@ -6,6 +6,9 @@ ChangeLog
 
 GIT HEAD
 
+- MIDI clip editor (aka. piano-roll): fixed Transport/Step/Forward
+  and Transport/Step/Note/Forward actions to be operational again.
+
 - Fixed an incredible and terrible mishap when playing a loop set
   across hash-linked audio clips. (EXPERIMENTAL)
 
