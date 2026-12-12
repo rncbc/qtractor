@@ -363,7 +363,8 @@ void qtractorMidiEditView::updatePixmap ( int cx, int cy )
 		if (bOutOfScale) {
 			painter.fillRect(0, y + 1, w, h1, brushOutOfScale);
 		} else {
-			if (k == 1 || k == 3 || k == 6 || k == 8 || k == 10)
+			if (!bScaleGuide
+				&& (k == 1 || k == 3 || k == 6 || k == 8 || k == 10))
 				painter.fillRect(0, y + 1, w, h1, rgbDark);
 			if (bScaleGuide && k == iScaleKey)
 				painter.fillRect(0, y + 1, w, h1, rgbScaleKey);
