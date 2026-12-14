@@ -6,6 +6,9 @@ ChangeLog
 
 GIT HEAD
 
+- Added a minimum recording duration of 24 ticks for MIDI notes.
+  (EXPERIMENTAL)
+
 - MIDI clip editor (aka. piano-roll): fixed Transport/Step/Forward
   and Transport/Step/Note/Forward actions to be operational again;
   added visual guides for all non-chromatic Scales.
