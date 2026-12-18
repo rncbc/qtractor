@@ -49,6 +49,7 @@
 #include <QFileInfo>
 #include <QFile>
 #include <QDir>
+#include <QDirIterator>
 
 #include <algorithm>
 
@@ -2746,12 +2747,25 @@ bool qtractorPluginList::loadPluginFilename (
 	qtractorPluginFactory *pPluginFactory
 		= qtractorPluginFactory::getInstance();
 	if (pPluginFactory) {
+		const QStringList& paths = pPluginFactory->pluginPaths(typeHint);
 		const QString& fname = (fi.isRelative() ? sFilename : fi.fileName());
-		QStringListIterator iter(pPluginFactory->pluginPaths(typeHint));
+		QStringListIterator iter(paths);
 		while (iter.hasNext()) {
 			fi.setFile(QDir(iter.next()), fname);
 			if (fi.exists() && fi.isReadable()) {
 				sFilename = fi.absoluteFilePath();
+				return true;
+			}
+		}
+		const QString& sBinName = fi.fileName();
+		iter.toFront();
+		while (iter.hasNext()) {
+			QDirIterator dirIter(iter.next(),
+				QStringList() << sBinName,
+				QDir::Files | QDir::Readable,
+				QDirIterator::Subdirectories);
+			if (dirIter.hasNext()) {
+				sFilename = dirIter.next();
 				return true;
 			}
 		}

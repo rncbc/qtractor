@@ -17,8 +17,8 @@
 
 Summary:	An Audio/MIDI multi-track sequencer
 Name:		qtractor
-Version:	1.7.0
-Release:	26.1
+Version:	1.7.1
+Release:	27.1
 License:	GPL-2.0-or-later
 Group:		Productivity/Multimedia/Sound/Midi
 Source:		%{name}-%{version}.tar.gz
@@ -171,5 +171,7 @@ cmake --install build
 
 
 %changelog
+* Sat Dec 19 2026 Rui Nuno Capela <rncbc@rncbc.org> 1.7.1
+- An Early-Winter'26 Release.
 * Sat Nov 14 2026 Rui Nuno Capela <rncbc@rncbc.org> 1.7.0
 - A Mid-Fall'26 Release.

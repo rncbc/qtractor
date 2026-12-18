@@ -4,13 +4,18 @@ Qtractor - An Audio/MIDI multi-track sequencer
 ChangeLog
 
 
-GIT HEAD
+1.7.1  2026-12-19  An Early-Winter'26 Release.
+
+- Added a minimum recording duration of 24 ticks for MIDI notes.
 
 - MIDI clip editor (aka. piano-roll): fixed Transport/Step/Forward
-  and Transport/Step/Note/Forward actions to be operational again.
+  and Transport/Step/Note/Forward actions to be operational again;
+  added visual guides for all non-chromatic Scales.
 
 - Fixed an incredible and terrible mishap when playing a loop set
-  across hash-linked audio clips. (EXPERIMENTAL)
+  across hash-linked audio clips.
+
+- VST3 and CLAP Plug-ins: complete multi-audio bus/port compliance.
 
 - VST3 Plug-ins: fix heap-use-after-free in DataExchange freeBlock
   lambda; fixed state-machine violations on session reload (VST3
@@ -22,7 +27,7 @@ GIT HEAD
 - Audio clip editor: introducing the local thumb view and toolbar.
   (View/Toolbars/Thumb)
 
-- Improved MP3 audio file length estimation. (EXPERIMENTAL)
+- Improved MP3 audio file length estimation.
 
 - Audio clip editor: avoid working with read-only audio file types
   (eg. MP3).
