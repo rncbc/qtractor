@@ -27,6 +27,7 @@
 #include "qtractorTrackView.h"
 #include "qtractorTrackCommand.h"
 #include "qtractorTrackButton.h"
+#include "qtractorPlugin.h"
 
 #include "qtractorInstrument.h"
 #include "qtractorAudioEngine.h"

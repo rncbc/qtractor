@@ -227,7 +227,7 @@ if (CONFIG_LIBLO OR CONFIG_XUNIQUE OR CONFIG_OSC)
   find_package (Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Network)
 endif ()
 
-find_package (Qt${QT_VERSION_MAJOR}LinguistTools)
+# find_package (Qt${QT_VERSION_MAJOR}LinguistTools) -- disabled for local build
 
 include (CheckIncludeFile)
 include (CheckIncludeFiles)

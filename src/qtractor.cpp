@@ -25,6 +25,7 @@
 #include "qtractorMainForm.h"
 
 #include "qtractorPaletteForm.h"
+#include "qtractorModerne.h"
 
 #include <QLibraryInfo>
 #include <QTranslator>
@@ -586,6 +587,9 @@ int main ( int argc, char **argv )
 		return 2;
 	}
 
+	// Initialize Moderne theme engine (registers palette confs from resources).
+	qtractorModerne::initialize(&options.settings());
+
 	// Custom style sheet (QSS)...
 	if (!options.sCustomStyleSheet.isEmpty()) {
 		app.setStyleSheet(
@@ -625,10 +629,24 @@ int main ( int argc, char **argv )
 		}
 	}
 
+	// Determine if a Moderne theme is selected.
+	const QString& colorTheme = options.sCustomColorTheme;
+	const bool moderneSelected = qtractorModerne::isModerneThemeName(colorTheme);
+
+	// If no color theme is explicitly selected, default to Moderne Dark.
+	if (colorTheme.isEmpty()) {
+		options.sCustomColorTheme = "Moderne Dark";
+	}
+
 	QPalette pal(app.palette());
 	if (qtractorPaletteForm::namedPalette(
 			&options.settings(), options.sCustomColorTheme, pal))
 		app.setPalette(pal);
+
+	// Apply Moderne theme if selected (overrides palette/style/QSS/icons).
+	if (moderneSelected) {
+		qtractorModerne::apply(qtractorModerne::schemeFromThemeName(colorTheme));
+	}
 
 	// Set default base font...
 	if (options.iBaseFontSize > 0)

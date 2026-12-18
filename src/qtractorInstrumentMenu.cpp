@@ -28,6 +28,7 @@
 #include "qtractorSession.h"
 #include "qtractorMidiEngine.h"
 #include "qtractorMidiManager.h"
+#include "qtractorPlugin.h"
 
 #include <QMenu>
 #include <QProxyStyle>

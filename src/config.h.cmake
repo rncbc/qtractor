@@ -72,7 +72,7 @@
 #cmakedefine CONFIG_LIBAUBIO @CONFIG_LIBAUBIO@
 
 /* Define if MINIBPM submodule is available. */
-#cmakedefine CONFIG_MINIBPM @CONFIG_MINIBPM@
+#cmakedefine CONFIG_MINIBPM
 
 /* Define if LIBLO library is available. */
 #cmakedefine CONFIG_LIBLO @CONFIG_LIBLO@

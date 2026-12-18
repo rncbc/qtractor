@@ -44,7 +44,7 @@
 #include <aubio/aubio.h>
 #endif
 
-#ifdef CONFIG_MINIBPM
+#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 #include "minibpm/src/MiniBpm.cpp"
 #endif
 
@@ -60,7 +60,7 @@ struct audioClipTempoDetectData
 		ibuf = new_fvec(nstep);
 		obuf = new_fvec(1);
 	#endif
-	#ifdef CONFIG_MINIBPM
+	#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 		minibpm = new breakfastquay::MiniBPM * [iChannels];
 		for (unsigned short i = 0; i < channels; ++i)
 			minibpm[i] = new breakfastquay::MiniBPM(iSampleRate);
@@ -75,7 +75,7 @@ struct audioClipTempoDetectData
 		del_fvec(ibuf);
 		del_aubio_tempo(aubio);
 	#endif
-	#ifdef CONFIG_MINIBPM
+	#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 		for (unsigned short i = 0; i < channels; ++i)
 			delete minibpm[i];
 		delete [] minibpm;
@@ -92,7 +92,7 @@ struct audioClipTempoDetectData
 	fvec_t *obuf;
 	QList<unsigned long> beats;
 #endif
-#ifdef CONFIG_MINIBPM
+#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 	breakfastquay::MiniBPM **minibpm;
 #endif
 };
@@ -127,7 +127,7 @@ static void audioClipTempoDetect (
 	}
 #endif
 
-#ifdef CONFIG_MINIBPM
+#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 	for (unsigned short i = 0; i < pData->channels; ++i) {
 		pData->minibpm[i]->process(ppFrames[i], iFrames);
 	}
@@ -687,7 +687,7 @@ void qtractorTempoAdjustForm::tempoDetect (void)
 
 #endif	// CONFIG_LIBAUBIO
 
-#ifdef CONFIG_MINIBPM
+#if defined(CONFIG_MINIBPM) && CONFIG_MINIBPM
 
 	unsigned short i;
 

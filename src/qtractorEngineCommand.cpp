@@ -34,6 +34,7 @@
 #include "qtractorTrackList.h"
 #include "qtractorMixer.h"
 #include "qtractorMeter.h"
+#include "qtractorPlugin.h"
 
 
 //----------------------------------------------------------------------
