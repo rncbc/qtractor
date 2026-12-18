@@ -413,7 +413,7 @@ MIDI:	</source>
     </message>
     <message>
         <location filename="../qtractorMidiTimer.cpp" line="66"/>
-        <location filename="../qtractorPlugin.cpp" line="272"/>
+        <location filename="../qtractorPlugin.cpp" line="273"/>
         <source>(default)</source>
         <translation>(défaut)</translation>
     </message>
@@ -515,22 +515,22 @@ MIDI:	</source>
         <translation>Format SMF 1</translation>
     </message>
     <message>
-        <location filename="../qtractorPlugin.cpp" line="263"/>
+        <location filename="../qtractorPlugin.cpp" line="264"/>
         <source>(Any)</source>
         <translation>(Tous)</translation>
     </message>
     <message>
-        <location filename="../qtractorPlugin.cpp" line="294"/>
+        <location filename="../qtractorPlugin.cpp" line="295"/>
         <source>Activate</source>
         <translation>Activer</translation>
     </message>
     <message>
-        <location filename="../qtractorPlugin.cpp" line="611"/>
+        <location filename="../qtractorPlugin.cpp" line="612"/>
         <source>Aux Send: %1</source>
         <translation>Envoi aux : %1</translation>
     </message>
     <message>
-        <location filename="../qtractorPlugin.cpp" line="2512"/>
+        <location filename="../qtractorPlugin.cpp" line="2513"/>
         <source>%1(%2): %3 plugin not found.</source>
         <translation>%1(%2): greffon %3 introuvable.</translation>
     </message>
