@@ -84,8 +84,8 @@ void qtractorMidiSequence::addNoteEvent ( qtractorMidiEvent *pEvent )
 
 	const unsigned long t1 = pNoteEvent->time(); // Last NOTEON...
 	const unsigned long t2 = pEvent->time();     // This NOTEON/OFF.
-	if (t2 > t1) {
-		pNoteEvent->setDuration(t2 - t1);
+	if (t2 >= t1) {
+		pNoteEvent->setDuration(qMax(t2 - t1, 24UL));
 		if (m_duration < t2)
 			m_duration = t2;
 	}
