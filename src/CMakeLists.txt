@@ -9,6 +9,10 @@ set (CMAKE_AUTORCC ON)
 if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/config.h)
   file (REMOVE ${CMAKE_CURRENT_SOURCE_DIR}/config.h)
 endif ()
+
+# Force CONFIG_MINIBPM to 0 since submodule is not available
+set (CONFIG_MINIBPM 0)
+
 configure_file (config.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config.h)
 
 set (HEADERS
@@ -151,6 +155,7 @@ set (HEADERS
   qtractorMidiToolsForm.h
   qtractorOptionsForm.h
   qtractorPaletteForm.h
+  qtractorModerne.h
   qtractorPasteRepeatForm.h
   qtractorPluginForm.h
   qtractorPluginSelectForm.h
@@ -292,6 +297,7 @@ set (SOURCES
   qtractorMidiToolsForm.cpp
   qtractorOptionsForm.cpp
   qtractorPaletteForm.cpp
+  qtractorModerne.cpp
   qtractorPasteRepeatForm.cpp
   qtractorPluginForm.cpp
   qtractorPluginSelectForm.cpp
@@ -337,27 +343,30 @@ set (RESOURCES
   qtractor.qrc
 )
 
-set (TRANSLATIONS
-  translations/qtractor_cs.ts
-  translations/qtractor_de.ts
-  translations/qtractor_es.ts
-  translations/qtractor_fr.ts
-  translations/qtractor_it.ts
-  translations/qtractor_ja.ts
-  translations/qtractor_pt_BR.ts
-  translations/qtractor_ru.ts
-  translations/qtractor_sv.ts
-  translations/qtractor_uk.ts
-  translations/qtractor_zh_CN.ts
-)
+# Translations disabled for local build without Qt6LinguistTools
+# set (TRANSLATIONS
+#   translations/qtractor_cs.ts
+#   translations/qtractor_de.ts
+#   translations/qtractor_es.ts
+#   translations/qtractor_fr.ts
+#   translations/qtractor_it.ts
+#   translations/qtractor_ja.ts
+#   translations/qtractor_pt_BR.ts
+#   translations/qtractor_ru.ts
+#   translations/qtractor_sv.ts
+#   translations/qtractor_uk.ts
+#   translations/qtractor_zh_CN.ts
+# )
+#
+# if (QT_VERSION VERSION_LESS 5.15.0)
+#   qt5_add_translation (QM_FILES ${TRANSLATIONS})
+# else ()
+#   qt_add_translation (QM_FILES ${TRANSLATIONS})
+# endif ()
+#
+# add_custom_target (translations ALL DEPENDS ${QM_FILES})
 
-if (QT_VERSION VERSION_LESS 5.15.0)
-  qt5_add_translation (QM_FILES ${TRANSLATIONS})
-else ()
-  qt_add_translation (QM_FILES ${TRANSLATIONS})
-endif ()
-
-add_custom_target (translations ALL DEPENDS ${QM_FILES})
+set (QM_FILES)
 
 if (WIN32)
   set (RC_FILE ${CMAKE_CURRENT_SOURCE_DIR}/win32/${PROJECT_NAME}.rc)
@@ -372,13 +381,13 @@ if (WIN32)
   endif ()
 endif ()
 
-if (APPLE)
-  set (ICON_FILE ${CMAKE_CURRENT_SOURCE_DIR}/images/${PROJECT_NAME}.icns)
-  list (APPEND SOURCES ${ICON_FILE})
-  set (MACOSX_BUNDLE_ICON_FILE ${PROJECT_NAME}.icns)
-  set_source_files_properties (${ICON_FILE} PROPERTIES
-    MACOSX_PACKAGE_LOCATION Resources)
-endif ()
+# if (APPLE)
+#   set (ICON_FILE ${CMAKE_CURRENT_SOURCE_DIR}/images/${PROJECT_NAME}.icns)
+#   list (APPEND SOURCES ${ICON_FILE})
+#   set (MACOSX_BUNDLE_ICON_FILE ${PROJECT_NAME}.icns)
+#   set_source_files_properties (${ICON_FILE} PROPERTIES
+#     MACOSX_PACKAGE_LOCATION Resources)
+# endif ()
 
 if (CONFIG_VST3SDK)
   add_definitions(-DNDEBUG)
@@ -579,7 +588,24 @@ if (UNIX AND NOT APPLE)
   install (FILES instruments/Standard1.ins
     DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/instruments)
   install (FILES palette/KXStudio.conf palette/Wonton\ Soup.conf
+           palette/Moderne\ Dark.conf palette/Moderne\ Light.conf
     DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/palette)
+
+  # Moderne theme QSS files
+  install (FILES themes/moderne-dark.qss themes/moderne-light.qss
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/themes)
+
+  # Moderne icons (dark and light)
+  file (GLOB MODERNE_DARK_ICONS "images/moderne/dark/*.svg")
+  file (GLOB MODERNE_LIGHT_ICONS "images/moderne/light/*.svg")
+  if (MODERNE_DARK_ICONS)
+    install (FILES ${MODERNE_DARK_ICONS}
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/images/moderne/dark)
+  endif ()
+  if (MODERNE_LIGHT_ICONS)
+    install (FILES ${MODERNE_LIGHT_ICONS}
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/images/moderne/light)
+  endif ()
 endif ()
 
 if (WIN32)

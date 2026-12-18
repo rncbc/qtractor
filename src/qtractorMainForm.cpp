@@ -64,6 +64,7 @@
 #include "qtractorSessionForm.h"
 #include "qtractorOptionsForm.h"
 #include "qtractorPaletteForm.h"
+#include "qtractorModerne.h"
 #include "qtractorConnectForm.h"
 #include "qtractorShortcutForm.h"
 #include "qtractorMidiControlForm.h"
@@ -5843,12 +5844,26 @@ void qtractorMainForm::viewOptions (void)
 			else
 				updateCustomStyleTheme();
 		}
+		// Handle Moderne theme switching: switching between Moderne Dark/Light
+		// does not require restart; switching away from Moderne is handled by
+		// updateCustomColorTheme which calls deactivate().
+		bool oldWasModerne = qtractorModerne::isModerneThemeName(sOldCustomColorTheme);
+		bool newIsModerne = qtractorModerne::isModerneThemeName(m_pOptions->sCustomColorTheme);
 		if ((sOldCustomColorTheme != m_pOptions->sCustomColorTheme) ||
 			(optionsForm.isDirtyCustomColorThemes())) {
-			if (m_pOptions->sCustomColorTheme.isEmpty())
-				iNeedRestart |= RestartProgram;
-			else
+			if (oldWasModerne && newIsModerne) {
+				// Switching between Moderne Dark <-> Light: just re-apply, no restart.
 				updateCustomColorTheme();
+			} else if (!newIsModerne) {
+				// Switching to non-Moderne: handled by updateCustomColorTheme (deactivates if needed).
+				if (m_pOptions->sCustomColorTheme.isEmpty())
+					iNeedRestart |= RestartProgram;
+				else
+					updateCustomColorTheme();
+			} else {
+				// Switching from non-Moderne to Moderne.
+				updateCustomColorTheme();
+			}
 		}
 		if (optionsForm.isDirtyMeterColors())
 			qtractorMeterValue::updateAll();
@@ -8440,13 +8455,30 @@ void qtractorMainForm::updateCustomColorTheme (void)
 	if (m_pOptions == nullptr)
 		return;
 
-	if (m_pOptions->sCustomColorTheme.isEmpty())
+	const QString& colorTheme = m_pOptions->sCustomColorTheme;
+	const bool moderneSelected = qtractorModerne::isModerneThemeName(colorTheme);
+	const bool wasModerneActive = qtractorModerne::isActive();
+
+	// If switching to a Moderne theme, apply it.
+	if (moderneSelected) {
+		if (!wasModerneActive || qtractorModerne::activeScheme() != qtractorModerne::schemeFromThemeName(colorTheme)) {
+			qtractorModerne::apply(qtractorModerne::schemeFromThemeName(colorTheme));
+		}
+		return;
+	}
+
+	// If switching away from Moderne, deactivate it first.
+	if (wasModerneActive) {
+		qtractorModerne::deactivate();
+	}
+
+	if (colorTheme.isEmpty())
 		return;
 
 	QPalette pal(QApplication::palette());
 
 	if (qtractorPaletteForm::namedPalette(
-			&m_pOptions->settings(), m_pOptions->sCustomColorTheme, pal)) {
+			&m_pOptions->settings(), colorTheme, pal)) {
 
 		QApplication::setPalette(pal);
 
@@ -8468,6 +8500,10 @@ void qtractorMainForm::updateCustomStyleTheme (void)
 	if (m_pOptions == nullptr)
 		return;
 
+	// If Moderne is active, style changes are handled by Moderne (Fusion + QSS).
+	if (qtractorModerne::isActive())
+		return;
+
 	if (m_pOptions->sCustomStyleTheme.isEmpty())
 		return;
 
@@ -8480,6 +8516,10 @@ void qtractorMainForm::updateCustomStyleTheme (void)
 void qtractorMainForm::updateCustomStyleSheet (void)
 {
 	if (m_pOptions == nullptr)
+		return;
+
+	// If Moderne is active, QSS is managed by Moderne (theme QSS only).
+	if (qtractorModerne::isActive())
 		return;
 
 	qApp->setStyleSheet(styleSheet(m_pOptions->sCustomStyleSheet));
