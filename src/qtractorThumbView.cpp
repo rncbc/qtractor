@@ -535,4 +535,21 @@ void qtractorThumbView::keyPressEvent ( QKeyEvent *pKeyEvent )
 }
 
 
+// Handle zoom with mouse wheel.
+void qtractorThumbView::wheelEvent ( QWheelEvent *pWheelEvent )
+{
+	qtractorMainForm *pMainForm = qtractorMainForm::getInstance();
+	if (pMainForm == nullptr)
+		return;
+
+	if (pWheelEvent->modifiers() & Qt::ControlModifier) {
+		const int delta = pWheelEvent->angleDelta().y();
+		if (delta > 0)
+			pMainForm->tracks()->zoomIn();
+		else
+			pMainForm->tracks()->zoomOut();
+	}
+}
+
+
 // end of qtractorThumbView.cpp

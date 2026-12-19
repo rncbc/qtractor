@@ -410,7 +410,8 @@ void qtractorAudioEditView::updatePixmap ( int cx, int /*cy*/ )
 	//
 	// Draw the clip(s) contents...
 	//
-	const int w1 = pTimeScale->pixelFromFrame(f0 + m_pEditor->length()) - dx;
+	const int w1
+		= qMax(0, pTimeScale->pixelFromFrame(f0 + m_pEditor->length()) - dx);
 	const QRect clipRect(0, 2, qMin(w, w1), h);
 	painter.setRenderHint(QPainter::Antialiasing, true);
 	drawAudioPeak(painter, dx, clipRect);
@@ -422,7 +423,8 @@ void qtractorAudioEditView::updatePixmap ( int cx, int /*cy*/ )
 	if (w1 < w)
 		painter.fillRect(w1, 0, w - w1, h, shade);
 
-	const int w2 = pTimeScale->pixelFromFrame(f0 + m_pEditor->fileLength()) - dx;
+	const int w2
+		= qMax(0, pTimeScale->pixelFromFrame(f0 + m_pEditor->fileLength()) - dx);
 	if (w1 > w2 && w2 < w) {
 		const bool bDark = (rgbBase.value() < 0x7f);
 		painter.fillRect(w2, 0, w1 - w2, h, QBrush(

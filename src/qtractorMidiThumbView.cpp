@@ -531,4 +531,17 @@ void qtractorMidiThumbView::keyPressEvent ( QKeyEvent *pKeyEvent )
 }
 
 
+// Handle zoom with mouse wheel.
+void qtractorMidiThumbView::wheelEvent ( QWheelEvent *pWheelEvent )
+{
+	if (pWheelEvent->modifiers() & Qt::ControlModifier) {
+		const int delta = pWheelEvent->angleDelta().y();
+		if (delta > 0)
+			m_pEditor->zoomIn();
+		else
+			m_pEditor->zoomOut();
+	}
+}
+
+
 // end of qtractorMidiThumbView.cpp

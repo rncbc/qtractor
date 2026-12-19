@@ -4,6 +4,12 @@ Qtractor - An Audio/MIDI multi-track sequencer
 ChangeLog
 
 
+GIT HEAD
+
+- Fixed crash when zooming in the audio editor, specially when
+  dealing with short audio files. (EXPERIMENTAL)
+
+
 1.7.1  2026-12-19  An Early-Winter'26 Release.
 
 - Added a minimum recording duration of 24 ticks for MIDI notes.
