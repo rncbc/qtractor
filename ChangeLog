@@ -6,6 +6,11 @@ ChangeLog
 
 GIT HEAD
 
+- Fixed crash that occurred when maximizing an audio clip editor
+  window with the thumbnail view visible, then reopening it after
+  moving the clip from its original location in the main view.
+  (EXPERIMENTAL)
+
 - Fixed crash when zooming in the audio editor, specially when
   dealing with short audio files. (EXPERIMENTAL)
 
