@@ -5844,7 +5844,7 @@ void qtractorMainForm::viewOptions (void)
 				updateCustomStyleTheme();
 		}
 		if ((sOldCustomColorTheme != m_pOptions->sCustomColorTheme) ||
-			(optionsForm.isDirtyCustomColorThemes())) {
+			(optionsForm.isDirtyCustomColors())) {
 			if (m_pOptions->sCustomColorTheme.isEmpty())
 				iNeedRestart |= RestartProgram;
 			else

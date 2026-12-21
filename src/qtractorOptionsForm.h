@@ -29,6 +29,11 @@
 class qtractorOptions;
 class qtractorTimeScale;
 
+class QSettings;
+
+class QRegularExpressionValidator;
+class Qstyle;
+
 
 //----------------------------------------------------------------------------
 // qtractorOptionsForm -- UI wrapper form.
@@ -50,8 +55,8 @@ public:
 	// Spacial meter colors dirty flag.
 	bool isDirtyMeterColors() const;
 
-	// Spacial custom color themes dirty flag.
-	bool isDirtyCustomColorThemes() const;
+	// Spacial custom color/style themes dirty flag.
+	bool isDirtyCustomColors() const;
 
 protected slots:
 
@@ -65,8 +70,6 @@ protected slots:
 	void updateMetroNoteNames();
 	void displayFormatChanged(int);
 	void editCustomColorThemes();
-	void chooseCustomStyleSheet();
-	void chooseCustomIconsTheme();
 	void changeAudioMeterLevel(int);
 	void changeMidiMeterLevel(int);
 	void changeAudioMeterColor(const QString&);
@@ -74,6 +77,15 @@ protected slots:
 	void chooseAudioMeterColor();
 	void chooseMidiMeterColor();
 	void resetMeterColors();
+	void customColorThemeChanged(int);
+	void customStyleThemeChanged(int);
+	void customStyleSheetChanged(int);
+	void customIconsThemeChanged(int);
+	void chooseCustomIconsTheme();
+	void chooseCustomStyleSheet();
+	void customThemeChanged(const QString&);
+	void saveCustomTheme();
+	void deleteCustomTheme();
 	void choosePluginType(int);
 	void changePluginPath(const QString&);
 	void choosePluginPath();
@@ -114,6 +126,25 @@ protected:
 	void resetCustomColorThemes(const QString& sCustomColorTheme);
 	void resetCustomStyleThemes(const QString& sCustomStyleTheme);
 
+	// Custom theme preset file setter/getter.
+	void setCustomThemeFile(const QString& sName, const QString& sFilename);
+	QString customThemeFile(const QString& sName) const;
+
+	// Custom theme preset repopulator.
+	void resetCustomThemes(const QString& sCustomTheme);
+
+	// Custom theme preset file I/O helpers.
+	QStringList customThemesList() const;
+
+	// Update Save/Delete button enabled states.
+	void updateCustomThemes();
+
+	// Custom theme preview helpers.
+	void previewCustomColorTheme(const QString& sColorTheme);
+	void previewCustomStyleTheme(const QString& sStyleTheme);
+	void previewCustomStyleSheet(const QString& sStyleSheet);
+	void previewCustomIconsTheme(const QString& sIconsTheme);
+
 	// Session format ext/suffix table initializer.
 	static void initSessionFormats();
 
@@ -124,7 +155,6 @@ private:
 
 	// Instance variables...
 	qtractorOptions *m_pOptions;
-	int m_iDirtyCount;
 
 	qtractorTimeScale *m_pTimeScale;
 
@@ -132,10 +162,16 @@ private:
 	QColor *m_paAudioMeterColors;
 	QColor *m_paMidiMeterColors;
 
+	int m_iDirtyCount;
+
 	int m_iDirtyMeterColors;
 
-	// Custom color themes flag.
-	int m_iDirtyCustomColorThemes;
+	int m_iDirtyCustomTheme;
+	int m_iDirtyCustomColors;
+
+	QRegularExpressionValidator *m_pCustomValidator;
+
+	QStyle *m_pCustomStyle;
 
 	// Plug-ins path cache.
 	QStringList m_ladspaPaths;

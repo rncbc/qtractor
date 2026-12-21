@@ -6,6 +6,12 @@ ChangeLog
 
 GIT HEAD
 
+- A new custom theme preset manager has been added to the Options
+  dialog (View/Options.../Display/Custom): a named theme preset
+  bundles custom color palette, widget style, style sheet and icons
+  theme into a portable .qth file, which can be saved, loaded and
+  deleted from the theme preset manager. (EXPERIMENTAL)
+
 - Fixed MIDI Bank MSB select mode not respected during playback.
   (EXPERIMENTAL) (GH#561)
 

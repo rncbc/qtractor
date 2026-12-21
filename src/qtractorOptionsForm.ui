@@ -26,8 +26,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>520</width>
-    <height>360</height>
+    <width>640</width>
+    <height>520</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -3125,6 +3125,138 @@
            <number>4</number>
           </property>
           <item row="0" column="0">
+             <widget class="QLabel" name="CustomThemeTextLabel">
+              <property name="font">
+               <font>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
+              </property>
+              <property name="text">
+               <string>Theme &amp;name:</string>
+              </property>
+              <property name="buddy">
+               <cstring>CustomThemeComboBox</cstring>
+              </property>
+             </widget>
+          </item>
+          <item row="0" column="1" colspan="3">
+             <widget class="QComboBox" name="CustomThemeComboBox">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                <horstretch>1</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="font">
+               <font>
+                <weight>50</weight>
+                <bold>false</bold>
+               </font>
+              </property>
+              <property name="toolTip">
+               <string>Custom theme preset name</string>
+              </property>
+              <property name="editable">
+               <bool>true</bool>
+              </property>
+              <property name="insertPolicy">
+               <enum>QComboBox::NoInsert</enum>
+              </property>
+             </widget>
+          </item>
+          <item row="0" column="4" colspan="3">
+           <layout class="QHBoxLayout">
+            <property name="margin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QToolButton" name="CustomThemeSaveToolButton">
+             <property name="font">
+              <font>
+               <weight>50</weight>
+               <bold>false</bold>
+              </font>
+             </property>
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>22</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>24</width>
+                <height>24</height>
+               </size>
+              </property>
+              <property name="icon">
+               <iconset theme="formSave" />
+              </property>
+              <property name="focusPolicy">
+               <enum>Qt::TabFocus</enum>
+              </property>
+              <property name="toolTip">
+               <string>Save current settings as a custom theme preset</string>
+              </property>
+              <property name="text">
+               <string>&amp;Save</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="CustomThemeDeleteToolButton">
+             <property name="font">
+              <font>
+               <weight>50</weight>
+               <bold>false</bold>
+              </font>
+             </property>
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>22</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>24</width>
+                <height>24</height>
+               </size>
+              </property>
+              <property name="icon">
+               <iconset theme="formRemove" />
+              </property>
+              <property name="focusPolicy">
+               <enum>Qt::TabFocus</enum>
+              </property>
+              <property name="toolTip">
+               <string>Delete the selected custom theme preset</string>
+              </property>
+              <property name="text">
+               <string>&amp;Delete</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer>
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item row="1" column="0">
            <widget class="QLabel" name="CustomColorThemeTextLabel">
             <property name="font">
              <font>
@@ -3143,13 +3275,19 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="1" colspan="2">
+          <item row="1" column="1" colspan="2">
            <widget class="QComboBox" name="CustomColorThemeComboBox">
             <property name="font">
              <font>
               <weight>50</weight>
               <bold>false</bold>
              </font>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
             </property>
             <property name="toolTip">
              <string>Custom color palette theme</string>
@@ -3174,7 +3312,7 @@
             </item>
            </widget>
           </item>
-          <item row="0" column="3">
+          <item row="1" column="3">
            <widget class="QToolButton" name="CustomColorThemeToolButton">
             <property name="minimumSize">
              <size>
@@ -3205,7 +3343,7 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="5">
+          <item row="1" column="5">
            <widget class="QLabel" name="CustomStyleThemeTextLabel">
             <property name="font">
              <font>
@@ -3224,13 +3362,19 @@
             </property>
            </widget>
           </item>
-          <item row="0" column="6" colspan="2">
+          <item row="1" column="6" colspan="2">
            <widget class="QComboBox" name="CustomStyleThemeComboBox">
             <property name="font">
              <font>
               <weight>50</weight>
               <bold>false</bold>
              </font>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
             </property>
             <property name="toolTip">
              <string>Custom widget style theme</string>
@@ -3245,7 +3389,7 @@
             </item>
            </widget>
           </item>
-          <item row="1" column="0">
+          <item row="2" column="0">
            <widget class="QLabel" name="CustomIconsThemeTextLabel">
             <property name="font">
              <font>
@@ -3264,13 +3408,19 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="1" colspan="2">
+          <item row="2" column="1" colspan="2">
            <widget class="QComboBox" name="CustomIconsThemeComboBox">
             <property name="font">
              <font>
               <weight>50</weight>
               <bold>false</bold>
              </font>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
             </property>
             <property name="toolTip">
              <string>Custom icons theme directory</string>
@@ -3285,7 +3435,7 @@
             </item>
            </widget>
           </item>
-          <item row="1" column="3">
+          <item row="2" column="3">
            <widget class="QToolButton" name="CustomIconsThemeToolButton">
             <property name="font">
              <font>
@@ -3322,7 +3472,7 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="5">
+          <item row="2" column="5">
            <widget class="QLabel" name="CustomStyleSheetTextLabel">
             <property name="font">
              <font>
@@ -3341,13 +3491,19 @@
             </property>
            </widget>
           </item>
-          <item row="1" column="6" colspan="2">
+          <item row="2" column="6" colspan="2">
            <widget class="QComboBox" name="CustomStyleSheetComboBox">
             <property name="font">
              <font>
               <weight>50</weight>
               <bold>false</bold>
              </font>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
             </property>
             <property name="toolTip">
              <string>Custom style sheet (*.qss)</string>
@@ -3362,7 +3518,7 @@
             </item>
            </widget>
           </item>
-          <item row="1" column="8">
+          <item row="2" column="8">
            <widget class="QToolButton" name="CustomStyleSheetToolButton">
             <property name="font">
              <font>
@@ -5066,6 +5222,9 @@
   <tabstop>UseNativeDialogsCheckBox</tabstop>
   <tabstop>SyncViewHoldCheckBox</tabstop>
   <tabstop>TrackColorSaturationSpinBox</tabstop>
+  <tabstop>CustomThemeComboBox</tabstop>
+  <tabstop>CustomThemeSaveToolButton</tabstop>
+  <tabstop>CustomThemeDeleteToolButton</tabstop>
   <tabstop>CustomColorThemeComboBox</tabstop>
   <tabstop>CustomColorThemeToolButton</tabstop>
   <tabstop>CustomStyleThemeComboBox</tabstop>

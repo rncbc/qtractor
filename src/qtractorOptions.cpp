@@ -453,6 +453,8 @@ void qtractorOptions::loadOptions (void)
 	sCustomStyleTheme = m_settings.value("/StyleTheme").toString();
 	sCustomStyleSheet = m_settings.value("/StyleSheet").toString();
 	sCustomIconsTheme = m_settings.value("/IconsTheme").toString();
+	sCustomThemeDir   = m_settings.value("/ThemeDir").toString();
+	sCustomTheme      = m_settings.value("/Theme").toString();
 	m_settings.endGroup();
 
 	m_settings.endGroup(); // Preferences
@@ -805,6 +807,8 @@ void qtractorOptions::saveOptions (void)
 	m_settings.setValue("/StyleTheme", sCustomStyleTheme);
 	m_settings.setValue("/StyleSheet", sCustomStyleSheet);
 	m_settings.setValue("/IconsTheme", sCustomIconsTheme);
+	m_settings.setValue("/ThemeDir",   sCustomThemeDir);
+	m_settings.setValue("/Theme",      sCustomTheme);
 	m_settings.endGroup();
 
 	m_settings.endGroup(); // Preferences

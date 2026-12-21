@@ -15,7 +15,7 @@
 
    You should have received a copy of the GNU General Public License along
    with this program; if not, write to the Free Software Foundation, Inc.,
-   51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+   51 Franklin Street, Fifth Floor, Boston,5 MA 02110-1301 USA.
 
 *****************************************************************************/
 
@@ -51,11 +51,14 @@
 #include <QFontDialog>
 #include <QColorDialog>
 #include <QMessageBox>
-#include <QValidator>
+#include <QRegularExpressionValidator>
 #include <QHeaderView>
 #include <QUrl>
 
 #include <QStyleFactory>
+
+#include <QSettings>
+#include <QDir>
 
 
 // Needed for logf() and powf()
@@ -66,6 +69,19 @@ static inline float log10f2 ( float x )
 
 static inline float pow10f2 ( float x )
 	{ return ::powf(10.0f, 0.05f * x); }
+
+
+// Local static consts.
+static const char *CustomThemeGroup    = "/CustomTheme";
+
+static const char *CustomColorThemeKey = "/ColorTheme";
+static const char *CustomStyleThemeKey = "/StyleTheme";
+static const char *CustomStyleSheetKey = "/StyleSheet";
+static const char *CustomIconsThemeKey = "/IconsTheme";
+
+static const char *CustomThemesGroup   = "/CustomThemes";
+
+static const char *CustomThemeSuffix   = "qth";
 
 
 //----------------------------------------------------------------------------
@@ -205,6 +221,10 @@ qtractorOptionsForm::qtractorOptionsForm ( QWidget *pParent )
 
 //	updateMetroNoteNames();
 
+	// Set dialog validators...
+	m_pCustomValidator = new QRegularExpressionValidator(QRegularExpression("[^/\\\\]+"));
+	m_ui.CustomThemeComboBox->setValidator(m_pCustomValidator);
+
 	// Plugin path types...
 	m_ui.PluginTypeComboBox->clear();
 #ifdef CONFIG_LADSPA
@@ -249,7 +269,11 @@ qtractorOptionsForm::qtractorOptionsForm ( QWidget *pParent )
 
 	// Initialize dirty control state.
 	m_iDirtyCount = 0;
-	m_iDirtyCustomColorThemes = 0;
+
+	m_iDirtyCustomTheme  = 0;
+	m_iDirtyCustomColors = 0;
+
+	m_pCustomStyle = nullptr;
 
 	m_iDirtyLadspaPaths = 0;
 	m_iDirtyDssiPaths   = 0;
@@ -499,24 +523,33 @@ qtractorOptionsForm::qtractorOptionsForm ( QWidget *pParent )
 	QObject::connect(m_ui.SessionAutoSaveSpinBox,
 		SIGNAL(valueChanged(int)),
 		SLOT(changed()));
+	QObject::connect(m_ui.CustomThemeComboBox,
+		SIGNAL(editTextChanged(const QString&)),
+		SLOT(customThemeChanged(const QString&)));
+	QObject::connect(m_ui.CustomThemeSaveToolButton,
+		SIGNAL(clicked()),
+		SLOT(saveCustomTheme()));
+	QObject::connect(m_ui.CustomThemeDeleteToolButton,
+		SIGNAL(clicked()),
+		SLOT(deleteCustomTheme()));
 	QObject::connect(m_ui.CustomColorThemeComboBox,
 		SIGNAL(activated(int)),
-		SLOT(changed()));
+		SLOT(customColorThemeChanged(int)));
 	QObject::connect(m_ui.CustomColorThemeToolButton,
 		SIGNAL(clicked()),
 		SLOT(editCustomColorThemes()));
 	QObject::connect(m_ui.CustomStyleThemeComboBox,
 		SIGNAL(activated(int)),
-		SLOT(changed()));
+		SLOT(customStyleThemeChanged(int)));
 	QObject::connect(m_ui.CustomStyleSheetComboBox,
 		SIGNAL(activated(int)),
-		SLOT(changed()));
+		SLOT(customStyleSheetChanged(int)));
 	QObject::connect(m_ui.CustomStyleSheetToolButton,
 		SIGNAL(clicked()),
 		SLOT(chooseCustomStyleSheet()));
 	QObject::connect(m_ui.CustomIconsThemeComboBox,
 		SIGNAL(activated(int)),
-		SLOT(changed()));
+		SLOT(customIconsThemeChanged(int)));
 	QObject::connect(m_ui.CustomIconsThemeToolButton,
 		SIGNAL(clicked()),
 		SLOT(chooseCustomIconsTheme()));
@@ -685,6 +718,11 @@ qtractorOptionsForm::~qtractorOptionsForm (void)
 	delete [] m_paAudioMeterColors;
 
 	if (m_pTimeScale) delete m_pTimeScale;
+
+	if (m_pCustomValidator)
+		delete m_pCustomValidator;
+	if (m_pCustomStyle)
+		delete m_pCustomStyle;
 }
 
 
@@ -854,6 +892,8 @@ void qtractorOptionsForm::setOptions ( qtractorOptions *pOptions )
 		m_ui.CustomIconsThemeComboBox,
 		m_pOptions->sCustomIconsTheme);
 
+	resetCustomThemes(m_pOptions->sCustomTheme);
+
 	// Load Display options...
 	QFont font;
 	// Messages font.
@@ -988,6 +1028,9 @@ void qtractorOptionsForm::setOptions ( qtractorOptions *pOptions )
 	// Done. Restart clean.
 	m_iDirtyCount = 0;
 
+	m_iDirtyCustomTheme  = 0;
+	m_iDirtyCustomColors = 0;
+
 	m_iDirtyLadspaPaths = 0;
 	m_iDirtyDssiPaths   = 0;
 	m_iDirtyVst2Paths   = 0;
@@ -1022,10 +1065,10 @@ bool qtractorOptionsForm::isDirtyMeterColors (void) const
 }
 
 
-// Special custom color themes dirty flag.
-bool qtractorOptionsForm::isDirtyCustomColorThemes (void) const
+// Special custom color/style themes dirty flag.
+bool qtractorOptionsForm::isDirtyCustomColors (void) const
 {
-	return (m_iDirtyCustomColorThemes > 0);
+	return (m_iDirtyCustomColors > 0);
 }
 
 // Accept settings (OK button slot).
@@ -1169,6 +1212,15 @@ void qtractorOptionsForm::accept (void)
 			m_pOptions->sCustomStyleTheme.clear();
 		m_pOptions->sCustomStyleSheet = m_pOptions->comboBoxCurrentFile(m_ui.CustomStyleSheetComboBox);
 		m_pOptions->sCustomIconsTheme = m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
+		// Custom theme preset name — store the current name, if not default.
+		if (m_iDirtyCustomTheme > 0 ||
+			m_ui.CustomThemeComboBox->currentIndex() < 1) {
+			m_pOptions->sCustomTheme.clear();
+			m_iDirtyCustomTheme = 0;
+		} else {
+			m_pOptions->sCustomTheme
+				= m_ui.CustomThemeComboBox->currentText().trimmed();
+		}
 	#ifdef CONFIG_OSC
 		// OSC options..
 		m_pOptions->bOscServer = m_ui.OscServerCheckBox->isChecked();
@@ -1423,174 +1475,6 @@ void qtractorOptionsForm::displayFormatChanged ( int iDisplayFormat )
 }
 
 
-// Custom color palette theme manager.
-void qtractorOptionsForm::editCustomColorThemes (void)
-{
-	qtractorPaletteForm form(this);
-	form.setSettings(&m_pOptions->settings());
-
-	QString sCustomColorTheme;
-	int iDirtyCustomColorTheme = 0;
-
-	const int iCustomColorTheme
-		= m_ui.CustomColorThemeComboBox->currentIndex();
-	if (iCustomColorTheme > 0) {
-		sCustomColorTheme = m_ui.CustomColorThemeComboBox->itemText(iCustomColorTheme);
-		form.setPaletteName(sCustomColorTheme);
-	}
-
-	if (form.exec() == QDialog::Accepted) {
-		sCustomColorTheme = form.paletteName();
-		++iDirtyCustomColorTheme;
-	}
-
-	if (iDirtyCustomColorTheme > 0 || form.isDirty()) {
-		++m_iDirtyCustomColorThemes;
-		resetCustomColorThemes(sCustomColorTheme);
-		changed();
-	}
-}
-
-
-// Custom color palette themes settler.
-void qtractorOptionsForm::resetCustomColorThemes (
-	const QString& sCustomColorTheme )
-{
-	m_ui.CustomColorThemeComboBox->clear();
-	m_ui.CustomColorThemeComboBox->addItem(
-		tr(g_pszDefName));
-	m_ui.CustomColorThemeComboBox->addItems(
-		qtractorPaletteForm::namedPaletteList(&m_pOptions->settings()));
-
-	int iCustomColorTheme = 0;
-	if (!sCustomColorTheme.isEmpty()) {
-		iCustomColorTheme = m_ui.CustomColorThemeComboBox->findText(
-			sCustomColorTheme);
-		if (iCustomColorTheme < 0)
-			iCustomColorTheme = 0;
-	}
-	m_ui.CustomColorThemeComboBox->setCurrentIndex(iCustomColorTheme);
-}
-
-
-// Custom widget style themes settler.
-void qtractorOptionsForm::resetCustomStyleThemes (
-	const QString& sCustomStyleTheme )
-{
-	m_ui.CustomStyleThemeComboBox->clear();
-	m_ui.CustomStyleThemeComboBox->addItem(
-		tr(g_pszDefName));
-	m_ui.CustomStyleThemeComboBox->addItems(
-		QStyleFactory::keys());
-
-	int iCustomStyleTheme = 0;
-	if (!sCustomStyleTheme.isEmpty()) {
-		iCustomStyleTheme = m_ui.CustomStyleThemeComboBox->findText(
-			sCustomStyleTheme);
-		if (iCustomStyleTheme < 0)
-			iCustomStyleTheme = 0;
-	}
-	m_ui.CustomStyleThemeComboBox->setCurrentIndex(iCustomStyleTheme);
-}
-
-
-void qtractorOptionsForm::chooseCustomStyleSheet (void)
-{
-	if (m_pOptions == nullptr)
-		return;
-
-	QString sFilename = m_ui.CustomStyleSheetComboBox->currentText();
-
-	const QString  sExt("qss");
-	const QString& sTitle  = tr("Open Style Sheet");
-
-	QStringList filters;
-	filters.append(tr("Style Sheet files (*.%1)").arg(sExt));
-	filters.append(tr("All files (*.*)"));
-	const QString& sFilter = filters.join(";;");
-
-	QWidget *pParentWidget = nullptr;
-	QFileDialog::Options options;
-	if (m_pOptions->bDontUseNativeDialogs) {
-		options |= QFileDialog::DontUseNativeDialog;
-		pParentWidget = QWidget::window();
-	}
-#if 1//QT_VERSION < QT_VERSION_CHECK(4, 4, 0)
-	sFilename = QFileDialog::getOpenFileName(pParentWidget,
-		sTitle, sFilename, sFilter, nullptr, options);
-#else
-	QFileDialog fileDialog(pParentWidget,
-		sTitle, sFilename, sFilter);
-	fileDialog.setAcceptMode(QFileDialog::AcceptOpen);
-	fileDialog.setFileMode(QFileDialog::ExistingFiles);
-	fileDialog.setDefaultSuffix(sExt);
-	QList<QUrl> urls(fileDialog.sidebarUrls());
-	urls.append(QUrl::fromLocalFile(m_pOptions->sSessionDir));
-	fileDialog.setSidebarUrls(urls);
-	fileDialog.setOptions(options);
-	if (fileDialog.exec())
-		sFilename = fileDialog.selectedFiles().first();
-#endif
-
-	if (sFilename.isEmpty())
-		return;
-
-	if (m_pOptions->setComboBoxCurrentFile(
-			m_ui.CustomStyleSheetComboBox, sFilename)) {
-		changed();
-	}
-}
-
-
-// Custom icons theme (directory) chooser.
-void qtractorOptionsForm::chooseCustomIconsTheme (void)
-{
-	if (m_pOptions == nullptr)
-		return;
-
-	QString sIconsDir = m_ui.CustomIconsThemeComboBox->currentText();
-
-	const QString& sTitle
-		= tr("Icons Theme Directory");
-
-	QWidget *pParentWidget = nullptr;
-	QFileDialog::Options options = QFileDialog::ShowDirsOnly;
-	if (m_pOptions->bDontUseNativeDialogs) {
-		options |= QFileDialog::DontUseNativeDialog;
-		pParentWidget = QWidget::window();
-	}
-#if 1// QT_VERSION < QT_VERSION_CHECK(4, 4, 0)
-	// Ask for the directory...
-	sIconsDir = QFileDialog::getExistingDirectory(pParentWidget,
-		sTitle, sIconsDir, options);
-#else
-	// Construct open-directory dialog...
-	QFileDialog fileDialog(pParentWidget, sTitle, sIconsDir);
-	// Set proper open-file modes...
-	fileDialog.setAcceptMode(QFileDialog::AcceptOpen);
-	fileDialog.setFileMode(QFileDialog::DirectoryOnly);
-	// Stuff sidebar...
-	QList<QUrl> urls(fileDialog.sidebarUrls());
-	urls.append(QUrl::fromLocalFile(m_pOptions->sIconsDir));
-	fileDialog.setSidebarUrls(urls);
-	fileDialog.setOptions(options);
-	// Show dialog...
-	if (fileDialog.exec())
-		sLv2PresetDir = fileDialog.selectedFiles().first();
-#endif
-
-	if (sIconsDir.isEmpty())
-		return;
-
-	// TODO: Make sure the chosen directory has some image files...
-	//
-	if (m_pOptions->setComboBoxCurrentFile(
-			m_ui.CustomIconsThemeComboBox, sIconsDir)) {
-		changed();
-	}
-}
-
-
 // Audio meter level index change.
 void qtractorOptionsForm::changeAudioMeterLevel ( int iColor )
 {
@@ -1703,6 +1587,540 @@ void qtractorOptionsForm::updateColorText (
 	QPalette pal(color);
 	pal.setColor(QPalette::Base, color);
 	pLineEdit->setPalette(pal);
+}
+
+
+// Custom color palette theme manager.
+void qtractorOptionsForm::editCustomColorThemes (void)
+{
+	qtractorPaletteForm form(this);
+	form.setSettings(&m_pOptions->settings());
+
+	QString sCustomColorTheme;
+	int iDirtyCustomColorTheme = 0;
+
+	const int iCustomColorTheme
+		= m_ui.CustomColorThemeComboBox->currentIndex();
+	if (iCustomColorTheme > 0) {
+		sCustomColorTheme = m_ui.CustomColorThemeComboBox->itemText(iCustomColorTheme);
+		form.setPaletteName(sCustomColorTheme);
+	}
+
+	if (form.exec() == QDialog::Accepted) {
+		sCustomColorTheme = form.paletteName();
+		++iDirtyCustomColorTheme;
+	}
+
+	if (iDirtyCustomColorTheme > 0 || form.isDirty()) {
+		++m_iDirtyCustomColors;
+		resetCustomColorThemes(sCustomColorTheme);
+		customColorThemeChanged(
+			m_ui.CustomColorThemeComboBox->findText(sCustomColorTheme));
+	}
+}
+
+
+// Custom color palette themes settler.
+void qtractorOptionsForm::resetCustomColorThemes (
+	const QString& sCustomColorTheme )
+{
+	m_ui.CustomColorThemeComboBox->clear();
+	m_ui.CustomColorThemeComboBox->addItem(
+		tr(g_pszDefName));
+	m_ui.CustomColorThemeComboBox->addItems(
+		qtractorPaletteForm::namedPaletteList(&m_pOptions->settings()));
+
+	int iCustomColorTheme = 0;
+	if (!sCustomColorTheme.isEmpty()) {
+		iCustomColorTheme = m_ui.CustomColorThemeComboBox->findText(
+			sCustomColorTheme);
+		if (iCustomColorTheme < 0)
+			iCustomColorTheme = 0;
+	}
+	m_ui.CustomColorThemeComboBox->setCurrentIndex(iCustomColorTheme);
+}
+
+
+// Custom widget style themes settler.
+void qtractorOptionsForm::resetCustomStyleThemes (
+	const QString& sCustomStyleTheme )
+{
+	m_ui.CustomStyleThemeComboBox->clear();
+	m_ui.CustomStyleThemeComboBox->addItem(
+		tr(g_pszDefName));
+	m_ui.CustomStyleThemeComboBox->addItems(
+		QStyleFactory::keys());
+
+	int iCustomStyleTheme = 0;
+	if (!sCustomStyleTheme.isEmpty()) {
+		iCustomStyleTheme = m_ui.CustomStyleThemeComboBox->findText(
+			sCustomStyleTheme);
+		if (iCustomStyleTheme < 0)
+			iCustomStyleTheme = 0;
+	}
+	m_ui.CustomStyleThemeComboBox->setCurrentIndex(iCustomStyleTheme);
+}
+
+
+// Custom theme preset file setter/getter.
+void qtractorOptionsForm::setCustomThemeFile (
+	const QString& sName, const QString& sFilename )
+{
+	if (m_pOptions) {
+		QSettings& settings = m_pOptions->settings();
+		settings.beginGroup(CustomThemesGroup);
+		settings.setValue('/' + sName, sFilename);
+		settings.endGroup();
+	}
+}
+
+
+QString qtractorOptionsForm::customThemeFile (
+	const QString& sName ) const
+{
+	QString sFilename;
+	if (m_pOptions) {
+		QSettings& settings = m_pOptions->settings();
+		settings.beginGroup(CustomThemesGroup);
+		sFilename = settings.value('/' + sName).toString();
+		settings.endGroup();
+	}
+	return sFilename;
+}
+
+
+// Custom themes settler.
+void qtractorOptionsForm::resetCustomThemes ( const QString& sCustomTheme )
+{
+	const bool bBlockSignals
+		= m_ui.CustomThemeComboBox->blockSignals(true);
+
+	m_ui.CustomThemeComboBox->clear();
+	m_ui.CustomThemeComboBox->addItem(
+		tr(g_pszDefName));
+	m_ui.CustomThemeComboBox->addItems(customThemesList());
+
+	int iCustomTheme = 0;
+	if (!sCustomTheme.isEmpty()) {
+		iCustomTheme = m_ui.CustomThemeComboBox->findText(
+			sCustomTheme);
+		if (iCustomTheme < 0)
+			iCustomTheme = 0;
+	}
+	m_ui.CustomThemeComboBox->setCurrentIndex(iCustomTheme);
+
+	m_ui.CustomThemeComboBox->blockSignals(bBlockSignals);
+	updateCustomThemes();
+}
+
+
+// Custom theme preset combo text changed.
+void qtractorOptionsForm::customThemeChanged ( const QString& sName )
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	// Load the preset into the four editor rows.
+	const QString& sNameTrimmed = sName.trimmed();
+	const QString& sFilename = customThemeFile(sNameTrimmed);
+
+	if (sFilename.isEmpty() || !QFile::exists(sFilename)) {
+		updateCustomThemes();
+		return;
+	}
+
+	// Read theme preset from the INI file...
+	QSettings settings(sFilename, QSettings::IniFormat);
+	settings.beginGroup(CustomThemeGroup);
+	const QString& sColorTheme = settings.value(CustomColorThemeKey).toString();
+	const QString& sStyleTheme = settings.value(CustomStyleThemeKey).toString();
+	const QString& sStyleSheet = settings.value(CustomStyleSheetKey).toString();
+	const QString& sIconsTheme = settings.value(CustomIconsThemeKey).toString();
+	settings.endGroup();
+
+	resetCustomColorThemes(sColorTheme);
+	resetCustomStyleThemes(sStyleTheme);
+
+	m_pOptions->setComboBoxCurrentFile(m_ui.CustomStyleSheetComboBox, sStyleSheet);
+	m_pOptions->setComboBoxCurrentFile(m_ui.CustomIconsThemeComboBox, sIconsTheme);
+
+	previewCustomColorTheme(sColorTheme);
+	previewCustomStyleTheme(sStyleTheme);
+	previewCustomStyleSheet(sStyleSheet);
+	previewCustomIconsTheme(sIconsTheme);
+
+	m_iDirtyCustomTheme = 0;
+	updateCustomThemes();
+	changed();
+}
+
+
+// Save current four-row values as a custom theme preset.
+void qtractorOptionsForm::saveCustomTheme (void)
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	const QString& sNameTrimmed
+		= m_ui.CustomThemeComboBox->currentText().trimmed();
+	if (sNameTrimmed.isEmpty())
+		return;
+
+	// Determine target filename — prompt with a save dialog.
+	const QString& sExt = CustomThemeSuffix;
+	const QString& sDefaultDir = m_pOptions->sCustomThemeDir;
+	QString sFilename = sDefaultDir;
+	if (!sFilename.isEmpty())
+		sFilename += '/';
+	sFilename += sNameTrimmed + '.' + sExt;
+
+	QWidget *pParentWidget = nullptr;
+	QFileDialog::Options options;
+	if (m_pOptions->bDontUseNativeDialogs) {
+		options |= QFileDialog::DontUseNativeDialog;
+		pParentWidget = QWidget::window();
+	}
+
+	QStringList filters;
+	filters.append(tr("Theme files (*.%1)").arg(CustomThemeSuffix));
+	filters.append(tr("All files (*.*)"));
+
+	sFilename = QFileDialog::getSaveFileName(pParentWidget,
+		tr("Save Custom Theme"), sFilename,
+		filters.join(";;"), nullptr, options);
+
+	if (sFilename.isEmpty())
+		return;
+
+	// Collect values from the four editor rows.
+	const QString sColorTheme
+		= (m_ui.CustomColorThemeComboBox->currentIndex() > 0)
+		? m_ui.CustomColorThemeComboBox->currentText() : QString();
+	const QString sStyleTheme
+		= (m_ui.CustomStyleThemeComboBox->currentIndex() > 0)
+		? m_ui.CustomStyleThemeComboBox->currentText() : QString();
+	const QString sStyleSheet
+		= m_pOptions->comboBoxCurrentFile(m_ui.CustomStyleSheetComboBox);
+	const QString sIconsTheme
+		= m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
+
+	// Write a theme preset to an INI file...
+	QSettings settings(sFilename, QSettings::IniFormat);
+	settings.beginGroup(CustomThemeGroup);
+	settings.setValue(CustomColorThemeKey, sColorTheme);
+	settings.setValue(CustomStyleThemeKey, sStyleTheme);
+	settings.setValue(CustomStyleSheetKey, sStyleSheet);
+	settings.setValue(CustomIconsThemeKey, sIconsTheme);
+	settings.endGroup();
+
+	setCustomThemeFile(sNameTrimmed, sFilename);
+
+	// Remember this directory for next time.
+	m_pOptions->sCustomThemeDir = QFileInfo(sFilename).absolutePath();
+
+	m_iDirtyCustomTheme = 0;
+	resetCustomThemes(sNameTrimmed);
+	changed();
+}
+
+
+// Delete the selected custom theme preset.
+void qtractorOptionsForm::deleteCustomTheme (void)
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	const QString sNameTrimmed
+		= m_ui.CustomThemeComboBox->currentText().trimmed();
+	if (m_ui.CustomThemeComboBox->findText(sNameTrimmed) < 0)
+		return;
+
+	if (QMessageBox::warning(this,
+		tr("Delete Custom Theme"),
+		tr("About to delete custom theme:\n\n"
+			"\"%1\"\n\n"
+			"Are you sure ?").arg(sNameTrimmed),
+		QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes)
+		return;
+
+	QSettings& settings = m_pOptions->settings();
+	settings.beginGroup(CustomThemesGroup);
+	const QString& sFilename
+		= settings.value('/' + sNameTrimmed).toString();
+	settings.remove('/' + sNameTrimmed);
+	settings.endGroup();
+
+	QFile::remove(sFilename);
+
+//	m_iDirtyCustomTheme = 0;
+	resetCustomThemes(QString());
+	changed();
+}
+
+
+void qtractorOptionsForm::customColorThemeChanged ( int iColorTheme )
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	QString sColorTheme;
+	if (iColorTheme > 0)
+		sColorTheme = m_ui.CustomColorThemeComboBox->currentText();
+	else
+		sColorTheme = m_pOptions->sCustomColorTheme;
+
+	previewCustomColorTheme(sColorTheme);
+
+	++m_iDirtyCustomTheme;
+	updateCustomThemes();
+	changed();
+}
+
+
+void qtractorOptionsForm::customStyleThemeChanged ( int iStyleTheme )
+{
+	QString sStyleTheme;
+	if (iStyleTheme > 0)
+		sStyleTheme = m_ui.CustomStyleThemeComboBox->currentText();
+	else
+		sStyleTheme = m_pOptions->sCustomStyleTheme;
+
+	previewCustomStyleTheme(sStyleTheme);
+
+	++m_iDirtyCustomTheme;
+	updateCustomThemes();
+	changed();
+}
+
+
+void qtractorOptionsForm::customStyleSheetChanged ( int iStyleSheet )
+{
+	QString sStyleSheet;
+	if (iStyleSheet > 0)
+		sStyleSheet = m_pOptions->comboBoxCurrentFile(m_ui.CustomStyleSheetComboBox);
+	else
+		sStyleSheet = m_pOptions->sCustomStyleSheet;
+
+	previewCustomStyleSheet(sStyleSheet);
+
+	++m_iDirtyCustomTheme;
+	updateCustomThemes();
+	changed();
+}
+
+
+void qtractorOptionsForm::customIconsThemeChanged ( int iIconsTheme )
+{
+	QString sIconsTheme;
+	if (iIconsTheme > 0)
+		sIconsTheme = m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
+	else
+		sIconsTheme = m_pOptions->sCustomIconsTheme;
+
+	previewCustomIconsTheme(sIconsTheme);
+
+	++m_iDirtyCustomTheme;
+	updateCustomThemes();
+	changed();
+}
+
+
+void qtractorOptionsForm::chooseCustomStyleSheet (void)
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	QString sFilename = m_ui.CustomStyleSheetComboBox->currentText();
+
+	const QString  sExt("qss");
+	const QString& sTitle  = tr("Open Style Sheet");
+
+	QStringList filters;
+	filters.append(tr("Style Sheet files (*.%1)").arg(sExt));
+	filters.append(tr("All files (*.*)"));
+	const QString& sFilter = filters.join(";;");
+
+	QWidget *pParentWidget = nullptr;
+	QFileDialog::Options options;
+	if (m_pOptions->bDontUseNativeDialogs) {
+		options |= QFileDialog::DontUseNativeDialog;
+		pParentWidget = QWidget::window();
+	}
+#if 1//QT_VERSION < QT_VERSION_CHECK(4, 4, 0)
+	sFilename = QFileDialog::getOpenFileName(pParentWidget,
+		sTitle, sFilename, sFilter, nullptr, options);
+#else
+	QFileDialog fileDialog(pParentWidget,
+		sTitle, sFilename, sFilter);
+	fileDialog.setAcceptMode(QFileDialog::AcceptOpen);
+	fileDialog.setFileMode(QFileDialog::ExistingFiles);
+	fileDialog.setDefaultSuffix(sExt);
+	QList<QUrl> urls(fileDialog.sidebarUrls());
+	urls.append(QUrl::fromLocalFile(m_pOptions->sSessionDir));
+	fileDialog.setSidebarUrls(urls);
+	fileDialog.setOptions(options);
+	if (fileDialog.exec())
+		sFilename = fileDialog.selectedFiles().first();
+#endif
+
+	if (sFilename.isEmpty())
+		return;
+
+	if (m_pOptions->setComboBoxCurrentFile(
+			m_ui.CustomStyleSheetComboBox, sFilename)) {
+		customStyleSheetChanged(
+			m_ui.CustomStyleSheetComboBox->currentIndex());
+	}
+}
+
+
+// Custom icons theme (directory) chooser.
+void qtractorOptionsForm::chooseCustomIconsTheme (void)
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	QString sIconsDir = m_ui.CustomIconsThemeComboBox->currentText();
+
+	const QString& sTitle
+		= tr("Icons Theme Directory");
+
+	QWidget *pParentWidget = nullptr;
+	QFileDialog::Options options = QFileDialog::ShowDirsOnly;
+	if (m_pOptions->bDontUseNativeDialogs) {
+		options |= QFileDialog::DontUseNativeDialog;
+		pParentWidget = QWidget::window();
+	}
+#if 1// QT_VERSION < QT_VERSION_CHECK(4, 4, 0)
+	// Ask for the directory...
+	sIconsDir = QFileDialog::getExistingDirectory(pParentWidget,
+		sTitle, sIconsDir, options);
+#else
+	// Construct open-directory dialog...
+	QFileDialog fileDialog(pParentWidget, sTitle, sIconsDir);
+	// Set proper open-file modes...
+	fileDialog.setAcceptMode(QFileDialog::AcceptOpen);
+	fileDialog.setFileMode(QFileDialog::DirectoryOnly);
+	// Stuff sidebar...
+	QList<QUrl> urls(fileDialog.sidebarUrls());
+	urls.append(QUrl::fromLocalFile(m_pOptions->sIconsDir));
+	fileDialog.setSidebarUrls(urls);
+	fileDialog.setOptions(options);
+	// Show dialog...
+	if (fileDialog.exec())
+		sLv2PresetDir = fileDialog.selectedFiles().first();
+#endif
+
+	if (sIconsDir.isEmpty())
+		return;
+
+	// TODO: Make sure the chosen directory has some image files...
+	//
+	if (m_pOptions->setComboBoxCurrentFile(
+			m_ui.CustomIconsThemeComboBox, sIconsDir)) {
+		customIconsThemeChanged(
+			m_ui.CustomIconsThemeComboBox->currentIndex());
+	}
+}
+
+
+// List all available preset names (base-names of *.qth files).
+QStringList qtractorOptionsForm::customThemesList (void) const
+{
+	QStringList list;
+
+	if (m_pOptions) {
+		QSettings& settings = m_pOptions->settings();
+		settings.beginGroup(CustomThemesGroup);
+		// Skip presets whose files are gone.
+		foreach (const QString& sName, settings.childKeys()) {
+			if (QFile::exists(settings.value('/' + sName).toString()))
+				list.append(sName);
+		}
+		settings.endGroup();
+	}
+
+	return list;
+}
+
+
+// Update Save/Delete tool button enabled states.
+void qtractorOptionsForm::updateCustomThemes (void)
+{
+	const QString& sName
+		= m_ui.CustomThemeComboBox->currentText().trimmed();
+	const bool bExists
+		= (m_ui.CustomThemeComboBox->findText(sName) >= 0);
+	const bool bValid
+		= (m_ui.CustomThemeComboBox->currentIndex() > 0);
+
+	m_ui.CustomThemeSaveToolButton->setEnabled(
+		!sName.isEmpty() && (!bExists || m_iDirtyCustomTheme > 0));
+	m_ui.CustomThemeDeleteToolButton->setEnabled(
+		bExists && bValid);
+}
+
+
+// Custom theme preview helpers.
+void qtractorOptionsForm::previewCustomColorTheme ( const QString& sColorTheme )
+{
+	if (sColorTheme.isEmpty())
+		return;
+#if 0//--previewCustomColorTheme(sColorTheme)
+	QPalette pal;
+	if (qtractorPaletteForm::namedPalette(
+			&m_pOptions->settings(), sColorTheme, pal)) {
+		m_ui.CustomPreviewFrame->setPalette(pal);
+	}
+#endif
+}
+
+
+void qtractorOptionsForm::previewCustomStyleTheme ( const QString& sStyleTheme )
+{
+	if (sStyleTheme.isEmpty())
+		return;
+#if 0//--previewCustomStyleTheme(sStyleTheme)
+	QStyle *pStyle = QApplication::style();
+	if (!sStyleTheme.isEmpty()) {
+		if (m_pCustomStyle)
+			delete m_pCustomStyle;
+		m_pCustomStyle = QStyleFactory::create(sStyleTheme);
+		pStyle = m_pCustomStyle;
+	}
+	m_ui.CustomPreviewWidget->setStyle(pStyle);
+	const QList<QWidget *>& widgets
+		= m_ui.CustomPreviewWidget->findChildren<QWidget *>();
+	foreach (QWidget *widget, widgets)
+		widget->setStyle(pStyle);
+#endif
+}
+
+
+void qtractorOptionsForm::previewCustomStyleSheet ( const QString& sStyleSheet )
+{
+	if (sStyleSheet.isEmpty())
+		return;
+#if 0//--previewCustomStyleSheet(sStyleSheet)
+	const QString& sStyleSheetText
+		= qtractorMainForm::styleSheet(sStyleSheet);
+	m_ui.CustomPreviewWidget->setStyleSheet(sStyleSheetText);
+	const QList<QWidget *>& widgets
+		= m_ui.CustomPreviewWidget->findChildren<QWidget *> ();
+	foreach (QWidget *widget, widgets)
+		widget->setStyleSheet(sStyleSheetText);
+#endif
+}
+
+
+void qtractorOptionsForm::previewCustomIconsTheme ( const QString& sIconsTheme )
+{
+	if (sIconsTheme.isEmpty())
+		return;
+#if 0//--previewCustomIconsTheme(sStyleSheet)
+	// TODO: ?...or not really relevant to preview?
+	//
+#endif
 }
 
 
