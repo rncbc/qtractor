@@ -6,6 +6,8 @@ ChangeLog
 
 GIT HEAD
 
+- Fixed MP3 audio file seek positioning. (EXPERIMENTAL) (GH#560)
+
 - Fixed crash that occurred when maximizing an audio clip editor
   window with the thumbnail view visible, then reopening it after
   moving the clip from its original location in the main view.
