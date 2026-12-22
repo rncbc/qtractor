@@ -462,7 +462,7 @@ void qtractorOptions::loadOptions (void)
 	m_settings.beginGroup("/Osc");
 	bOscServer     = m_settings.value("/Server", false).toBool();
 	iOscServerPort = m_settings.value("/ServerPort", 0).toInt();
-	m_settings.endGroup();
+	m_settings.endGroup(); // Preferences
 
 	// Plugin list weight options.
 	m_settings.beginGroup("/PluginsListWeight");
@@ -471,7 +471,7 @@ void qtractorOptions::loadOptions (void)
 		if (iWeight == 0 || iWeight == 2)
 			pluginWeights.insert(sKey, iWeight);
 	}
-	m_settings.endGroup(); // Preferences
+	m_settings.endGroup();
 }
 
 
@@ -825,7 +825,7 @@ void qtractorOptions::saveOptions (void)
 	m_settings.setValue("/ServerPort", iOscServerPort);
 	m_settings.endGroup();
 
-	// PluginsListWeight options.
+	// Plugin list weight options.
 	m_settings.beginGroup("/PluginsListWeight");
 	m_settings.remove("");
 	for (auto it = pluginWeights.constBegin(); it != pluginWeights.constEnd(); ++it)
