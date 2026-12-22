@@ -152,6 +152,7 @@ public:
 	// Cache accessors.
 	const QString& name()  const { return m_sName;  }
 	const QString& label() const { return m_sLabel; }
+	const QString& tags()  const { return m_sTags;  }
 
 	unsigned long uniqueID() const { return m_iUniqueID; }
 
@@ -191,6 +192,7 @@ protected:
 	// Cached name strings.
 	QString m_sName;
 	QString m_sLabel;
+	QString m_sTags;
 
 	// Cache unique identifier.
 	unsigned long m_iUniqueID;

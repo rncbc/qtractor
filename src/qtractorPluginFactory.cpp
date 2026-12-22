@@ -1149,7 +1149,8 @@ bool qtractorPluginFactory::Scanner::addTypes (
 					flags.append("RT");
 				sout << flags.join(",") << '|';
 				sout << sFilename << '|' << 0 << '|';
-				sout << "0x" << QString::number(pType->uniqueID(), 16) << endl;
+				sout << "0x" << QString::number(pType->uniqueID(), 16) << '|';
+				sout << pType->tags() << endl;
 				++m_iDummyPluginHash;
 			}
 			// Success.
@@ -1277,6 +1278,8 @@ qtractorDummyPluginType::qtractorDummyPluginType (
 	bool bOk = false;
 	QString sUniqueID = props.at(8);
 	m_iUniqueID = qHash(sUniqueID.remove("0x").toULong(&bOk, 16));
+	if (props.count() >= 10)
+		m_sTags = props.at(9);
 }
 
 

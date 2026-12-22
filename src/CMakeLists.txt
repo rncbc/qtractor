@@ -109,6 +109,7 @@ set (HEADERS
   qtractorPluginFactory.h
   qtractorPluginCommand.h
   qtractorPluginListView.h
+  qtractorPluginTags.h
   qtractorPropertyCommand.h
   qtractorRingBuffer.h
   qtractorRubberBand.h
@@ -252,6 +253,7 @@ set (SOURCES
   qtractorPluginFactory.cpp
   qtractorPluginCommand.cpp
   qtractorPluginListView.cpp
+  qtractorPluginTags.cpp
   qtractorRubberBand.cpp
   qtractorScrollView.cpp
   qtractorSession.cpp
@@ -412,7 +414,7 @@ if (CONFIG_DEBUG AND UNIX AND NOT APPLE)
   target_link_options (${PROJECT_NAME} PRIVATE ${CONFIG_DEBUG_OPTIONS})
 endif ()
 
-add_executable (${PROJECT_NAME}_plugin_scan qtractor_plugin_scan.cpp ${VST3SDK_SOURCES})
+add_executable (${PROJECT_NAME}_plugin_scan qtractor_plugin_scan.cpp qtractorPluginTags.cpp ${VST3SDK_SOURCES})
 
 set_target_properties (${PROJECT_NAME} PROPERTIES CXX_STANDARD 17)
 set_target_properties (${PROJECT_NAME}_plugin_scan PROPERTIES CXX_STANDARD 17)

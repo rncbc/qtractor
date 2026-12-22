@@ -27,6 +27,7 @@
 
 #include "qtractorPluginFactory.h"
 #include "qtractorPluginCommand.h"
+#include "qtractorPluginTags.h"
 
 #include "qtractorSession.h"
 #include "qtractorAudioEngine.h"
@@ -1536,6 +1537,38 @@ bool qtractorLv2PluginType::open (void)
 			m_sName = m_sName.right(m_sName.length() - iIndex - 1);
 	}
 
+	// Retrieve LV2 plugin class tags.
+	const LilvNode *plugin_uri = lilv_plugin_get_uri(m_lv2_plugin);
+	if (plugin_uri) {
+		lilv_world_load_resource(g_lv2_world, plugin_uri);
+		LilvNode *rdf_type = lilv_new_uri(g_lv2_world, LILV_NS_RDF "type");
+		LilvNodes *types = lilv_world_find_nodes(
+			g_lv2_world, plugin_uri, rdf_type, nullptr);
+		if (types) {
+			static const QString sPrefix(LV2_CORE_PREFIX);
+			QStringList tags;
+			LILV_FOREACH(nodes, iter, types) {
+				const LilvNode *node = lilv_nodes_get(types, iter);
+				if (node && lilv_node_is_uri(node)) {
+					const QString sUri = QString::fromUtf8(lilv_node_as_uri(node));
+					if (sUri.startsWith(sPrefix)) {
+						QString sClass = sUri.mid(sPrefix.length());
+						if (sClass.endsWith("Plugin"))
+							sClass.chop(6);
+						if (!sClass.isEmpty()
+							&& sClass != "Plugin"
+							&& !tags.contains(sClass)) {
+							tags.append(sClass);
+						}
+					}
+				}
+			}
+			m_sTags = tags.join(", ");
+			lilv_nodes_free(types);
+		}
+		lilv_node_free(rdf_type);
+	}
+
 	// Sanitize plugin label.
 	m_sLabel = m_sName.simplified().replace(QRegularExpression("[\\s|\\.|\\-]+"), "_");
 
@@ -1631,6 +1664,9 @@ bool qtractorLv2PluginType::open (void)
 		#endif
 		}
 	}
+
+	// Sanitize plugin class tags. 
+	m_sTags = qtractor_sanitize_tags(m_sTags, m_sName, m_iAudioOuts);
 
 	// Cache flags.
 	m_bRealtime = lilv_plugin_has_feature(m_lv2_plugin, g_lv2_realtime_hint);

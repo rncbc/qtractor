@@ -195,6 +195,7 @@ public:
 	bool isOpen() const;
 
 	const QString& name() const { return m_sName; }
+	const QString& tags() const { return m_sTags; }
 
 	unsigned int uniqueID() const;
 
@@ -226,6 +227,7 @@ private:
 	unsigned int  m_iFlagsEx;
 	bool          m_bEditor;
 	QString       m_sName;
+	QString       m_sTags;
 };
 
 #endif	// CONFIG_VST2
@@ -259,6 +261,8 @@ public:
 	// Properties.
 	const QString& name() const
 		{ return m_sName; }
+	const QString& tags() const
+		{ return m_sTags; }
 
 	unsigned int uniqueID() const
 		{ return m_iUniqueID; }
@@ -295,6 +299,7 @@ private:
 	Impl         *m_pImpl;
 
 	QString       m_sName;
+	QString       m_sTags;
 	unsigned long m_iIndex;
 	unsigned int  m_iUniqueID;
 	int           m_iControlIns;
@@ -337,6 +342,7 @@ public:
 	// Properties.
 	const QString& name() const;
 	unsigned int uniqueID() const;
+	const QString& tags() const;
 
 	int controlIns() const;
 	int controlOuts() const;

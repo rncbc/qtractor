@@ -21,6 +21,7 @@
 #include "config.h"
 
 #include "qtractor_plugin_scan.h"
+#include "qtractorPluginTags.h"
 
 #include <QLibrary>
 #include <QTextStream>
@@ -226,7 +227,8 @@ static void qtractor_ladspa_scan_file ( const QString& sFilename )
 			flags.append("RT");
 		sout << flags.join(",") << '|';
 		sout << sFilename << '|' << i << '|';
-		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '\n';
+		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '|';
+		sout << qtractor_sanitize_tags(QString(), plugin.name(), plugin.audioOuts()) << '\n';
 		plugin.close_descriptor();
 		++i;
 	}
@@ -475,7 +477,8 @@ static void qtractor_dssi_scan_file ( const QString& sFilename )
 			flags.append("RT");
 		sout << flags.join(",") << '|';
 		sout << sFilename << '|' << i << '|';
-		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '\n';
+		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '|';
+		sout << qtractor_sanitize_tags("Instrument", plugin.name(), plugin.audioOuts()) << '\n';
 		plugin.close_descriptor();
 		++i;
 	}
@@ -722,6 +725,36 @@ bool qtractor_vst2_scan::open_descriptor ( unsigned long iIndex )
 
 	m_bEditor = (m_pEffect->flags & effFlagsHasEditor);
 
+	switch (categ) {
+	case kPlugCategEffect:
+		m_sTags = "Effect";
+		break;
+	case kPlugCategSynth:
+		m_sTags = "Instrument";
+		break;
+	case kPlugCategAnalysis:
+		m_sTags = "Analyzer";
+		break;
+	case kPlugCategMastering:
+		m_sTags = "Mastering";
+		break;
+	case kPlugCategSpacializer:
+		m_sTags = "Spatial";
+		break;
+	case kPlugCategRoomFx:
+		m_sTags = "Reverb";
+		break;
+	case kPlugCategRestoration:
+		m_sTags = "Restoration";
+		break;
+	case kPlugCategGenerator:
+		m_sTags = "Generator";
+		break;
+	default:
+		m_sTags.clear();
+		break;
+	}
+
 	return true;
 }
 
@@ -742,6 +775,7 @@ void qtractor_vst2_scan::close_descriptor (void)
 	m_iFlagsEx = 0;
 //	m_bEditor  = false;
 	m_sName.clear();
+	m_sTags.clear();
 }
 
 
@@ -894,7 +928,8 @@ static void qtractor_vst2_scan_file ( const QString& sFilename )
 		flags.append("RT");
 		sout << flags.join(",") << '|';
 		sout << sFilename << '|' << i << '|';
-		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '\n';
+		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '|';
+		sout << qtractor_sanitize_tags(plugin.tags(), plugin.name(), plugin.numOutputs()) << '\n';
 		plugin.close_descriptor();
 		++i;
 	}
@@ -1063,6 +1098,15 @@ public:
 			if (iIndex == i) {
 
 				m_classInfo = classInfo;
+				m_sSubCategories.clear();
+				FUnknownPtr<IPluginFactory2> factory2(factory);
+				if (factory2) {
+					PClassInfo2 classInfo2;
+					if (factory2->getClassInfo2(n, &classInfo2) == kResultOk) {
+						m_sSubCategories = QString::fromLocal8Bit(
+							classInfo2.subCategories).replace('|', ", ");
+					}
+				}
 
 				Vst::IComponent *component = nullptr;
 				if (factory->createInstance(
@@ -1179,6 +1223,8 @@ public:
 
 	const PClassInfo& classInfo() const
 		{ return m_classInfo; }
+	const QString& subCategories() const
+		{ return m_sSubCategories; }
 
 	int numChannels ( Vst::MediaType type, Vst::BusDirection direction ) const
 	{
@@ -1207,6 +1253,7 @@ private:
 	void *m_module;
 
 	PClassInfo m_classInfo;
+	QString m_sSubCategories;
 
 	IPtr<Vst::IComponent> m_component;
 	IPtr<Vst::IEditController> m_controller;
@@ -1260,7 +1307,7 @@ bool qtractor_vst3_scan::open_descriptor ( unsigned long iIndex )
 
 	const PClassInfo& classInfo = m_pImpl->classInfo();
 	m_sName = QString::fromLocal8Bit(classInfo.name);
-
+	m_sTags = m_pImpl->subCategories();
 	m_iUniqueID = qHash(QByteArray(classInfo.cid, sizeof(TUID)));
 
 	m_iAudioIns  = m_pImpl->numChannels(Vst::kAudio, Vst::kInput);
@@ -1330,6 +1377,7 @@ bool qtractor_vst3_scan::isOpen (void) const
 void qtractor_vst3_scan::clear (void)
 {
 	m_sName.clear();
+	m_sTags.clear();
 
 	m_iUniqueID    = 0;
 	m_iControlIns  = 0;
@@ -1372,7 +1420,8 @@ static void qtractor_vst3_scan_file ( const QString& sFilename )
 		flags.append("RT");
 		sout << flags.join(",") << '|';
 		sout << sFilename << '|' << i << '|';
-		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '\n';
+		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '|';
+		sout << qtractor_sanitize_tags(plugin.tags(), plugin.name(), plugin.audioOuts()) << '\n';
 		plugin.close_descriptor();
 		++i;
 	}
@@ -1506,6 +1555,13 @@ public:
 		}
 
 		m_sName = desc->name;
+		m_sName = desc->name;
+		QStringList features;
+		if (desc->features) {
+			for (int f = 0; desc->features[f] != nullptr; ++f)
+				features.append(QString::fromUtf8(desc->features[f]));
+		}
+		m_sTags = features.join(", ");
 		m_iUniqueID = qHash(QString(desc->id));
 
 		const clap_plugin_audio_ports *audio_ports
@@ -1616,10 +1672,12 @@ public:
 
 	bool isOpen () const
 		{ return (m_module && m_entry && m_factory); }
-
 	// Properties.
 	const QString& name() const
 		{ return m_sName; }
+
+	const QString& tags() const
+		{ return m_sTags; }
 
 	unsigned int uniqueID() const
 		{ return m_iUniqueID; }
@@ -1650,6 +1708,8 @@ protected:
 	void clear ()
 	{
 		m_sName.clear();
+		m_sTags.clear();
+
 		m_iUniqueID  = 0;
 		m_iControlIns  = 0;
 		m_iControlOuts = 0;
@@ -1673,6 +1733,8 @@ private:
 	clap_host m_host;
 
 	QString       m_sName;
+	QString       m_sTags;
+
 	unsigned long m_iIndex;
 	unsigned int  m_iUniqueID;
 	int           m_iControlIns;
@@ -1759,6 +1821,10 @@ bool qtractor_clap_scan::isOpen (void) const
 const QString& qtractor_clap_scan::name (void) const
 	{ return m_pImpl->name(); }
 
+const QString& qtractor_clap_scan::tags (void) const
+	{ return m_pImpl->tags(); }
+
+
 unsigned int qtractor_clap_scan::uniqueID (void) const
 	{ return m_pImpl->uniqueID(); }
 
@@ -1814,7 +1880,8 @@ static void qtractor_clap_scan_file ( const QString& sFilename )
 		flags.append("RT");
 		sout << flags.join(",") << '|';
 		sout << sFilename << '|' << i << '|';
-		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '\n';
+		sout << "0x" << QString::number(plugin.uniqueID(), 16) << '|';
+		sout << qtractor_sanitize_tags(plugin.tags(), plugin.name(), plugin.audioOuts()) << '\n';
 		plugin.close_descriptor();
 		++i;
 	}

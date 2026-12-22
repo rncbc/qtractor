@@ -25,6 +25,9 @@
 #include "ui_qtractorPluginSelectForm.h"
 
 #include "qtractorPlugin.h"
+#include <QSet>
+#include <QHash>
+#include <QScrollArea>
 
 
 //----------------------------------------------------------------------------
@@ -59,6 +62,10 @@ protected slots:
 	void scanned(int iPercent);
 	void stabilize();
 	void accept();
+	void tagToggled(bool bChecked);
+	void scrollTagsLeft();
+	void scrollTagsRight();
+	void pluginContextMenu(const QPoint& pos);
 
 private:
 
@@ -68,6 +75,13 @@ private:
 	qtractorPluginList *m_pPluginList;
 
 	QList<QTreeWidgetItem *> m_selectedItems;
+	void updateTagCloud();
+	QSet<QString> m_selectedTags;
+	QWidget *m_pTagCloudWidget;
+	QScrollArea *m_pTagScrollArea;
+	QHash<QString, QPushButton *> m_tagButtons;
+	QToolButton *m_pTagLeftBtn;
+	QToolButton *m_pTagRightBtn;
 };
 
 
