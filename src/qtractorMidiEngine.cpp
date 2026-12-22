@@ -2098,16 +2098,28 @@ void qtractorMidiEngine::enqueue ( qtractorTrack *pTrack,
 			ev.data.control.channel = pTrack->midiChannel();
 			ev.data.control.param   = pEvent->controller();
 			// Track properties override...
+			// Clip bank/program events are serialized by Qtractor
+			// itself from the track patch, so they must be overridden
+			// with the same mode-aware encoding as setPatch();
+			// treating a Bank MSB value unconditionally as a combined
+			// bank would turn e.g. bank 1 into CC0=0.
 			switch (pEvent->controller()) {
 			case BANK_SELECT_MSB:
-				if (pTrack->midiBank() >= 0)
-					ev.data.control.value = (pTrack->midiBank() & 0x3f80) >> 7;
+				if (pTrack->midiBank() >= 0) {
+					const int iBank = pTrack->midiBank();
+					if (pTrack->midiBankSelMethod() == 1) // Bank MSB
+						ev.data.control.value = (iBank & 0x007f);
+					else
+						ev.data.control.value = (iBank & 0x3f80) >> 7;
+				}
 				else
 					ev.data.control.value = pEvent->value();
 				break;
 			case BANK_SELECT_LSB:
+				// Both Normal and Bank LSB modes carry the LSB in
+				// the low 7 bits of the track bank value.
 				if (pTrack->midiBank() >= 0)
-					ev.data.control.value = (pTrack->midiBank() & 0x7f);
+					ev.data.control.value = (pTrack->midiBank() & 0x007f);
 				else
 					ev.data.control.value = pEvent->value();
 				break;

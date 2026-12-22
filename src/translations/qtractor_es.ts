@@ -41,16 +41,16 @@ Audio:	%1 canales, %2 Hz</translation>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2874"/>
         <location filename="../qtractorAudioEngine.cpp" line="3135"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4073"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4620"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4085"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4632"/>
         <source>%1 In</source>
         <translation>%1 Entrada</translation>
     </message>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2883"/>
         <location filename="../qtractorAudioEngine.cpp" line="3135"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4082"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4620"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4094"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4632"/>
         <source>%1 Out</source>
         <translation>%1 Salida</translation>
     </message>
@@ -795,8 +795,8 @@ MIDI:	</translation>
         <translation>sobregrabar</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEngine.cpp" line="4075"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4084"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4087"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4096"/>
         <location filename="../qtractorTrack.cpp" line="718"/>
         <source>%1 Volume</source>
         <translation>%1 Volumen</translation>
@@ -811,8 +811,8 @@ MIDI:	</translation>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2878"/>
         <location filename="../qtractorAudioEngine.cpp" line="2887"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4077"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4086"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4089"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4098"/>
         <location filename="../qtractorTrack.cpp" line="724"/>
         <source>%1 Pan</source>
         <translation>%1 Panorámica</translation>

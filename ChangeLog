@@ -6,15 +6,17 @@ ChangeLog
 
 GIT HEAD
 
+- Fixed MIDI Bank MSB select mode not respected during playback.
+  (EXPERIMENTAL) (GH#561)
+
 - Fixed MP3 audio file seek positioning. (EXPERIMENTAL) (GH#560)
 
 - Fixed crash that occurred when maximizing an audio clip editor
   window with the thumbnail view visible, then reopening it after
   moving the clip from its original location in the main view.
-  (EXPERIMENTAL)
 
 - Fixed crash when zooming in the audio editor, specially when
-  dealing with short audio files. (EXPERIMENTAL)
+  dealing with short audio files.
 
 
 1.7.1  2026-12-19  An Early-Winter'26 Release.
