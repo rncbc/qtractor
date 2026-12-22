@@ -456,13 +456,13 @@ void qtractorOptions::loadOptions (void)
 	sCustomIconsTheme = m_settings.value("/IconsTheme").toString();
 	m_settings.endGroup();
 
-	m_settings.endGroup();
+	m_settings.endGroup(); // Preferences
 
 	// OSC options.
 	m_settings.beginGroup("/Osc");
 	bOscServer     = m_settings.value("/Server", false).toBool();
 	iOscServerPort = m_settings.value("/ServerPort", 0).toInt();
-	m_settings.endGroup(); // Preferences
+	m_settings.endGroup();
 
 	// Plugin list weight options.
 	m_settings.beginGroup("/PluginsListWeight");
