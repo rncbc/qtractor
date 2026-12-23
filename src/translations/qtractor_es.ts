@@ -355,7 +355,7 @@ Fin:	%3	Duración:	%4</translation>
     </message>
     <message>
         <location filename="../qtractorLadspaPlugin.cpp" line="141"/>
-        <location filename="../qtractorLv2Plugin.cpp" line="2209"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="2245"/>
         <source>Author: </source>
         <translation>Autor: </translation>
     </message>
@@ -365,73 +365,73 @@ Fin:	%3	Duración:	%4</translation>
         <translation>Derechos de copia: </translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="2201"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="2237"/>
         <source>Project: </source>
         <translation>Proyecto: </translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3441"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3477"/>
         <source>Select plug-in&apos;s editor (GUI) type:</source>
         <translation>Selecciona el tipo de editor (GUI) del plug-in:</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3453"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3489"/>
         <source>External</source>
         <translation>Externo</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3456"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3492"/>
         <source>X11</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3459"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3495"/>
         <source>X11 (native)</source>
         <translation>X11 (nativo)</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3462"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3498"/>
         <source>Gtk2</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3465"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3501"/>
         <source>Gtk2 (native)</source>
         <translation>Gtk2 (nativo)</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3469"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3505"/>
         <source>Qt5</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3473"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3509"/>
         <source>Qt6</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3478"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3514"/>
         <source>Other</source>
         <translation>Otro</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3486"/>
-        <location filename="../qtractorLv2Plugin.cpp" line="3513"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3522"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3549"/>
         <source>Don&apos;t ask this again</source>
         <translation>No preguntar esto de nuevo</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3507"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3543"/>
         <source>Reset plug-in&apos;s editor (GUI) type ?</source>
         <translation>¿Restablecer el tipo de editor (GUI) del plug-in?</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="3904"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="3940"/>
         <source>plugin parameters</source>
         <translation>parametros del plugin</translation>
     </message>
     <message>
-        <location filename="../qtractorLv2Plugin.cpp" line="4331"/>
+        <location filename="../qtractorLv2Plugin.cpp" line="4367"/>
         <source>Open File</source>
         <comment>lv2_ui_request_parameter</comment>
         <translation>Abrir Archivo</translation>
@@ -523,49 +523,49 @@ MIDI:	</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="858"/>
+        <location filename="../qtractorOptions.cpp" line="875"/>
         <source>Usage: %1 [options] [session-file]</source>
         <translation>Modo de uso: %1 [opciones] [archivo-de-sesión]</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="861"/>
+        <location filename="../qtractorOptions.cpp" line="878"/>
         <source>Options:</source>
         <translation>Opciones:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="864"/>
-        <location filename="../qtractorOptions.cpp" line="891"/>
+        <location filename="../qtractorOptions.cpp" line="881"/>
+        <location filename="../qtractorOptions.cpp" line="908"/>
         <source>Set session identification (uuid)</source>
         <translation>Configurar identificación de sesión (uuid)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="867"/>
+        <location filename="../qtractorOptions.cpp" line="884"/>
         <source>Show help about command line options</source>
         <translation>Mostrar ayuda sobre las opciones  de la línea de comandos</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="869"/>
+        <location filename="../qtractorOptions.cpp" line="886"/>
         <source>Show version information</source>
         <translation>Mostrar infromación de la versión</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="894"/>
+        <location filename="../qtractorOptions.cpp" line="911"/>
         <source>Displays help on command-line options.</source>
         <translation>Muestra la ayuda de las opciones de la línea de comandos.</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="897"/>
+        <location filename="../qtractorOptions.cpp" line="914"/>
         <source>Session file (.qtr)</source>
         <translation>Archivo de sesión (.qtr)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="898"/>
+        <location filename="../qtractorOptions.cpp" line="915"/>
         <source>[session-file]</source>
         <translation>[archivo-de-sesión]</translation>
     </message>
     <message>
-        <location filename="../qtractorOptions.cpp" line="933"/>
-        <location filename="../qtractorOptions.cpp" line="976"/>
+        <location filename="../qtractorOptions.cpp" line="950"/>
+        <location filename="../qtractorOptions.cpp" line="993"/>
         <source>Option -s requires an argument (uuid).</source>
         <translation>Opción -s requiere un argumento (uuid).</translation>
     </message>
@@ -16567,104 +16567,129 @@ Are you sure?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="75"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="94"/>
         <source>Reset filter</source>
         <translation>Reiniciar filtro</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="78"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="97"/>
         <source>X</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="91"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="110"/>
         <source>Plugin search string (regular expression)</source>
         <translation>Cadena de busqueda de plugin (expresión regular)</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="107"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="126"/>
         <source>Plugin type</source>
         <translation>Tipo de Plugin</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="125"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="144"/>
         <source>Available plugins</source>
         <translation>PLugins disponibles</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="150"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="169"/>
+        <source>Fav</source>
+        <translation type="unfinished">Fav</translation>
+    </message>
+    <message>
+        <location filename="../qtractorPluginSelectForm.ui" line="174"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="155"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="179"/>
         <source>Audio</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="160"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="184"/>
         <source>MIDI</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="165"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="189"/>
         <source>Control</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="170"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="194"/>
         <source>Modes</source>
         <translation>Modos</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="175"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="199"/>
         <source>Path</source>
         <translation>Ruta</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="180"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="204"/>
         <source>Index</source>
         <translation>índice</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="185"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="209"/>
         <source>Instances</source>
         <translation>Instancias</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="190"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="214"/>
         <source>Type</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="247"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="219"/>
+        <source>Tags</source>
+        <translation type="unfinished">Etiquetas</translation>
+    </message>
+    <message>
+        <location filename="../qtractorPluginSelectForm.ui" line="286"/>
         <source>Plugin scanning in progress...</source>
         <translation>Exploración de plugins en progreso...</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="206"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="244"/>
         <source>Rescan for available plugins (refresh)</source>
         <translation>Reescanear plugins disponibles (refrescar)</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.ui" line="209"/>
+        <location filename="../qtractorPluginSelectForm.ui" line="247"/>
         <source>&amp;Rescan</source>
         <translation>&amp;Reescanear</translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.cpp" line="349"/>
+        <location filename="../qtractorPluginSelectForm.cpp" line="555"/>
         <source>GUI</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.cpp" line="351"/>
+        <location filename="../qtractorPluginSelectForm.cpp" line="557"/>
         <source>EXT</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorPluginSelectForm.cpp" line="353"/>
+        <location filename="../qtractorPluginSelectForm.cpp" line="559"/>
         <source>RT</source>
         <translation></translation>
+    </message>
+    <message>
+        <location filename="../qtractorPluginSelectForm.cpp" line="897"/>
+        <source>Pinned</source>
+        <translation type="unfinished">Destacado</translation>
+    </message>
+    <message>
+        <location filename="../qtractorPluginSelectForm.cpp" line="898"/>
+        <source>Regular</source>
+        <translation type="unfinished">Común</translation>
+    </message>
+    <message>
+        <location filename="../qtractorPluginSelectForm.cpp" line="899"/>
+        <source>Benched</source>
+        <translation type="unfinished">Suplente</translation>
     </message>
 </context>
 <context>
