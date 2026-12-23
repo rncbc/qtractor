@@ -147,5 +147,8 @@
         <file>images/pluginFavGreen.png</file>
         <file>images/pluginFavYellow.png</file>
         <file>images/pluginFavRed.png</file>
+        <file>images/pluginTagLedOn.png</file>
+        <file>images/pluginTagLedOff.png</file>
+        <file>images/pluginTagToSearch.png</file>
     </qresource>
 </RCC>

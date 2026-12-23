@@ -37,6 +37,7 @@
 #include <QPainter>
 #include <QMenu>
 #include <QWheelEvent>
+#include <QLabel>
 #include <QList>
 #include <QRegularExpression>
 
@@ -49,22 +50,51 @@
 class qtractorTagScrollArea : public QScrollArea
 {
 public:
-	explicit qtractorTagScrollArea(QWidget *pParent = nullptr)
-		: QScrollArea(pParent) {}
+	explicit qtractorTagScrollArea ( QWidget *pParent = nullptr )
+		: QScrollArea(pParent), m_pLeftBtn(nullptr), m_pRightBtn(nullptr) {}
+
+	void setArrowButtons ( QToolButton *pLeft, QToolButton *pRight )
+	{
+		m_pLeftBtn = pLeft;
+		m_pRightBtn = pRight;
+	}
+
+	void updateArrows (void)
+	{
+		if (!m_pLeftBtn || !m_pRightBtn || !widget() || !widget()->layout())
+			return;
+		QLayout *pLayout = widget()->layout();
+		pLayout->invalidate();
+		pLayout->activate();
+		const bool bNeedArrows = (pLayout->sizeHint().width() > viewport()->width());
+		m_pLeftBtn->setVisible(bNeedArrows);
+		m_pRightBtn->setVisible(bNeedArrows);
+	}
 
 protected:
-	void wheelEvent(QWheelEvent *pEvent) override
+	void resizeEvent ( QResizeEvent *pEvent ) override
+	{
+		QScrollArea::resizeEvent(pEvent);
+		updateArrows();
+	}
+
+	void wheelEvent ( QWheelEvent *pEvent ) override
 	{
 		const int iDelta = pEvent->angleDelta().y();
 		if (iDelta != 0) {
-			QScrollBar *pBar = horizontalScrollBar();
-			const int iStep = (iDelta > 0) ? -80 : 80;
-			pBar->setValue(qBound(pBar->minimum(), pBar->value() + iStep, pBar->maximum()));
-			pEvent->accept();
-			return;
+			if (QScrollBar *pBar = horizontalScrollBar()) {
+				const int iStep = (iDelta > 0) ? -80 : 80;
+				pBar->setValue(qBound(pBar->minimum(), pBar->value() + iStep, pBar->maximum()));
+				pEvent->accept();
+				return;
+			}
 		}
 		QScrollArea::wheelEvent(pEvent);
 	}
+
+private:
+	QToolButton *m_pLeftBtn;
+	QToolButton *m_pRightBtn;
 };
 
 static void updatePluginTypeComboBox (
@@ -138,17 +168,19 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 	m_pTagLeftBtn->setArrowType(Qt::LeftArrow);
 	m_pTagLeftBtn->setAutoRepeat(true);
 	m_pTagLeftBtn->setFixedWidth(20);
-	m_pTagLeftBtn->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding); // <-- Mismo alto que la barra
+	m_pTagLeftBtn->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding); // Match bar height
 	m_pTagLeftBtn->hide();
 
 	m_pTagRightBtn = new QToolButton(pTagBarContainer);
 	m_pTagRightBtn->setArrowType(Qt::RightArrow);
 	m_pTagRightBtn->setAutoRepeat(true);
 	m_pTagRightBtn->setFixedWidth(20);
-	m_pTagRightBtn->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding); // <-- Mismo alto que la barra
+	m_pTagRightBtn->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding); // Match bar height
 	m_pTagRightBtn->hide();
 
-	m_pTagScrollArea = new qtractorTagScrollArea(pTagBarContainer);
+	qtractorTagScrollArea *pTagScrollArea = new qtractorTagScrollArea(pTagBarContainer);
+	pTagScrollArea->setArrowButtons(m_pTagLeftBtn, m_pTagRightBtn);
+	m_pTagScrollArea = pTagScrollArea;
 	m_pTagScrollArea->setWidgetResizable(true);
 	m_pTagScrollArea->setFrameShape(QFrame::NoFrame);
 	m_pTagScrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -156,7 +188,7 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 
 	m_pTagCloudWidget = new QWidget(m_pTagScrollArea);
 	m_pTagCloudWidget->setObjectName("PluginTagCloud");
-	m_pTagCloudWidget->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Expanding); // <-- Ocupa todo el alto del scroll
+	m_pTagCloudWidget->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Expanding); // Fill scroll height
 	QHBoxLayout *pTagLayout = new QHBoxLayout(m_pTagCloudWidget);
 	pTagLayout->setContentsMargins(0, 0, 0, 0);
 	pTagLayout->setSpacing(4);
@@ -168,14 +200,11 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 	pBarLayout->addWidget(m_pTagScrollArea, 1);
 	pBarLayout->addWidget(m_pTagRightBtn);
 
-	QObject::connect(m_pTagLeftBtn, SIGNAL(clicked()), SLOT(scrollTagsLeft()));
-	QObject::connect(m_pTagRightBtn, SIGNAL(clicked()), SLOT(scrollTagsRight()));
-
 	if (QVBoxLayout *pMainLayout = qobject_cast<QVBoxLayout *>(layout())) {
 		int iTableIndex = pMainLayout->indexOf(m_ui.PluginListView);
 		if (iTableIndex >= 0) {
 			pMainLayout->insertWidget(iTableIndex, pTagBarContainer);
-			pMainLayout->setStretchFactor(m_ui.PluginListView, 1); // La tabla se queda todo el espacio libre
+			pMainLayout->setStretchFactor(m_ui.PluginListView, 1); // Give remaining free space to the table
 		}
 	}
 
@@ -262,7 +291,7 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 
 	// Let the search begin...
 	m_ui.PluginSearchComboBox->setFocus();
-	
+
 	adjustSize();
 
 	// Restore last seen dialog position and extent...
@@ -307,6 +336,12 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 	QObject::connect(m_ui.DialogButtonBox,
 		SIGNAL(rejected()),
 		SLOT(reject()));
+	QObject::connect(m_pTagLeftBtn,
+		SIGNAL(clicked()),
+		SLOT(scrollTagsLeft()));
+	QObject::connect(m_pTagRightBtn,
+		SIGNAL(clicked()),
+		SLOT(scrollTagsRight()));
 
 	qtractorPluginFactory *pPluginFactory
 		= qtractorPluginFactory::getInstance();
@@ -470,6 +505,8 @@ void qtractorPluginSelectForm::refresh (void)
 		QRegularExpression("[\\s]+"), ".*"),
 		QRegularExpression::CaseInsensitiveOption);
 
+	qtractorOptions *pOptions = qtractorOptions::getInstance();
+
 	QStringList cols;
 	QList<QTreeWidgetItem *> items;
 	QListIterator<qtractorPluginType *> type_iter(pPluginFactory->types());
@@ -483,10 +520,10 @@ void qtractorPluginSelectForm::refresh (void)
 		const QString& sTags = pType->tags();
 		bool bTagsMatch = true;
 		if (!m_selectedTags.isEmpty()) {
-			// Como sTags ya viene saneado ("tag1, tag2, tag3"), rodeamos con ", " para coincidencia exacta sin split
+			// Pad sanitized tags ("tag1, tag2") with ", " for exact token match without splitting
 			const QString sPaddedTags = ", " + sTags + ", ";
-			for (const QString& reqTag : m_selectedTags) {
-				if (!sPaddedTags.contains(", " + reqTag + ", ")) {
+			for (const QString& sReqTag : m_selectedTags) {
+				if (!sPaddedTags.contains(", " + sReqTag + ", ")) {
 					bTagsMatch = false;
 					break;
 				}
@@ -507,12 +544,11 @@ void qtractorPluginSelectForm::refresh (void)
 			const unsigned short iInstances
 				= pType->instances(iChannels, bMidi);
 
-			qtractorOptions *pOptions = qtractorOptions::getInstance();
 			const QString sWeightKey = sName + '\t' + sFilename;
 			const int iWeight = (pOptions ? pOptions->pluginWeights.value(sWeightKey, 1) : 1);
 
 			cols.clear();
-			cols << QString(); // Columna 0: Fav
+			cols << QString(); // Column 0: Fav
 			cols << sName;
 			cols << QString("%1:%2").arg(iAudioIns).arg(iAudioOuts);
 			cols << QString("%1:%2").arg(iMidiIns).arg(iMidiOuts);
@@ -590,6 +626,55 @@ void qtractorPluginSelectForm::accept (void)
 		QDialog::accept();
 }
 
+//----------------------------------------------------------------------
+// Static helpers for tag cloud sorting & styling
+//----------------------------------------------------------------------
+
+static int tagPriority ( const QString& sTag )
+{
+	// Keep in sync with qtractorPluginTags (or move to qtractorPluginTags::priority)
+	static const QStringList s_curatedTags = {
+		"instrument", "fx", "midi", "utility",
+		"synth", "sampler", "melodic", "drum",
+		"eq", "filter", "reverb", "delay", "chorus",
+		"compressor", "limiter", "amp", "guitar",
+		"analyser"
+	};
+	return s_curatedTags.indexOf(sTag);
+}
+
+static bool isParentTag ( const QString& sTag )
+{
+	return (sTag == "instrument" || sTag == "fx"
+		|| sTag == "midi" || sTag == "utility");
+}
+
+static void styleTagButton ( QPushButton *pButton, const QWidget *pParent,
+	bool bActive, bool bIsParent )
+{
+	QFont font = pParent->font();
+	if (font.pointSize() > 1)
+		font.setPointSize(font.pointSize() - 1);
+	else if (font.pixelSize() > 1)
+		font.setPixelSize(font.pixelSize() - 1);
+
+	QPalette pal = pParent->palette();
+	if (bActive) {
+		pal.setColor(QPalette::Button, pal.color(QPalette::Highlight));
+		pal.setColor(QPalette::ButtonText, pal.color(QPalette::HighlightedText));
+		font.setWeight(QFont::DemiBold);
+	} else {
+		font.setWeight(bIsParent ? QFont::DemiBold : QFont::Normal);
+	}
+
+	pButton->setPalette(pal);
+	pButton->setFont(font);
+}
+
+//----------------------------------------------------------------------
+// Main tag cloud update
+//----------------------------------------------------------------------
+
 void qtractorPluginSelectForm::updateTagCloud (void)
 {
 	if (m_pTagCloudWidget == nullptr)
@@ -599,131 +684,130 @@ void qtractorPluginSelectForm::updateTagCloud (void)
 	if (pLayout == nullptr)
 		return;
 
-	// 1. Contar etiquetas en minúsculas desde las filas visibles de la tabla
+	// 1. Count tags from visible table rows
+	constexpr int iTagsColumn = 10;
 	QHash<QString, int> tagCounts;
 	const int iRowCount = m_ui.PluginListView->topLevelItemCount();
 	for (int i = 0; i < iRowCount; ++i) {
 		QTreeWidgetItem *pItem = m_ui.PluginListView->topLevelItem(i);
-		const QStringList tags = pItem->text(10).split(',', Qt::SkipEmptyParts);
+		const QStringList tags = pItem->text(iTagsColumn).split(',', Qt::SkipEmptyParts);
 		for (const QString& rawTag : tags) {
-			const QString tag = rawTag.trimmed();
-			if (!tag.isEmpty())
-				tagCounts[tag]++;
+			const QString sTag = rawTag.trimmed();
+			if (!sTag.isEmpty())
+				++tagCounts[sTag];
 		}
 	}
 
-	// Asegurar que las etiquetas ya pulsadas sigan visibles
-	for (const QString& activeTag : m_selectedTags) {
-		if (!tagCounts.contains(activeTag))
-			tagCounts[activeTag] = 0;
+	// Ensure already-selected tags remain visible even with 0 matches
+	for (const QString& sActiveTag : m_selectedTags) {
+		if (!tagCounts.contains(sActiveTag))
+			tagCounts[sActiveTag] = 0;
 	}
 
-	// 2. Ocultar todos los botones existentes y sacarlos temporalmente del layout
-	for (QPushButton *pBtn : m_tagButtons) {
+	// 2. Hide all cached buttons and detach widgets from layout (except trailing stretch)
+	for (QPushButton *pBtn : m_tagButtons)
 		pBtn->hide();
-		pLayout->removeWidget(pBtn);
+
+	while (pLayout->count() > 1) {
+		QLayoutItem *pItem = pLayout->takeAt(0);
+		if (QWidget *pWidget = pItem->widget()) {
+			if (qobject_cast<QLabel *>(pWidget))
+				delete pWidget;
+		}
+		delete pItem;
 	}
 
-
-
-	// 3. Lista curada exacta (coincide con qtractorPluginTags.h)
-	static const QStringList curatedTags = {
-		// 1. Categorías padre
-		"instrument",
-		"fx",
-		"midi",
-		"utility",
-
-		// 2. Instrumentos (son pocos, caben todos)
-		"synth",
-		"sampler",
-		"drum",
-		"piano",
-
-		// 3. FX esenciales (los más habituales en cualquier mezcla)
-		"eq",
-		"analyser",
-		"filter",
-		"compressor",
-		"reverb",
-		"delay",
-		"distortion",
-		"chorus",
-
-		// 4. FX de nicho bien localizados
-		"guitar",
-		"amp",
-
-		// 5. FX secundarios (suben al primer plano al pulsar 'fx')
-		"limiter",
-		"gate",
-		"saturator",
-		"phaser",
-		"flanger",
-		"sidechain",
-		"mid-side"
-	};
-
-
-	auto getPriority = [](const QString& tag) -> int {
-		return curatedTags.indexOf(tag);
-	};
+	// 3. Determine parent visibility and sort tags
+	bool bHideUnselectedParents = (m_selectedTags.size() >= 2);
+	if (m_selectedTags.size() == 1) {
+		const QString& sOnlySelected = *m_selectedTags.constBegin();
+		if (!isParentTag(sOnlySelected))
+			bHideUnselectedParents = true;
+	}
 
 	QList<QPair<int, QString>> sortedTags;
+	sortedTags.reserve(tagCounts.size());
 	for (auto it = tagCounts.constBegin(); it != tagCounts.constEnd(); ++it)
 		sortedTags.append(qMakePair(it.value(), it.key()));
 
-	std::sort(sortedTags.begin(), sortedTags.end(), [&](const auto& a, const auto& b) {
-		const int idxA = getPriority(a.second);
-		const int idxB = getPriority(b.second);
+	std::sort(sortedTags.begin(), sortedTags.end(),
+		[this](const QPair<int, QString>& a, const QPair<int, QString>& b) {
+			const bool bActA = m_selectedTags.contains(a.second);
+			const bool bActB = m_selectedTags.contains(b.second);
+			if (bActA != bActB)
+				return bActA;
 
-		if (idxA != -1 && idxB != -1) {
-			if (idxA != idxB)
-				return idxA < idxB;
-			return a.first > b.first;
+			const int iPrioA = tagPriority(a.second);
+			const int iPrioB = tagPriority(b.second);
+			if (iPrioA != -1 && iPrioB != -1)
+				return (iPrioA != iPrioB) ? (iPrioA < iPrioB) : (a.first > b.first);
+			if (iPrioA != -1)
+				return true;
+			if (iPrioB != -1)
+				return false;
+
+			return (a.first != b.first) ? (a.first > b.first) : (a.second < b.second);
+		});
+
+	// 4. Populate layout with active tags, match count separator, and suggested tags
+	const QIcon iconLedOn    = QIcon::fromTheme("pluginTagLedOn");
+	const QIcon iconLedOff   = QIcon::fromTheme("pluginTagLedOff");
+	const QIcon iconToSearch = QIcon::fromTheme("pluginTagToSearch");
+
+	auto appendSeparatorLabels = [&](bool bWithArrow) {
+		QLabel *pCountLabel = new QLabel(QString(": %1").arg(iRowCount), m_pTagCloudWidget);
+		pCountLabel->setAlignment(Qt::AlignCenter);
+		pCountLabel->setContentsMargins(2, 0, bWithArrow ? 2 : 4, 0);
+		pLayout->insertWidget(pLayout->count() - 1, pCountLabel);
+
+		if (bWithArrow) {
+			QLabel *pArrowLabel = new QLabel(m_pTagCloudWidget);
+			pArrowLabel->setPixmap(iconToSearch.pixmap(QSize(12, 12)));
+			pArrowLabel->setAlignment(Qt::AlignCenter);
+			pArrowLabel->setContentsMargins(2, 0, 4, 0);
+			pLayout->insertWidget(pLayout->count() - 1, pArrowLabel);
+		}
+	};
+
+	int iShown = 0;
+	bool bPrevWasActive = false;
+
+	for (const auto& pair : sortedTags) {
+		const QString& sTag = pair.second;
+		const bool bActive = m_selectedTags.contains(sTag);
+		const bool bIsParent = isParentTag(sTag);
+
+		if (!bActive) {
+			if (bIsParent && bHideUnselectedParents)
+				continue;
+			if (iShown >= 15 || pair.first < 2)
+				continue;
 		}
 
-		if (idxA != -1) return true;
-		if (idxB != -1) return false;
+		if (bPrevWasActive && !bActive)
+			appendSeparatorLabels(true);
+		bPrevWasActive = bActive;
 
-		if (a.first != b.first)
-			return a.first > b.first;
-		return a.second < b.second;
-	});
-
-
-	// 4. Reutilizar (o crear si es nueva) y mostrar solo las necesarias
-	int iShown = 0;
-	for (const auto& pair : sortedTags) {
-		const QString& tag = pair.second;
-		const bool bActive = m_selectedTags.contains(tag);
-		if (!bActive && (iShown >= 15 || pair.first < 2))
-			continue;
-
-		QPushButton *pBtn = m_tagButtons.value(tag, nullptr);
+		QPushButton *pBtn = m_tagButtons.value(sTag, nullptr);
 		if (pBtn == nullptr) {
 			pBtn = new QPushButton(m_pTagCloudWidget);
 			pBtn->setCheckable(true);
-			pBtn->setProperty("tag", tag);
-
-		if (tag == "instrument" || tag == "fx" || tag == "midi" || tag == "utility") {
-			QFont font = pBtn->font();
-			font.setWeight(QFont::DemiBold); // Más limpio y menos empastado que Bold
-			pBtn->setFont(font);
-		}
-
+			pBtn->setProperty("tag", sTag);
 			QObject::connect(pBtn,
 				SIGNAL(toggled(bool)),
 				SLOT(tagToggled(bool)));
-
-			m_tagButtons.insert(tag, pBtn);
+			m_tagButtons.insert(sTag, pBtn);
 		}
 
-		// Bloquear señales un instante para actualizar el estado visual sin disparar tagToggled
+		styleTagButton(pBtn, m_pTagCloudWidget, bActive, bIsParent);
+
 		pBtn->blockSignals(true);
-		pBtn->setText(QString("%1 (%2)").arg(tag).arg(pair.first));
+		pBtn->setIcon(bActive ? iconLedOn : iconLedOff);
+		pBtn->setIconSize(QSize(12, 12));
+		pBtn->setMinimumWidth(0);
+		pBtn->setText(bActive ? sTag : QString("%1: %2").arg(sTag).arg(pair.first));
 		pBtn->adjustSize();
-		pBtn->setMinimumWidth(pBtn->sizeHint().width()); // 3. Blinda el ancho real del texto frente a cualquier QSS
+		pBtn->setMinimumWidth(pBtn->sizeHint().width());
 		pBtn->setChecked(bActive);
 		pBtn->blockSignals(false);
 
@@ -731,18 +815,16 @@ void qtractorPluginSelectForm::updateTagCloud (void)
 		pBtn->show();
 		++iShown;
 	}
-	// Comprobar si el ancho necesario de las etiquetas supera el ancho visible
-	pLayout->activate();
-	const int iNeededWidth = m_pTagCloudWidget->sizeHint().width();
-	const int iVisibleWidth = m_pTagScrollArea->viewport()->width();
-	const bool bNeedArrows = (iNeededWidth > iVisibleWidth);
 
-	if (m_pTagLeftBtn && m_pTagRightBtn) {
-		m_pTagLeftBtn->setVisible(bNeedArrows);
-		m_pTagRightBtn->setVisible(bNeedArrows);
-	}
+	if (bPrevWasActive)
+		appendSeparatorLabels(false);
+
+	// 5. Reset horizontal scroll and refresh arrow visibility
+	if (QScrollBar *pBar = m_pTagScrollArea->horizontalScrollBar())
+		pBar->setValue(0);
+
+	static_cast<qtractorTagScrollArea *>(m_pTagScrollArea)->updateArrows();
 }
-
 
 void qtractorPluginSelectForm::tagToggled ( bool bChecked )
 {
@@ -750,11 +832,11 @@ void qtractorPluginSelectForm::tagToggled ( bool bChecked )
 	if (pBtn == nullptr)
 		return;
 
-	const QString tag = pBtn->property("tag").toString();
+	const QString sTag = pBtn->property("tag").toString();
 	if (bChecked)
-		m_selectedTags.insert(tag);
+		m_selectedTags.insert(sTag);
 	else
-		m_selectedTags.remove(tag);
+		m_selectedTags.remove(sTag);
 
 	refresh();
 }
@@ -762,19 +844,18 @@ void qtractorPluginSelectForm::tagToggled ( bool bChecked )
 void qtractorPluginSelectForm::scrollTagsLeft (void)
 {
 	if (m_pTagScrollArea) {
-		QScrollBar *pBar = m_pTagScrollArea->horizontalScrollBar();
-		pBar->setValue(pBar->value() - 120);
+		if (QScrollBar *pBar = m_pTagScrollArea->horizontalScrollBar())
+			pBar->setValue(pBar->value() - 120);
 	}
 }
 
 void qtractorPluginSelectForm::scrollTagsRight (void)
 {
 	if (m_pTagScrollArea) {
-		QScrollBar *pBar = m_pTagScrollArea->horizontalScrollBar();
-		pBar->setValue(pBar->value() + 120);
+		if (QScrollBar *pBar = m_pTagScrollArea->horizontalScrollBar())
+			pBar->setValue(pBar->value() + 120);
 	}
 }
-
 
 void qtractorPluginSelectForm::pluginContextMenu ( const QPoint& pos )
 {
@@ -790,17 +871,17 @@ void qtractorPluginSelectForm::pluginContextMenu ( const QPoint& pos )
 	const int iCurrentWeight = pClickedItem->data(0, Qt::UserRole).toInt();
 
 	QMenu menu(this);
-	QAction *pActHighlight = menu.addAction(pluginWeightIcon(2), tr("Pinned"));
-	QAction *pActNormal    = menu.addAction(pluginWeightIcon(1), tr("Regular"));
-	QAction *pActShelve    = menu.addAction(pluginWeightIcon(0), tr("Benched"));
+	QAction *pActPinned  = menu.addAction(pluginWeightIcon(2), tr("Pinned"));
+	QAction *pActRegular = menu.addAction(pluginWeightIcon(1), tr("Regular"));
+	QAction *pActBenched = menu.addAction(pluginWeightIcon(0), tr("Benched"));
 
-	pActHighlight->setCheckable(true);
-	pActNormal->setCheckable(true);
-	pActShelve->setCheckable(true);
+	pActPinned->setCheckable(true);
+	pActRegular->setCheckable(true);
+	pActBenched->setCheckable(true);
 
-	pActHighlight->setChecked(iCurrentWeight == 2);
-	pActNormal->setChecked(iCurrentWeight == 1);
-	pActShelve->setChecked(iCurrentWeight == 0);
+	pActPinned->setChecked(iCurrentWeight == 2);
+	pActRegular->setChecked(iCurrentWeight == 1);
+	pActBenched->setChecked(iCurrentWeight == 0);
 
 	QAction *pSelected = menu.exec(
 		m_ui.PluginListView->viewport()->mapToGlobal(pos));
@@ -808,9 +889,9 @@ void qtractorPluginSelectForm::pluginContextMenu ( const QPoint& pos )
 		return;
 
 	int iNewWeight = 1;
-	if (pSelected == pActHighlight)
+	if (pSelected == pActPinned)
 		iNewWeight = 2;
-	else if (pSelected == pActShelve)
+	else if (pSelected == pActBenched)
 		iNewWeight = 0;
 
 	qtractorOptions *pOptions = qtractorOptions::getInstance();
@@ -833,6 +914,5 @@ void qtractorPluginSelectForm::pluginContextMenu ( const QPoint& pos )
 
 	m_ui.PluginListView->setSortingEnabled(bSorting);
 }
-
 
 // end of qtractorPluginSelectForm.cpp

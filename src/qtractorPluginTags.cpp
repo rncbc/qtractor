@@ -24,7 +24,11 @@
 #include <QStringList>
 #include <QList>
 #include <QPair>
+#include <QRegularExpression>
 
+
+//----------------------------------------------------------------------------
+// qtractor_sanitize_tags -- Unified plug-in tags sanitizer & enricher.
 
 //----------------------------------------------------------------------------
 // qtractor_sanitize_tags -- Unified plug-in tags sanitizer & enricher.
@@ -70,8 +74,10 @@ QString qtractor_sanitize_tags (
 	const QString sLowerName = sName.toLower();
 
 	static const QList<QPair<QString, QString>> nameRules = {
-		// Synthesis (keywords and notable synths)
+		// Synthesis (keywords and notable FOSS / Linux freeware synths)
 		{ "synth",        "synth" },
+		{ "padthv1",      "synth" },
+		{ "synthv1",      "synth" },
 		{ "zynadd",       "synth" },
 		{ "yoshimi",      "synth" },
 		{ "surge xt",     "synth" },
@@ -81,10 +87,8 @@ QString qtractor_sanitize_tags (
 		{ "odin",         "synth" },
 		{ "obxd",         "synth" },
 		{ "ob-xd",        "synth" },
-		{ "padthv1",      "synth" },
 		{ "organ",        "synth" },
 		{ "hammond",      "synth" },
-		{ "b3",           "synth" },
 		{ "setbfree",     "synth" },
 		{ "wavetable",    "synth" },
 		{ "modular",      "synth" },
@@ -96,15 +100,10 @@ QString qtractor_sanitize_tags (
 		{ "zebralette",   "synth" },
 		{ "podolski",     "synth" },
 		{ "triplecheese", "synth" },
-		{ "diva",         "synth" },
-		{ "repro",        "synth" },
-		{ "hive",         "synth" },
-		{ "serum",        "synth" },
-		{ "massive",      "synth" },
-		{ "fm8",          "synth" },
 		{ "303",          "synth" },
 
-		// FM synthesis / Yamaha chips (OPL, OPN, OPM)
+		// FM synthesis / Yamaha chips (OPL, OPN, OPM, OXE)
+		{ "oxe",          "synth" },
 		{ "adlplug",      "synth" },
 		{ "opnplug",      "synth" },
 		{ "juceopl",      "synth" },
@@ -114,19 +113,23 @@ QString qtractor_sanitize_tags (
 
 		// Samplers, SoundFonts and drum machines
 		{ "sampl",        "sampler" },
-		{ "tx16wx",       "sampler" },
-		{ "kontakt",      "sampler" },
-		{ "decent",       "sampler" },
+		{ "samplv1",      "sampler" },
 		{ "drumkv1",      "sampler" },
-		{ "drumkv1",      "melodic" },
+		{ "loopino",      "sampler" },
+		{ "ninjas",       "sampler" },
+		{ "fabla",        "sampler" },
+		{ "drumlabooh",   "sampler" },
+		{ "decent",       "sampler" },
 		{ "sf2",          "sf2" },
 		{ "soundfont",    "sf2" },
 		{ "fluidsynth",   "sf2" },
 		{ "sfz",          "sfz" },
 		{ "sfizz",        "sfz" },
 		{ "liquidsfz",    "sfz" },
-		{ "sforzando",    "sfz" },
 		{ "drum",         "drum" },
+		{ "fabla",        "drum" },
+		{ "drumlabooh",   "drum" },
+		{ "geonkick",     "drum" },
 		{ "avl",          "drum" },
 		{ "hydrogen",     "drum" },
 		{ "percuss",      "drum" },
@@ -141,8 +144,8 @@ QString qtractor_sanitize_tags (
 		{ "-ep",          "piano" },
 		{ "(ep)",         "piano" },
 		{ "rhodes",       "piano" },
-		{ "wurlitzer",    "piano" },
-		{ "clavinet",     "piano" },
+		{ "wurl",         "piano" },
+		{ "clavi",        "piano" },
 
 		// Dynamics, filtering and EQ
 		{ "equal",        "eq" },
@@ -152,10 +155,6 @@ QString qtractor_sanitize_tags (
 		{ "(eq)",         "eq" },
 		{ "filter",       "filter" },
 		{ "compressor",   "compressor" },
-		{ " comp",        "compressor" },
-		{ "comp ",        "compressor" },
-		{ "-comp",        "compressor" },
-		{ "(comp)",       "compressor" },
 		{ "limit",        "limiter" },
 		{ "gate",         "gate" },
 		{ "sidechain",    "sidechain" },
@@ -196,7 +195,7 @@ QString qtractor_sanitize_tags (
 		{ "rack",         "rack" },
 		{ "carla",        "rack" },
 		{ "ingen",        "rack" },
-		{ "element",      "rack" },
+		{ "kushview",     "rack" },
 		{ "modular",      "rack" },
 		{ "patchbay",     "patchbay" },
 		{ "patch-bay",    "patchbay" },
@@ -236,7 +235,9 @@ QString qtractor_sanitize_tags (
 	if (!cleanTags.contains("amp") && sLowerName.endsWith("amp"))
 		cleanTags.append("amp");
 
-	if (!cleanTags.contains("compressor") && sLowerName.endsWith("comp"))
+	// Match standalone "comp" word (avoids false positives like "Compensator")
+	static const QRegularExpression rxComp(QStringLiteral("\\bcomp\\b"));
+	if (!cleanTags.contains("compressor") && rxComp.match(sLowerName).hasMatch())
 		cleanTags.append("compressor");
 
 	// Avoid false instruments by name if already marked as effect/utility/analyser
@@ -249,24 +250,41 @@ QString qtractor_sanitize_tags (
 		cleanTags.removeAll("piano");
 	}
 	else {
-		// Instrument hierarchy: sf2/sfz -> sampler -> synth -> instrument
+		// Instrument hierarchy: sf2/sfz -> sampler; (synth/sampler/drum/piano) -> instrument
 		if ((cleanTags.contains("sf2") || cleanTags.contains("sfz"))
 			&& !cleanTags.contains("sampler"))
 		{
 			cleanTags.append("sampler");
 		}
 
-		if ((cleanTags.contains("sampler") || cleanTags.contains("drum"))
-			&& !cleanTags.contains("synth"))
-		{
-			cleanTags.append("synth");
-		}
+		// Samplers are distinct from pure synthesizers
+		if (cleanTags.contains("sampler"))
+			cleanTags.removeAll("synth");
 
-		if ((cleanTags.contains("synth") || cleanTags.contains("piano"))
+		if ((cleanTags.contains("synth") || cleanTags.contains("sampler")
+			|| cleanTags.contains("drum") || cleanTags.contains("piano"))
 			&& !cleanTags.contains("instrument"))
 		{
 			cleanTags.prepend("instrument");
 		}
+	}
+
+	// Disambiguate EQ vs Filter based on explicit plug-in name
+	if (sLowerName.contains("filter")) {
+		if (!cleanTags.contains("filter"))
+			cleanTags.append("filter");
+		cleanTags.removeAll("eq");
+	}
+	else if (cleanTags.contains("eq")) {
+		cleanTags.removeAll("filter");
+	}
+
+	// Latency/Delay compensators belong to utility, not creative delay or compressor
+	if (sLowerName.contains("compensat")) {
+		cleanTags.removeAll("delay");
+		cleanTags.removeAll("compressor");
+		if (!cleanTags.contains("utility"))
+			cleanTags.prepend("utility");
 	}
 
 	// An analyser is a type of utility
@@ -274,13 +292,12 @@ QString qtractor_sanitize_tags (
 		cleanTags.prepend("utility");
 
 	// Add 'melodic' if it is a synth/sampler/piano and not a drum machine
-	if ((cleanTags.contains("synth") || cleanTags.contains("piano"))
+	if ((cleanTags.contains("synth") || cleanTags.contains("sampler") || cleanTags.contains("piano"))
 		&& !cleanTags.contains("drum")
 		&& !cleanTags.contains("melodic"))
 	{
 		cleanTags.append("melodic");
 	}
-
 
 	// --- PHASE C: Append channel configuration tags (always at the end) ---
 	if (iAudioOuts == 0) {
@@ -327,7 +344,4 @@ QString qtractor_sanitize_tags (
 
 	return cleanTags.join(", ");
 }
-
-
-// end of qtractorPluginTags.cpp
 
