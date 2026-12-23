@@ -23,56 +23,81 @@
 
 #include <QStringList>
 #include <QList>
+#include <QHash>
 #include <QPair>
 #include <QRegularExpression>
 
 
 //----------------------------------------------------------------------------
-// qtractor_sanitize_tags -- Unified plug-in tags sanitizer & enricher.
+// Internal helpers & rules.
 
-//----------------------------------------------------------------------------
-// qtractor_sanitize_tags -- Unified plug-in tags sanitizer & enricher.
-
-QString qtractor_sanitize_tags (
-	const QString& sRawTags, const QString& sName, int iAudioOuts )
+static void qtractor_add_unique_tag ( QStringList& tags, const QString& sTag )
 {
-	QStringList cleanTags;
+	if (!tags.contains(sTag))
+		tags.append(sTag);
+}
 
-	// --- PHASE A: Sanitize original tag list ---
+
+static void qtractor_prepend_unique_tag ( QStringList& tags, const QString& sTag )
+{
+	if (!tags.contains(sTag))
+		tags.prepend(sTag);
+}
+
+
+static void qtractor_apply_tag_rules (
+	QStringList& tags, const QString& sLowerName,
+	const QList<QPair<QString, QString>>& rules )
+{
+	for (const auto& rule : rules) {
+		if (!tags.contains(rule.second) && sLowerName.contains(rule.first))
+			tags.append(rule.second);
+	}
+}
+
+
+// --- PHASE A: Sanitize original tag list ---
+static bool qtractor_sanitize_raw_tags (
+	QStringList& cleanTags, const QString& sRawTags )
+{
+	static const QHash<QString, QString> aliasMap = {
+		{ "equaliser",    "eq" },
+		{ "equalizer",    "eq" },
+		{ "eq",           "eq" },
+		{ "paraeq",       "eq" },
+		{ "multieq",      "eq" },
+		{ "audio-effect", "fx" },
+		{ "effect",       "fx" },
+		{ "fx",           "fx" },
+		{ "synthesizer",  "synth" },
+		{ "synth",        "synth" },
+		{ "drum-machine", "drum" },
+		{ "analyzer",     "analyser" },
+		{ "amplifier",    "amp" }
+	};
+
 	const QStringList rawList = sRawTags.toLower().split(',', Qt::SkipEmptyParts);
-	for (const QString& raw : rawList) {
-		QString t = raw.trimmed();
-		if (t.isEmpty())
+	for (const QString& sRaw : rawList) {
+		QString sTag = sRaw.trimmed();
+		if (sTag.isEmpty())
 			continue;
 
-		// Concept unification
-		if (t == "equaliser" || t == "equalizer" || t == "eq"
-			|| t == "paraeq" || t == "multieq")
-			t = "eq";
-		else if (t == "audio-effect" || t == "effect" || t == "fx")
-			t = "fx";
-		else if (t == "synthesizer" || t == "synth")
-			t = "synth";
-		else if (t == "drum-machine")
-			t = "drum";
-		else if (t == "analyzer")
-			t = "analyser";
-		else if (t == "amplifier")
-			t = "amp";
-
-		if (!cleanTags.contains(t))
-			cleanTags.append(t);
+		sTag = aliasMap.value(sTag, sTag);
+		qtractor_add_unique_tag(cleanTags, sTag);
 	}
 
 	// Detect if already marked at factory as a pure effect/utility/analyser
-	const bool bNativeNonInstrument = !cleanTags.contains("instrument")
+	return !cleanTags.contains("instrument")
 		&& (cleanTags.contains("fx")
 			|| cleanTags.contains("utility")
 			|| cleanTags.contains("analyser"));
+}
 
-	// --- PHASE B: Infer tags from plug-in name ---
-	const QString sLowerName = sName.toLower();
 
+// --- PHASE B1: Infer tags from plug-in name ---
+static void qtractor_infer_name_tags (
+	QStringList& cleanTags, const QString& sLowerName )
+{
 	static const QList<QPair<QString, QString>> nameRules = {
 		// Synthesis (keywords and notable FOSS / Linux freeware synths)
 		{ "synth",        "synth" },
@@ -224,55 +249,51 @@ QString qtractor_sanitize_tags (
 		{ "tuner",        "analyser" }
 	};
 
-	for (const auto& rule : nameRules) {
-		if (!cleanTags.contains(rule.second) && sLowerName.contains(rule.first))
-			cleanTags.append(rule.second);
-	}
+	qtractor_apply_tag_rules(cleanTags, sLowerName, nameRules);
 
-	if (!cleanTags.contains("eq") && sLowerName.endsWith("eq"))
-		cleanTags.append("eq");
+	if (sLowerName.endsWith("eq"))
+		qtractor_add_unique_tag(cleanTags, "eq");
 
-	if (!cleanTags.contains("amp") && sLowerName.endsWith("amp"))
-		cleanTags.append("amp");
+	if (sLowerName.endsWith("amp"))
+		qtractor_add_unique_tag(cleanTags, "amp");
 
 	// Match standalone "comp" word (avoids false positives like "Compensator")
 	static const QRegularExpression rxComp(QStringLiteral("\\bcomp\\b"));
 	if (!cleanTags.contains("compressor") && rxComp.match(sLowerName).hasMatch())
 		cleanTags.append("compressor");
-
+}
+// --- PHASE B2: Hierarchy, conflicts and disambiguation ---
+static void qtractor_resolve_tag_hierarchy (
+	QStringList& cleanTags, const QString& sLowerName,
+	bool bNativeNonInstrument )
+{
 	// Avoid false instruments by name if already marked as effect/utility/analyser
 	if (bNativeNonInstrument) {
-		cleanTags.removeAll("sf2");
-		cleanTags.removeAll("sfz");
-		cleanTags.removeAll("sampler");
-		cleanTags.removeAll("drum");
-		cleanTags.removeAll("synth");
-		cleanTags.removeAll("piano");
+		static const QStringList instrumentSubtags = {
+			"sf2", "sfz", "sampler", "drum", "synth", "piano"
+		};
+		for (const QString& sTag : instrumentSubtags)
+			cleanTags.removeAll(sTag);
 	}
 	else {
 		// Instrument hierarchy: sf2/sfz -> sampler; (synth/sampler/drum/piano) -> instrument
-		if ((cleanTags.contains("sf2") || cleanTags.contains("sfz"))
-			&& !cleanTags.contains("sampler"))
-		{
-			cleanTags.append("sampler");
-		}
+		if (cleanTags.contains("sf2") || cleanTags.contains("sfz"))
+			qtractor_add_unique_tag(cleanTags, "sampler");
 
 		// Samplers are distinct from pure synthesizers
 		if (cleanTags.contains("sampler"))
 			cleanTags.removeAll("synth");
 
-		if ((cleanTags.contains("synth") || cleanTags.contains("sampler")
+		if (cleanTags.contains("synth") || cleanTags.contains("sampler")
 			|| cleanTags.contains("drum") || cleanTags.contains("piano"))
-			&& !cleanTags.contains("instrument"))
 		{
-			cleanTags.prepend("instrument");
+			qtractor_prepend_unique_tag(cleanTags, "instrument");
 		}
 	}
 
 	// Disambiguate EQ vs Filter based on explicit plug-in name
 	if (sLowerName.contains("filter")) {
-		if (!cleanTags.contains("filter"))
-			cleanTags.append("filter");
+		qtractor_add_unique_tag(cleanTags, "filter");
 		cleanTags.removeAll("eq");
 	}
 	else if (cleanTags.contains("eq")) {
@@ -283,45 +304,125 @@ QString qtractor_sanitize_tags (
 	if (sLowerName.contains("compensat")) {
 		cleanTags.removeAll("delay");
 		cleanTags.removeAll("compressor");
-		if (!cleanTags.contains("utility"))
-			cleanTags.prepend("utility");
+		qtractor_prepend_unique_tag(cleanTags, "utility");
 	}
 
 	// An analyser is a type of utility
-	if (cleanTags.contains("analyser") && !cleanTags.contains("utility"))
-		cleanTags.prepend("utility");
+	if (cleanTags.contains("analyser"))
+		qtractor_prepend_unique_tag(cleanTags, "utility");
 
 	// Add 'melodic' if it is a synth/sampler/piano and not a drum machine
-	if ((cleanTags.contains("synth") || cleanTags.contains("sampler") || cleanTags.contains("piano"))
-		&& !cleanTags.contains("drum")
-		&& !cleanTags.contains("melodic"))
+	if ((cleanTags.contains("synth") || cleanTags.contains("sampler")
+			|| cleanTags.contains("piano"))
+		&& !cleanTags.contains("drum"))
 	{
-		cleanTags.append("melodic");
+		qtractor_add_unique_tag(cleanTags, "melodic");
 	}
+}
 
-	// --- PHASE C: Append channel configuration tags (always at the end) ---
+
+// --- PHASE C1: MIDI-exclusive inference rules ---
+static void qtractor_infer_midi_tags (
+	QStringList& cleanTags, const QString& sLowerName )
+{
+	// Fix false positives from audio rules (e.g. Sustain/Tonal Pedal != Guitar Pedal)
+	cleanTags.removeAll("guitar");
+
+	static const QList<QPair<QString, QString>> midiNameRules = {
+		// Filters & Blockers
+		{ "blocker",   "filter" },
+		{ "remove",    "filter" },
+		{ "choke",     "filter" },
+		{ "sieve",     "filter" },
+		{ "mute",      "filter" },
+		{ "kill",      "filter" },
+		{ "suppress",  "filter" },
+		{ "strip",     "filter" },
+
+		// Routing, Mapping & Merging
+		{ "map",       "router" },
+		{ "split",     "router" },
+		{ "merge",     "router" },
+		{ "to cc",     "router" },
+		{ "to note",   "router" },
+		{ "to pc",     "router" },
+		{ "convert",   "router" },
+		{ "toggle",    "router" },
+		{ "thru",      "router" },
+		{ "channel",   "router" },
+
+		// Pitch, Scale & Harmony
+		{ "transpose", "pitch" },
+		{ "scale",     "pitch" },
+		{ "chord",     "pitch" },
+		{ "unison",    "pitch" },
+		{ "strum",     "pitch" },
+		{ "octave",    "pitch" },
+
+		// Dynamics & Articulation
+		{ "velocity",  "velocity" },
+		{ "legato",    "pedal" },
+		{ "pedal",     "pedal" },
+		{ "sostenuto", "pedal" },
+		{ "sustain",   "pedal" },
+
+		// Timing, Arpeggiators & Sequencers
+		{ "arp",       "sequencer" },
+		{ "seq",       "sequencer" },
+		{ "step",      "sequencer" },
+		{ "quantiz",   "quantize" },
+		{ "humaniz",   "quantize" },
+		{ "swing",     "quantize" },
+		{ "groove",    "quantize" },
+		{ "clock",     "sync" },
+		{ "sync",      "sync" },
+
+		// Modulation & CC Generators
+		{ "lfo",       "modulator" },
+		{ "random",    "modulator" }
+	};
+
+	qtractor_apply_tag_rules(cleanTags, sLowerName, midiNameRules);
+}
+// --- PHASE C2: Append channel configuration tags (always at the end) ---
+static void qtractor_apply_channel_tags (
+	QStringList& cleanTags, const QString& sLowerName, int iAudioOuts )
+{
 	if (iAudioOuts == 0) {
-		if (!cleanTags.contains("midi")
-			&& !cleanTags.contains("analyser")
+		if (!cleanTags.contains("analyser")
 			&& !cleanTags.contains("utility"))
-			cleanTags.append("midi");
+		{
+			qtractor_add_unique_tag(cleanTags, "midi");
+		}
+
+		if (cleanTags.contains("midi"))
+			qtractor_infer_midi_tags(cleanTags, sLowerName);
 	}
 	else {
 		cleanTags.removeAll("mono");
 		cleanTags.removeAll("stereo");
 		cleanTags.removeAll("multichannel");
 
-		if (iAudioOuts == 1)
+		if (iAudioOuts == 1) {
 			cleanTags.append("mono");
-		else if (iAudioOuts == 2) {
-			if (!cleanTags.contains("mid-side") && !cleanTags.contains("left-right"))
-				cleanTags.append("stereo");
 		}
-		else
+		else if (iAudioOuts == 2) {
+			if (!cleanTags.contains("mid-side")
+				&& !cleanTags.contains("left-right"))
+			{
+				cleanTags.append("stereo");
+			}
+		}
+		else {
 			cleanTags.append("multichannel");
+		}
 	}
+}
 
-	// --- PHASE D: Single mutually-exclusive parent category at the start ---
+
+// --- PHASE D: Single mutually-exclusive parent category at the start ---
+static void qtractor_finalize_parent_tag ( QStringList& cleanTags )
+{
 	static const QStringList parentPriority = {
 		"instrument",
 		"utility",
@@ -329,19 +430,40 @@ QString qtractor_sanitize_tags (
 		"fx"
 	};
 
-	QString chosenParent = "fx";
-	for (const QString& parent : parentPriority) {
-		if (cleanTags.contains(parent)) {
-			chosenParent = parent;
+	QString sChosenParent = "fx";
+	for (const QString& sParent : parentPriority) {
+		if (cleanTags.contains(sParent)) {
+			sChosenParent = sParent;
 			break;
 		}
 	}
 
-	for (const QString& parent : parentPriority)
-		cleanTags.removeAll(parent);
+	for (const QString& sParent : parentPriority)
+		cleanTags.removeAll(sParent);
 
-	cleanTags.prepend(chosenParent);
+	cleanTags.prepend(sChosenParent);
+}
+
+
+//----------------------------------------------------------------------------
+// qtractor_sanitize_tags -- Unified plug-in tags sanitizer & enricher.
+
+QString qtractor_sanitize_tags (
+	const QString& sRawTags, const QString& sName, int iAudioOuts )
+{
+	QStringList cleanTags;
+	const QString sLowerName = sName.toLower();
+
+	const bool bNativeNonInstrument
+		= qtractor_sanitize_raw_tags(cleanTags, sRawTags);
+
+	qtractor_infer_name_tags(cleanTags, sLowerName);
+	qtractor_resolve_tag_hierarchy(cleanTags, sLowerName, bNativeNonInstrument);
+	qtractor_apply_channel_tags(cleanTags, sLowerName, iAudioOuts);
+	qtractor_finalize_parent_tag(cleanTags);
 
 	return cleanTags.join(", ");
 }
+
+// end of qtractorPluginTags.cpp
 
