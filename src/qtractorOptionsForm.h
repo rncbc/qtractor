@@ -83,7 +83,8 @@ protected slots:
 	void customIconsThemeChanged(int);
 	void chooseCustomIconsTheme();
 	void chooseCustomStyleSheet();
-	void customThemeChanged(const QString&);
+	void customThemeNameChanged(const QString&);
+	void openCustomTheme();
 	void saveCustomTheme();
 	void deleteCustomTheme();
 	void choosePluginType(int);
@@ -129,6 +130,10 @@ protected:
 	// Custom theme preset file setter/getter.
 	void setCustomThemeFile(const QString& sName, const QString& sFilename);
 	QString customThemeFile(const QString& sName) const;
+
+	// Custom theme preset file loader/saver.
+	bool loadCustomThemeFile(const QString& sFilename);
+	bool saveCustomThemeFile(const QString& sFilename) const;
 
 	// Custom theme preset repopulator.
 	void resetCustomThemes(const QString& sCustomTheme);

@@ -15054,10 +15054,10 @@ Bist du sicher?</translation>
     </message>
     <message>
         <location filename="../qtractorOptionsForm.ui" line="2937"/>
-        <location filename="../qtractorOptionsForm.ui" line="3300"/>
-        <location filename="../qtractorOptionsForm.ui" line="3387"/>
-        <location filename="../qtractorOptionsForm.ui" line="3433"/>
-        <location filename="../qtractorOptionsForm.ui" line="3516"/>
+        <location filename="../qtractorOptionsForm.ui" line="3334"/>
+        <location filename="../qtractorOptionsForm.ui" line="3421"/>
+        <location filename="../qtractorOptionsForm.ui" line="3467"/>
+        <location filename="../qtractorOptionsForm.ui" line="3550"/>
         <location filename="../qtractorOptionsForm.cpp" line="120"/>
         <source>(default)</source>
         <translation>(voreingestellt)</translation>
@@ -15113,242 +15113,252 @@ Bist du sicher?</translation>
         <translation>Design&amp;name:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3158"/>
+        <location filename="../qtractorOptionsForm.ui" line="3178"/>
+        <source>Open custom theme preset into current settings</source>
+        <translation>Benutzerdefinierte Design-Voreinstellung in die aktuellen Einstellungen laden</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3181"/>
+        <source>&amp;Open</source>
+        <translation>&amp;Öffnen</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3200"/>
         <source>Custom theme preset name</source>
         <translation>Name der benutzerdefinierten Designvorlage</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3203"/>
+        <location filename="../qtractorOptionsForm.ui" line="3237"/>
         <source>Save current settings as a custom theme preset</source>
         <translation>Aktuelle Einstellungen als benutzerdefinierte Designvorlage speichern</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3206"/>
+        <location filename="../qtractorOptionsForm.ui" line="3240"/>
         <source>&amp;Save</source>
         <translation>&amp;Speichern</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3237"/>
+        <location filename="../qtractorOptionsForm.ui" line="3271"/>
         <source>Delete the selected custom theme preset</source>
         <translation>Ausgewählte benutzerdefinierte Designvorlage löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3240"/>
+        <location filename="../qtractorOptionsForm.ui" line="3274"/>
         <source>&amp;Delete</source>
         <translation>&amp;Löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3339"/>
+        <location filename="../qtractorOptionsForm.ui" line="3373"/>
         <source>Manage custom color palette themes</source>
         <translation>Verwalten Sie benutzerdefinierte Farbpalettenthemen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3404"/>
+        <location filename="../qtractorOptionsForm.ui" line="3438"/>
         <source>&amp;Icons theme:</source>
         <translation>&amp;Icons-Thema:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3426"/>
+        <location filename="../qtractorOptionsForm.ui" line="3460"/>
         <source>Custom icons theme directory</source>
         <translation>Themenverzeichnis für benutzerdefinierte Symbole</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3468"/>
+        <location filename="../qtractorOptionsForm.ui" line="3502"/>
         <source>Browse for custom icons theme directory</source>
         <translation>Suchen Sie nach dem Themenverzeichnis für benutzerdefinierte Symbole</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3487"/>
+        <location filename="../qtractorOptionsForm.ui" line="3521"/>
         <source>St&amp;yle sheet:</source>
         <translation>Stylesheet:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3509"/>
+        <location filename="../qtractorOptionsForm.ui" line="3543"/>
         <source>Custom style sheet (*.qss)</source>
         <translation>Benutzerdefiniertes Stylesheet (*.qss)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3551"/>
+        <location filename="../qtractorOptionsForm.ui" line="3585"/>
         <source>Browse for custom style sheet (*.qss)</source>
         <translation>Suchen Sie nach einem benutzerdefinierten Stylesheet (*.qss).</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4353"/>
+        <location filename="../qtractorOptionsForm.ui" line="4387"/>
         <source>Move down path</source>
         <translation>Pfad nach unten bewegen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4374"/>
+        <location filename="../qtractorOptionsForm.ui" line="4408"/>
         <source>&amp;LV2 Presets directory:</source>
         <translation>&amp;LV2 Preset-Verzeichnis:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4523"/>
+        <location filename="../qtractorOptionsForm.ui" line="4557"/>
         <source>Editor (GUI)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4547"/>
+        <location filename="../qtractorOptionsForm.ui" line="4581"/>
         <source>Open plugin&apos;s &amp;editor by default</source>
         <translation>Öffnen Sie standardmäßig den &amp;editor des Plugins</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4573"/>
+        <location filename="../qtractorOptionsForm.ui" line="4607"/>
         <source>Whether to keep all plugin editors (GUI) always on top</source>
         <translation>Ob alle Plugin-Editoren (GUI) immer im Vordergrund bleiben sollen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4576"/>
+        <location filename="../qtractorOptionsForm.ui" line="4610"/>
         <source>&amp;Keep plugin editors always on top</source>
         <translation>&amp;Plugin-Editoren immer auf dem Laufenden halten</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4589"/>
+        <location filename="../qtractorOptionsForm.ui" line="4623"/>
         <source>Whether to select plugin&apos;s editor (GUI) type if more than one are available</source>
         <translation>Ob der Editortyp (GUI) des Plugins ausgewählt werden soll, wenn mehr als einer verfügbar ist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4592"/>
+        <location filename="../qtractorOptionsForm.ui" line="4626"/>
         <source>&amp;Select plugin&apos;s editor type if more than one are available</source>
         <translation>&amp;Wählen Sie den Editortyp des Plugins aus, wenn mehr als einer verfügbar ist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4605"/>
+        <location filename="../qtractorOptionsForm.ui" line="4639"/>
         <source>Whether to reset plugin&apos;s editor (GUI) type if previously selected</source>
         <translation>Ob der Editortyp (GUI) des Plugins zurückgesetzt werden soll, falls zuvor ausgewählt</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4608"/>
+        <location filename="../qtractorOptionsForm.ui" line="4642"/>
         <source>Rese&amp;t plugin&apos;s editor type</source>
         <translation>Editortyp des Plugins zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4637"/>
+        <location filename="../qtractorOptionsForm.ui" line="4671"/>
         <source>Blacklist</source>
         <translation>Schwarze Liste</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4660"/>
+        <location filename="../qtractorOptionsForm.ui" line="4694"/>
         <source>Plugin blacklist path</source>
         <translation>Pfad der PlugIn-Blacklist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4688"/>
+        <location filename="../qtractorOptionsForm.ui" line="4722"/>
         <source>Browse plugin blacklist path</source>
         <translation>Pfad der PlugIn-Blacklist auswählen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4719"/>
+        <location filename="../qtractorOptionsForm.ui" line="4753"/>
         <source>Add plugin blacklist path</source>
         <translation>Pfad zur PlugIn-Blacklist hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4746"/>
+        <location filename="../qtractorOptionsForm.ui" line="4780"/>
         <source>Plugin blacklist paths</source>
         <translation>Pfade der PlugIn-Blacklist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4777"/>
+        <location filename="../qtractorOptionsForm.ui" line="4811"/>
         <source>Remove plugin blacklist path</source>
         <translation>Pfad aus der PlugIn-Blacklist entfernen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4821"/>
+        <location filename="../qtractorOptionsForm.ui" line="4855"/>
         <source>Clear plugin blacklist paths</source>
         <translation>Pfade der PlugIn-Blacklist löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4824"/>
+        <location filename="../qtractorOptionsForm.ui" line="4858"/>
         <source>&amp;Clear</source>
         <translation>&amp;Löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4838"/>
+        <location filename="../qtractorOptionsForm.ui" line="4872"/>
         <source>&amp;OSC</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4890"/>
         <source>Server</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4871"/>
+        <location filename="../qtractorOptionsForm.ui" line="4905"/>
         <source>Whether to enable OSC control server/listener</source>
         <translation>Ob der OSC-Steuerungsserver/Listener aktiviert werden soll</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4874"/>
+        <location filename="../qtractorOptionsForm.ui" line="4908"/>
         <source>Enable &amp;OSC server/listener</source>
         <translation>&amp;OSC-Server/Listener aktivieren</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4900"/>
+        <location filename="../qtractorOptionsForm.ui" line="4934"/>
         <source>&amp;URL: osc.udp://localhost:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4916"/>
+        <location filename="../qtractorOptionsForm.ui" line="4950"/>
         <source>OSC server/listener port</source>
         <translation>OSC-Server-/Listener-Port</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4941"/>
+        <location filename="../qtractorOptionsForm.ui" line="4975"/>
         <source>Actions</source>
         <translation>Aktionen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4956"/>
+        <location filename="../qtractorOptionsForm.ui" line="4990"/>
         <source>OSC actions search string (regular expression)</source>
         <translation>Suchzeichenfolge für OSC-Aktionen (regulärer Ausdruck)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4972"/>
+        <location filename="../qtractorOptionsForm.ui" line="5006"/>
         <source>OSC actions</source>
         <translation>OSC-Aktionen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4999"/>
+        <location filename="../qtractorOptionsForm.ui" line="5033"/>
         <source>OSC actions filter</source>
         <translation>OSC-Aktionsfilter</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5003"/>
+        <location filename="../qtractorOptionsForm.ui" line="5037"/>
         <source>All</source>
         <translation>Alle</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5008"/>
+        <location filename="../qtractorOptionsForm.ui" line="5042"/>
         <source>Checked</source>
         <translation>Geprüft</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5013"/>
+        <location filename="../qtractorOptionsForm.ui" line="5047"/>
         <source>Unchecked</source>
         <translation>Ungeprüft</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5033"/>
+        <location filename="../qtractorOptionsForm.ui" line="5067"/>
         <source>Check OSC actions</source>
         <translation>Überprüfen Sie die OSC-Aktionen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5036"/>
+        <location filename="../qtractorOptionsForm.ui" line="5070"/>
         <source>&amp;Check</source>
         <translation>&amp;Überprüfen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5058"/>
+        <location filename="../qtractorOptionsForm.ui" line="5092"/>
         <source>Uncheck OSC actions</source>
         <translation>Deaktivieren Sie OSC-Aktionen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5061"/>
+        <location filename="../qtractorOptionsForm.ui" line="5095"/>
         <source>U&amp;ncheck</source>
         <translation>Deaktivieren Sie die Option</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5096"/>
+        <location filename="../qtractorOptionsForm.ui" line="5130"/>
         <source>Reset OSC actions</source>
         <translation>OSC-Aktionen zurücksetzen</translation>
     </message>
@@ -15358,154 +15368,154 @@ Bist du sicher?</translation>
         <translation>Benutzerdefiniert</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3268"/>
+        <location filename="../qtractorOptionsForm.ui" line="3302"/>
         <source>&amp;Color theme:</source>
         <translation>Farbthema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3293"/>
+        <location filename="../qtractorOptionsForm.ui" line="3327"/>
         <source>Custom color palette theme</source>
         <translation>Benutzerdefiniertes Farbpaletten-Thema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3380"/>
+        <location filename="../qtractorOptionsForm.ui" line="3414"/>
         <source>Custom widget style theme</source>
         <translation>Benutzerdefiniertes Widget-Stil-Thema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3583"/>
+        <location filename="../qtractorOptionsForm.ui" line="3617"/>
         <source>Meters</source>
         <translation>Messgeräte</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3598"/>
+        <location filename="../qtractorOptionsForm.ui" line="3632"/>
         <source>&amp;Audio:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3620"/>
+        <location filename="../qtractorOptionsForm.ui" line="3654"/>
         <source>Audio meter level</source>
         <translation>Audiopegelanzeige</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3624"/>
-        <location filename="../qtractorOptionsForm.ui" line="3763"/>
+        <location filename="../qtractorOptionsForm.ui" line="3658"/>
+        <location filename="../qtractorOptionsForm.ui" line="3797"/>
         <source>Over</source>
         <translation>Über</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3629"/>
+        <location filename="../qtractorOptionsForm.ui" line="3663"/>
         <source>0 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3634"/>
+        <location filename="../qtractorOptionsForm.ui" line="3668"/>
         <source>3 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3639"/>
+        <location filename="../qtractorOptionsForm.ui" line="3673"/>
         <source>6 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3644"/>
+        <location filename="../qtractorOptionsForm.ui" line="3678"/>
         <source>10 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3669"/>
+        <location filename="../qtractorOptionsForm.ui" line="3703"/>
         <source>Audio meter color</source>
         <translation>Farbe des Audiometers</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3697"/>
+        <location filename="../qtractorOptionsForm.ui" line="3731"/>
         <source>Select custom audio meter color</source>
         <translation>Farbgebung der Anzeige anpassen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3342"/>
-        <location filename="../qtractorOptionsForm.ui" line="3703"/>
-        <location filename="../qtractorOptionsForm.ui" line="3822"/>
-        <location filename="../qtractorOptionsForm.ui" line="4205"/>
-        <location filename="../qtractorOptionsForm.ui" line="4433"/>
-        <location filename="../qtractorOptionsForm.ui" line="4691"/>
+        <location filename="../qtractorOptionsForm.ui" line="3376"/>
+        <location filename="../qtractorOptionsForm.ui" line="3737"/>
+        <location filename="../qtractorOptionsForm.ui" line="3856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4239"/>
+        <location filename="../qtractorOptionsForm.ui" line="4467"/>
+        <location filename="../qtractorOptionsForm.ui" line="4725"/>
         <source>...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3729"/>
+        <location filename="../qtractorOptionsForm.ui" line="3763"/>
         <source>&amp;MIDI:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3754"/>
+        <location filename="../qtractorOptionsForm.ui" line="3788"/>
         <source>MIDI meter level</source>
         <translation>MIDI-Meter-Pegel</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3758"/>
+        <location filename="../qtractorOptionsForm.ui" line="3792"/>
         <source>Peak</source>
         <translation>Gipfel</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3788"/>
+        <location filename="../qtractorOptionsForm.ui" line="3822"/>
         <source>MIDI meter color</source>
         <translation>Farbe des MIDI-Meters</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3816"/>
+        <location filename="../qtractorOptionsForm.ui" line="3850"/>
         <source>Select custom MIDI meter color</source>
         <translation>Wählen Sie eine benutzerdefinierte MIDI-Meter-Farbe</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3848"/>
+        <location filename="../qtractorOptionsForm.ui" line="3882"/>
         <source>Reset meter colors to default</source>
         <translation>Setzen Sie die Messgerätfarben auf die Standardeinstellungen zurück</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3851"/>
-        <location filename="../qtractorOptionsForm.ui" line="5099"/>
+        <location filename="../qtractorOptionsForm.ui" line="3885"/>
+        <location filename="../qtractorOptionsForm.ui" line="5133"/>
         <source>&amp;Reset</source>
         <translation>&amp;Zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3883"/>
+        <location filename="../qtractorOptionsForm.ui" line="3917"/>
         <source>Messages</source>
         <translation>Meldungen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3916"/>
+        <location filename="../qtractorOptionsForm.ui" line="3950"/>
         <source>Sample messages text font display</source>
         <translation>Beispielhafte Darstellung des Textes im Meldungsfenster</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3941"/>
+        <location filename="../qtractorOptionsForm.ui" line="3975"/>
         <source>Select font for the messages text display</source>
         <translation>Schriftart für Text im Meldungsfenster wählen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3944"/>
+        <location filename="../qtractorOptionsForm.ui" line="3978"/>
         <source>&amp;Font...</source>
         <translation>&amp;Schriftart...</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3973"/>
+        <location filename="../qtractorOptionsForm.ui" line="4007"/>
         <source>Whether to keep a maximum number of lines in the messages window</source>
         <translation>Maximale Anzahl der im Meldungsfenster angezeigten Zeilen festlegen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3976"/>
+        <location filename="../qtractorOptionsForm.ui" line="4010"/>
         <source>M&amp;essages limit:</source>
         <translation>Nachrichten maximum:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3989"/>
+        <location filename="../qtractorOptionsForm.ui" line="4023"/>
         <source>The maximum number of message lines to keep in view</source>
         <translation>Maximale Anzahl der Nachrichten im Meldungsfenster</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3992"/>
+        <location filename="../qtractorOptionsForm.ui" line="4026"/>
         <source> lines</source>
         <translation> Zeilen</translation>
     </message>
@@ -15591,157 +15601,157 @@ Bist du sicher?</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3305"/>
+        <location filename="../qtractorOptionsForm.ui" line="3339"/>
         <source>Wonton Soup</source>
         <translatorcomment>DO NOT TRANSLATE</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3310"/>
+        <location filename="../qtractorOptionsForm.ui" line="3344"/>
         <source>KXStudio</source>
         <translatorcomment>DO NOT TRANSLATE</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3358"/>
+        <location filename="../qtractorOptionsForm.ui" line="3392"/>
         <source>&amp;Style theme:</source>
         <translation>Stilthema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3649"/>
-        <location filename="../qtractorOptionsForm.ui" line="3768"/>
+        <location filename="../qtractorOptionsForm.ui" line="3683"/>
+        <location filename="../qtractorOptionsForm.ui" line="3802"/>
         <source>Back</source>
         <translation>Zurück</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4020"/>
+        <location filename="../qtractorOptionsForm.ui" line="4054"/>
         <source>Logging</source>
         <translation>Protokollierung</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4053"/>
+        <location filename="../qtractorOptionsForm.ui" line="4087"/>
         <source>Messages log file</source>
         <translation>Protokolldatei für Meldungen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4084"/>
+        <location filename="../qtractorOptionsForm.ui" line="4118"/>
         <source>Browse for the messages log file location</source>
         <translation>Speicherort für Protokolldatei wählen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4100"/>
+        <location filename="../qtractorOptionsForm.ui" line="4134"/>
         <source>Whether to activate a messages logging to file.</source>
         <translation>Protokollierung der Meldungen in eine Datei festlegen.</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4103"/>
+        <location filename="../qtractorOptionsForm.ui" line="4137"/>
         <source>Messages &amp;log file:</source>
         <translation>Protokoll&amp;datei:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4114"/>
+        <location filename="../qtractorOptionsForm.ui" line="4148"/>
         <source>&amp;Plugins</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4132"/>
+        <location filename="../qtractorOptionsForm.ui" line="4166"/>
         <source>Paths</source>
         <translation>Pfade</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4155"/>
+        <location filename="../qtractorOptionsForm.ui" line="4189"/>
         <source>Plugin type</source>
         <translation>PlugIn-Typ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4174"/>
+        <location filename="../qtractorOptionsForm.ui" line="4208"/>
         <source>Plugin path</source>
         <translation>PlugIn-Pfad</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4202"/>
+        <location filename="../qtractorOptionsForm.ui" line="4236"/>
         <source>Browse plugin path</source>
         <translation>PlugIn-Pfad auswählen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4233"/>
+        <location filename="../qtractorOptionsForm.ui" line="4267"/>
         <source>Add plugin path</source>
         <translation>PlugIn-Pfad hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4236"/>
-        <location filename="../qtractorOptionsForm.ui" line="4722"/>
+        <location filename="../qtractorOptionsForm.ui" line="4270"/>
+        <location filename="../qtractorOptionsForm.ui" line="4756"/>
         <source>&amp;Add</source>
         <translation>&amp;Hinzufügen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4260"/>
+        <location filename="../qtractorOptionsForm.ui" line="4294"/>
         <source>Plugin paths</source>
         <translation>PlugIn-Pfade</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4291"/>
+        <location filename="../qtractorOptionsForm.ui" line="4325"/>
         <source>Remove plugin path</source>
         <translation>PlugIn-Pfad entfernen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4294"/>
-        <location filename="../qtractorOptionsForm.ui" line="4780"/>
+        <location filename="../qtractorOptionsForm.ui" line="4328"/>
+        <location filename="../qtractorOptionsForm.ui" line="4814"/>
         <source>&amp;Remove</source>
         <translation>En&amp;tfernen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4322"/>
+        <location filename="../qtractorOptionsForm.ui" line="4356"/>
         <source>Move up path</source>
         <translation>PlugIn-Pfad nach oben verschieben</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4325"/>
+        <location filename="../qtractorOptionsForm.ui" line="4359"/>
         <source>&amp;Up</source>
         <translation>Au&amp;f</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4356"/>
+        <location filename="../qtractorOptionsForm.ui" line="4390"/>
         <source>&amp;Down</source>
         <translation>A&amp;b</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4402"/>
+        <location filename="../qtractorOptionsForm.ui" line="4436"/>
         <source>LV2 Presets directory (default: ~/.lv2)</source>
         <translation>LV2-Presets Verzeichnis (Standard: ~/.lv2)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4430"/>
+        <location filename="../qtractorOptionsForm.ui" line="4464"/>
         <source>Browse LV2 Presets directory</source>
         <translation>LV2-Presets Verzeichnis auswählen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4454"/>
+        <location filename="../qtractorOptionsForm.ui" line="4488"/>
         <source>Instruments</source>
         <translation>Instrumente</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4475"/>
+        <location filename="../qtractorOptionsForm.ui" line="4509"/>
         <source>Whether to have separate audio output ports</source>
         <translation>Aktivieren, um separate Audioausgänge zur Verfügung zu haben</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4478"/>
+        <location filename="../qtractorOptionsForm.ui" line="4512"/>
         <source>Dedicated audi&amp;o outputs:</source>
         <translation>Festgelegte Audioausgänge</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4491"/>
+        <location filename="../qtractorOptionsForm.ui" line="4525"/>
         <source>Whether to auto-connect dedicated audio output ports</source>
         <translation>Aktivieren, um festgelegte Audioausgänge automatisch zu verbinden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4494"/>
+        <location filename="../qtractorOptionsForm.ui" line="4528"/>
         <source>Au&amp;to-connect</source>
         <translation>Au&amp;tomatisch verbinden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4544"/>
+        <location filename="../qtractorOptionsForm.ui" line="4578"/>
         <source>Whether to open plugin&apos;s editor (GUI) by default</source>
         <translation>Aktivieren, um die PlugIn-Oberfläche standardmäßig zu öffnen</translation>
     </message>
@@ -15766,12 +15776,12 @@ Bist du sicher?</translation>
         <translation>(Jedes)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1331"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1334"/>
         <source>Warning</source>
         <translation>Warnung</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1332"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1335"/>
         <source>Some settings have been changed.
 
 Do you want to apply the changes?</source>
@@ -15779,37 +15789,43 @@ Do you want to apply the changes?</source>
 Wollen Sie diese übernehmen?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1396"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1399"/>
         <source>%1 ms</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1409"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1412"/>
         <source>Metronome Bar Audio File</source>
         <translation>Metronomtakt-Audiodatei</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1423"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1426"/>
         <source>Metronome Beat Audio File</source>
         <translation>Metronom-Beat-Audiodatei</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1785"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1824"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1886"/>
         <source>Theme files (*.%1)</source>
         <translation>Design-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1789"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1836"/>
+        <source>Open Custom Theme</source>
+        <translation>Benutzerdefiniertes Design öffnen</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.cpp" line="1897"/>
         <source>Save Custom Theme</source>
         <translation>Benutzerdefiniertes Design speichern</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1839"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1927"/>
         <source>Delete Custom Theme</source>
         <translation>Benutzerdefiniertes Design löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1840"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1928"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15822,81 +15838,81 @@ Are you sure ?</source>
 Sind Sie sicher?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1936"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2024"/>
         <source>Open Style Sheet</source>
         <translation>Öffnen Sie das Stylesheet</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2027"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>Stylesheet-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1986"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2074"/>
         <source>Icons Theme Directory</source>
         <translation>Icons-Themenverzeichnis</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1524"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1527"/>
         <source>Audio Meter Color</source>
         <translation>Farbe des Audiometers</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1546"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1549"/>
         <source>MIDI Meter Color</source>
         <translation>Farbe des MIDI-Meters</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2183"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2271"/>
         <source>Plug-in Directory</source>
         <translation>Plug-in-Verzeichnis</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2467"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2555"/>
         <source>LV2 Presets Directory</source>
         <translation>Verzeichnis der LV2-Voreinstellungen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2519"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2607"/>
         <source>Plug-in Blacklist</source>
         <translation>Plug-in-Blacklist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2528"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2616"/>
         <source>Plug-in files (*.%1)</source>
         <translation>Plug-in-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2644"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2732"/>
         <source>Messages Font</source>
         <translation>Schriftart für Nachrichten</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2672"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2760"/>
         <source>Messages Log</source>
         <translation>Meldungsprotokoll</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2675"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2763"/>
         <source>Log files (*.%1)</source>
         <translation>Log-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1786"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2529"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2676"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2722"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1825"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2028"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2617"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2764"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2810"/>
         <source>All files (*.*)</source>
         <translation>Alle Dateien (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2718"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2806"/>
         <source>Session Template</source>
         <translation>Sitzungsvorlage</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2721"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2809"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>Sitzungsvorlagendateien (*.qtr *.qts *.%1)</translation>
     </message>

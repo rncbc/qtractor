@@ -14579,7 +14579,7 @@ Are you sure?</source>
         <translation>メトロノームのMIDIオフセット(レイテンシ)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3358"/>
+        <location filename="../qtractorOptionsForm.ui" line="3392"/>
         <source>&amp;Style theme:</source>
         <translation>スタイルテーマ(&amp;S):</translation>
     </message>
@@ -15119,10 +15119,10 @@ Are you sure?</source>
     </message>
     <message>
         <location filename="../qtractorOptionsForm.ui" line="2937"/>
-        <location filename="../qtractorOptionsForm.ui" line="3300"/>
-        <location filename="../qtractorOptionsForm.ui" line="3387"/>
-        <location filename="../qtractorOptionsForm.ui" line="3433"/>
-        <location filename="../qtractorOptionsForm.ui" line="3516"/>
+        <location filename="../qtractorOptionsForm.ui" line="3334"/>
+        <location filename="../qtractorOptionsForm.ui" line="3421"/>
+        <location filename="../qtractorOptionsForm.ui" line="3467"/>
+        <location filename="../qtractorOptionsForm.ui" line="3550"/>
         <location filename="../qtractorOptionsForm.cpp" line="120"/>
         <source>(default)</source>
         <translation>(デフォルト)</translation>
@@ -15178,237 +15178,247 @@ Are you sure?</source>
         <translation>テーマ名(&amp;N):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3158"/>
+        <location filename="../qtractorOptionsForm.ui" line="3178"/>
+        <source>Open custom theme preset into current settings</source>
+        <translation>カスタムテーマプリセットを現在の設定に読み込む</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3181"/>
+        <source>&amp;Open</source>
+        <translation>開く(&amp;O)</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3200"/>
         <source>Custom theme preset name</source>
         <translation>カスタムテーマプリセット名</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3203"/>
+        <location filename="../qtractorOptionsForm.ui" line="3237"/>
         <source>Save current settings as a custom theme preset</source>
         <translation>現在の設定をカスタムテーマプリセットとして保存</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3206"/>
+        <location filename="../qtractorOptionsForm.ui" line="3240"/>
         <source>&amp;Save</source>
         <translation>保存(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3237"/>
+        <location filename="../qtractorOptionsForm.ui" line="3271"/>
         <source>Delete the selected custom theme preset</source>
         <translation>選択したカスタムテーマプリセットを削除</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3240"/>
+        <location filename="../qtractorOptionsForm.ui" line="3274"/>
         <source>&amp;Delete</source>
         <translation>削除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3339"/>
+        <location filename="../qtractorOptionsForm.ui" line="3373"/>
         <source>Manage custom color palette themes</source>
         <translation>カスタムカラーパレットテーマの管理</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3404"/>
+        <location filename="../qtractorOptionsForm.ui" line="3438"/>
         <source>&amp;Icons theme:</source>
         <translation>アイコン テーマ:(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3426"/>
+        <location filename="../qtractorOptionsForm.ui" line="3460"/>
         <source>Custom icons theme directory</source>
         <translation>カスタム アイコン テーマ ディレクトリ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3468"/>
+        <location filename="../qtractorOptionsForm.ui" line="3502"/>
         <source>Browse for custom icons theme directory</source>
         <translation>カスタム アイコン テーマ ディレクトリを参照</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3487"/>
+        <location filename="../qtractorOptionsForm.ui" line="3521"/>
         <source>St&amp;yle sheet:</source>
         <translation>スタイル シート:(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3509"/>
+        <location filename="../qtractorOptionsForm.ui" line="3543"/>
         <source>Custom style sheet (*.qss)</source>
         <translation>カスタム スタイル シート (*.qss)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3551"/>
+        <location filename="../qtractorOptionsForm.ui" line="3585"/>
         <source>Browse for custom style sheet (*.qss)</source>
         <translation>カスタム スタイル シート (*.qss) を参照</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4353"/>
+        <location filename="../qtractorOptionsForm.ui" line="4387"/>
         <source>Move down path</source>
         <translation>パスを下に移動</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4523"/>
+        <location filename="../qtractorOptionsForm.ui" line="4557"/>
         <source>Editor (GUI)</source>
         <translation>エディター (GUI)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4547"/>
+        <location filename="../qtractorOptionsForm.ui" line="4581"/>
         <source>Open plugin&apos;s &amp;editor by default</source>
         <translation>デフォルトでプラグインのエディターを開きます(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4573"/>
+        <location filename="../qtractorOptionsForm.ui" line="4607"/>
         <source>Whether to keep all plugin editors (GUI) always on top</source>
         <translation>すべてのプラグイン エディタ (GUI) を常に最前面に保持するかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4576"/>
+        <location filename="../qtractorOptionsForm.ui" line="4610"/>
         <source>&amp;Keep plugin editors always on top</source>
         <translation>プラグイン エディターを常に最前面に保ちます(&amp;K)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4589"/>
+        <location filename="../qtractorOptionsForm.ui" line="4623"/>
         <source>Whether to select plugin&apos;s editor (GUI) type if more than one are available</source>
         <translation>複数のプラグイン エディタ (GUI) が使用可能な場合に選択するかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4592"/>
+        <location filename="../qtractorOptionsForm.ui" line="4626"/>
         <source>&amp;Select plugin&apos;s editor type if more than one are available</source>
         <translation>複数のプラグイン エディターが使用可能な場合は、プラグインのエディター タイプを選択します(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4605"/>
+        <location filename="../qtractorOptionsForm.ui" line="4639"/>
         <source>Whether to reset plugin&apos;s editor (GUI) type if previously selected</source>
         <translation>以前に選択した場合にプラグインのエディタ (GUI) タイプをリセットするかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4608"/>
+        <location filename="../qtractorOptionsForm.ui" line="4642"/>
         <source>Rese&amp;t plugin&apos;s editor type</source>
         <translation>プラグインのエディター タイプをリセット(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4637"/>
+        <location filename="../qtractorOptionsForm.ui" line="4671"/>
         <source>Blacklist</source>
         <translation>ブラックリスト</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4660"/>
+        <location filename="../qtractorOptionsForm.ui" line="4694"/>
         <source>Plugin blacklist path</source>
         <translation>プラグインのブラックリストへのパス</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4688"/>
+        <location filename="../qtractorOptionsForm.ui" line="4722"/>
         <source>Browse plugin blacklist path</source>
         <translation>プラグインのブラックリストを見ます</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4719"/>
+        <location filename="../qtractorOptionsForm.ui" line="4753"/>
         <source>Add plugin blacklist path</source>
         <translation>プラグインのブラックリストへのパスを追加します</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4746"/>
+        <location filename="../qtractorOptionsForm.ui" line="4780"/>
         <source>Plugin blacklist paths</source>
         <translation>プラグインのブラックリストへのパス</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4777"/>
+        <location filename="../qtractorOptionsForm.ui" line="4811"/>
         <source>Remove plugin blacklist path</source>
         <translation>プラグインのブラックリストへのパスを削除します</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4821"/>
+        <location filename="../qtractorOptionsForm.ui" line="4855"/>
         <source>Clear plugin blacklist paths</source>
         <translation>プラグインのブラックリストへのパスを全削除します</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4824"/>
+        <location filename="../qtractorOptionsForm.ui" line="4858"/>
         <source>&amp;Clear</source>
         <translation>全削除(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4838"/>
+        <location filename="../qtractorOptionsForm.ui" line="4872"/>
         <source>&amp;OSC</source>
         <translation>OSC(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4890"/>
         <source>Server</source>
         <translation>サーバー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4871"/>
+        <location filename="../qtractorOptionsForm.ui" line="4905"/>
         <source>Whether to enable OSC control server/listener</source>
         <translation>OSC 制御サーバー/リスナーを有効にするかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4874"/>
+        <location filename="../qtractorOptionsForm.ui" line="4908"/>
         <source>Enable &amp;OSC server/listener</source>
         <translation>OSC サーバー/リスナーを有効にする(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4900"/>
+        <location filename="../qtractorOptionsForm.ui" line="4934"/>
         <source>&amp;URL: osc.udp://localhost:</source>
         <translation>URL: osc.udp://localhost:(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4916"/>
+        <location filename="../qtractorOptionsForm.ui" line="4950"/>
         <source>OSC server/listener port</source>
         <translation>OSC サーバー/リスナー ポート</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4941"/>
+        <location filename="../qtractorOptionsForm.ui" line="4975"/>
         <source>Actions</source>
         <translation>アクション</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4956"/>
+        <location filename="../qtractorOptionsForm.ui" line="4990"/>
         <source>OSC actions search string (regular expression)</source>
         <translation>OSC アクション検索文字列 (正規表現)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4972"/>
+        <location filename="../qtractorOptionsForm.ui" line="5006"/>
         <source>OSC actions</source>
         <translation>OSC アクション</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4999"/>
+        <location filename="../qtractorOptionsForm.ui" line="5033"/>
         <source>OSC actions filter</source>
         <translation>OSC アクション フィルター</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5003"/>
+        <location filename="../qtractorOptionsForm.ui" line="5037"/>
         <source>All</source>
         <translation>すべて</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5008"/>
+        <location filename="../qtractorOptionsForm.ui" line="5042"/>
         <source>Checked</source>
         <translation>チェックあり</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5013"/>
+        <location filename="../qtractorOptionsForm.ui" line="5047"/>
         <source>Unchecked</source>
         <translation>チェックなし</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5033"/>
+        <location filename="../qtractorOptionsForm.ui" line="5067"/>
         <source>Check OSC actions</source>
         <translation>OSC アクションのチェック</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5036"/>
+        <location filename="../qtractorOptionsForm.ui" line="5070"/>
         <source>&amp;Check</source>
         <translation>チェック(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5058"/>
+        <location filename="../qtractorOptionsForm.ui" line="5092"/>
         <source>Uncheck OSC actions</source>
         <translation>OSC アクションのチェックを外します</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5061"/>
+        <location filename="../qtractorOptionsForm.ui" line="5095"/>
         <source>U&amp;ncheck</source>
         <translation>チェックを外す(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5096"/>
+        <location filename="../qtractorOptionsForm.ui" line="5130"/>
         <source>Reset OSC actions</source>
         <translation>OSC アクションをリセットします</translation>
     </message>
@@ -15418,166 +15428,166 @@ Are you sure?</source>
         <translation>カスタマイズ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3268"/>
+        <location filename="../qtractorOptionsForm.ui" line="3302"/>
         <source>&amp;Color theme:</source>
         <translation>カラーテーマ(&amp;C):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3293"/>
+        <location filename="../qtractorOptionsForm.ui" line="3327"/>
         <source>Custom color palette theme</source>
         <translation>カラーパレットテーマのカスタマイズ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3305"/>
+        <location filename="../qtractorOptionsForm.ui" line="3339"/>
         <source>Wonton Soup</source>
         <translatorcomment>DO NOT TRANSLATE</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3310"/>
+        <location filename="../qtractorOptionsForm.ui" line="3344"/>
         <source>KXStudio</source>
         <translatorcomment>DO NOT TRANSLATE</translatorcomment>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3380"/>
+        <location filename="../qtractorOptionsForm.ui" line="3414"/>
         <source>Custom widget style theme</source>
         <translation>ウィジェットスタイルテーマのカスタマイズ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3583"/>
+        <location filename="../qtractorOptionsForm.ui" line="3617"/>
         <source>Meters</source>
         <translation>メーター</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3598"/>
+        <location filename="../qtractorOptionsForm.ui" line="3632"/>
         <source>&amp;Audio:</source>
         <translation>音声(&amp;A):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3620"/>
+        <location filename="../qtractorOptionsForm.ui" line="3654"/>
         <source>Audio meter level</source>
         <translation>音声メーターレベル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3624"/>
-        <location filename="../qtractorOptionsForm.ui" line="3763"/>
+        <location filename="../qtractorOptionsForm.ui" line="3658"/>
+        <location filename="../qtractorOptionsForm.ui" line="3797"/>
         <source>Over</source>
         <translation>オーバー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3629"/>
+        <location filename="../qtractorOptionsForm.ui" line="3663"/>
         <source>0 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3634"/>
+        <location filename="../qtractorOptionsForm.ui" line="3668"/>
         <source>3 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3639"/>
+        <location filename="../qtractorOptionsForm.ui" line="3673"/>
         <source>6 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3644"/>
+        <location filename="../qtractorOptionsForm.ui" line="3678"/>
         <source>10 dB</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3669"/>
+        <location filename="../qtractorOptionsForm.ui" line="3703"/>
         <source>Audio meter color</source>
         <translation>音声メーターの配色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3697"/>
+        <location filename="../qtractorOptionsForm.ui" line="3731"/>
         <source>Select custom audio meter color</source>
         <translation>音声メーターに任意の配色を選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3342"/>
-        <location filename="../qtractorOptionsForm.ui" line="3703"/>
-        <location filename="../qtractorOptionsForm.ui" line="3822"/>
-        <location filename="../qtractorOptionsForm.ui" line="4205"/>
-        <location filename="../qtractorOptionsForm.ui" line="4433"/>
-        <location filename="../qtractorOptionsForm.ui" line="4691"/>
+        <location filename="../qtractorOptionsForm.ui" line="3376"/>
+        <location filename="../qtractorOptionsForm.ui" line="3737"/>
+        <location filename="../qtractorOptionsForm.ui" line="3856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4239"/>
+        <location filename="../qtractorOptionsForm.ui" line="4467"/>
+        <location filename="../qtractorOptionsForm.ui" line="4725"/>
         <source>...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3729"/>
+        <location filename="../qtractorOptionsForm.ui" line="3763"/>
         <source>&amp;MIDI:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3754"/>
+        <location filename="../qtractorOptionsForm.ui" line="3788"/>
         <source>MIDI meter level</source>
         <translation>MIDIメーターレベル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3758"/>
+        <location filename="../qtractorOptionsForm.ui" line="3792"/>
         <source>Peak</source>
         <translation>ピーク</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3788"/>
+        <location filename="../qtractorOptionsForm.ui" line="3822"/>
         <source>MIDI meter color</source>
         <translation>MIDIメーター配色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3816"/>
+        <location filename="../qtractorOptionsForm.ui" line="3850"/>
         <source>Select custom MIDI meter color</source>
         <translation>MIDIメーターに任意の配色を選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3848"/>
+        <location filename="../qtractorOptionsForm.ui" line="3882"/>
         <source>Reset meter colors to default</source>
         <translation>メーターの配色をデフォルトにリセット</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3851"/>
-        <location filename="../qtractorOptionsForm.ui" line="5099"/>
+        <location filename="../qtractorOptionsForm.ui" line="3885"/>
+        <location filename="../qtractorOptionsForm.ui" line="5133"/>
         <source>&amp;Reset</source>
         <translation>リセット(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3883"/>
+        <location filename="../qtractorOptionsForm.ui" line="3917"/>
         <source>Messages</source>
         <translation>メッセージ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3916"/>
+        <location filename="../qtractorOptionsForm.ui" line="3950"/>
         <source>Sample messages text font display</source>
         <translation>テキストフォントのサンプル表示</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3941"/>
+        <location filename="../qtractorOptionsForm.ui" line="3975"/>
         <source>Select font for the messages text display</source>
         <translation>メッセージテキストのフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3944"/>
+        <location filename="../qtractorOptionsForm.ui" line="3978"/>
         <source>&amp;Font...</source>
         <translation>フォント(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3973"/>
+        <location filename="../qtractorOptionsForm.ui" line="4007"/>
         <source>Whether to keep a maximum number of lines in the messages window</source>
         <translation>メッセージウィンドウの最大行数を維持するかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3976"/>
+        <location filename="../qtractorOptionsForm.ui" line="4010"/>
         <source>M&amp;essages limit:</source>
         <translation>メッセージリミット(&amp;E):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3989"/>
+        <location filename="../qtractorOptionsForm.ui" line="4023"/>
         <source>The maximum number of message lines to keep in view</source>
         <translation>ビューに表示されるメッセージの最大数</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3992"/>
+        <location filename="../qtractorOptionsForm.ui" line="4026"/>
         <source> lines</source>
         <translation> 行</translation>
     </message>
@@ -15612,145 +15622,145 @@ Are you sure?</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3649"/>
-        <location filename="../qtractorOptionsForm.ui" line="3768"/>
+        <location filename="../qtractorOptionsForm.ui" line="3683"/>
+        <location filename="../qtractorOptionsForm.ui" line="3802"/>
         <source>Back</source>
         <translation>バック</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4020"/>
+        <location filename="../qtractorOptionsForm.ui" line="4054"/>
         <source>Logging</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4053"/>
+        <location filename="../qtractorOptionsForm.ui" line="4087"/>
         <source>Messages log file</source>
         <translation>メッセージログファイル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4084"/>
+        <location filename="../qtractorOptionsForm.ui" line="4118"/>
         <source>Browse for the messages log file location</source>
         <translation>メッセージログファイルの場所を選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4100"/>
+        <location filename="../qtractorOptionsForm.ui" line="4134"/>
         <source>Whether to activate a messages logging to file.</source>
         <translation>メッセージのログをファイルに残すかどうか。</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4103"/>
+        <location filename="../qtractorOptionsForm.ui" line="4137"/>
         <source>Messages &amp;log file:</source>
         <translation>メッセージログファイル(&amp;L):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4114"/>
+        <location filename="../qtractorOptionsForm.ui" line="4148"/>
         <source>&amp;Plugins</source>
         <translation>プラグイン(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4132"/>
+        <location filename="../qtractorOptionsForm.ui" line="4166"/>
         <source>Paths</source>
         <translation>パス</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4155"/>
+        <location filename="../qtractorOptionsForm.ui" line="4189"/>
         <source>Plugin type</source>
         <translation>プラグインの種類</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4174"/>
+        <location filename="../qtractorOptionsForm.ui" line="4208"/>
         <source>Plugin path</source>
         <translation>プラグインのパス</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4202"/>
+        <location filename="../qtractorOptionsForm.ui" line="4236"/>
         <source>Browse plugin path</source>
         <translation>プラグインパスを選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4233"/>
+        <location filename="../qtractorOptionsForm.ui" line="4267"/>
         <source>Add plugin path</source>
         <translation>プラグインパスの追加</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4236"/>
-        <location filename="../qtractorOptionsForm.ui" line="4722"/>
+        <location filename="../qtractorOptionsForm.ui" line="4270"/>
+        <location filename="../qtractorOptionsForm.ui" line="4756"/>
         <source>&amp;Add</source>
         <translation>追加(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4260"/>
+        <location filename="../qtractorOptionsForm.ui" line="4294"/>
         <source>Plugin paths</source>
         <translation>プラグインパス</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4291"/>
+        <location filename="../qtractorOptionsForm.ui" line="4325"/>
         <source>Remove plugin path</source>
         <translation>プラグインパスの削除</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4294"/>
-        <location filename="../qtractorOptionsForm.ui" line="4780"/>
+        <location filename="../qtractorOptionsForm.ui" line="4328"/>
+        <location filename="../qtractorOptionsForm.ui" line="4814"/>
         <source>&amp;Remove</source>
         <translation>削除(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4322"/>
+        <location filename="../qtractorOptionsForm.ui" line="4356"/>
         <source>Move up path</source>
         <translation>パスを上に移動</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4325"/>
+        <location filename="../qtractorOptionsForm.ui" line="4359"/>
         <source>&amp;Up</source>
         <translation>上へ(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4356"/>
+        <location filename="../qtractorOptionsForm.ui" line="4390"/>
         <source>&amp;Down</source>
         <translation>下へ(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4374"/>
+        <location filename="../qtractorOptionsForm.ui" line="4408"/>
         <source>&amp;LV2 Presets directory:</source>
         <translation>LV2プリセットディレクトリー(&amp;L):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4402"/>
+        <location filename="../qtractorOptionsForm.ui" line="4436"/>
         <source>LV2 Presets directory (default: ~/.lv2)</source>
         <translation>LV2プリセットディレクトリー(デフォルト: ~/.lv2)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4430"/>
+        <location filename="../qtractorOptionsForm.ui" line="4464"/>
         <source>Browse LV2 Presets directory</source>
         <translation>LV2プリセットディレクトリーの選択</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4454"/>
+        <location filename="../qtractorOptionsForm.ui" line="4488"/>
         <source>Instruments</source>
         <translation>インストルメント</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4475"/>
+        <location filename="../qtractorOptionsForm.ui" line="4509"/>
         <source>Whether to have separate audio output ports</source>
         <translation>音声出力用に別なポートを設けるかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4478"/>
+        <location filename="../qtractorOptionsForm.ui" line="4512"/>
         <source>Dedicated audi&amp;o outputs:</source>
         <translation>音声専用出力(&amp;O):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4491"/>
+        <location filename="../qtractorOptionsForm.ui" line="4525"/>
         <source>Whether to auto-connect dedicated audio output ports</source>
         <translation>音声専用出力に自動接続するかどうか</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4494"/>
+        <location filename="../qtractorOptionsForm.ui" line="4528"/>
         <source>Au&amp;to-connect</source>
         <translation>自動接続(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4544"/>
+        <location filename="../qtractorOptionsForm.ui" line="4578"/>
         <source>Whether to open plugin&apos;s editor (GUI) by default</source>
         <translation>デフォルトでプラグインのエディター(GUI)を開くかどうか</translation>
     </message>
@@ -15775,12 +15785,12 @@ Are you sure?</source>
         <translation>(任意)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1331"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1334"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1332"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1335"/>
         <source>Some settings have been changed.
 
 Do you want to apply the changes?</source>
@@ -15789,37 +15799,43 @@ Do you want to apply the changes?</source>
 この変更を適用しますか?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1396"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1399"/>
         <source>%1 ms</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1409"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1412"/>
         <source>Metronome Bar Audio File</source>
         <translation>メトロノームのbar用音声ファイル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1423"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1426"/>
         <source>Metronome Beat Audio File</source>
         <translation>メトロノームのBeat用の音声ファイル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1785"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1824"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1886"/>
         <source>Theme files (*.%1)</source>
         <translation>テーマファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1789"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1836"/>
+        <source>Open Custom Theme</source>
+        <translation>カスタムテーマを開く</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.cpp" line="1897"/>
         <source>Save Custom Theme</source>
         <translation>カスタムテーマを保存</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1839"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1927"/>
         <source>Delete Custom Theme</source>
         <translation>カスタムテーマを削除</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1840"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1928"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15832,81 +15848,81 @@ Are you sure ?</source>
 よろしいですか？</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1936"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2024"/>
         <source>Open Style Sheet</source>
         <translation>スタイル シートを開く</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2027"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>スタイル シート ファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1986"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2074"/>
         <source>Icons Theme Directory</source>
         <translation>アイコン テーマ ディレクトリ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1524"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1527"/>
         <source>Audio Meter Color</source>
         <translation>オーディオメーターの色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1546"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1549"/>
         <source>MIDI Meter Color</source>
         <translation>MIDIメーターの色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2183"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2271"/>
         <source>Plug-in Directory</source>
         <translation>プラグインディレクトリー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2467"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2555"/>
         <source>LV2 Presets Directory</source>
         <translation>LV2プリセットディレクトリー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2519"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2607"/>
         <source>Plug-in Blacklist</source>
         <translation>プラグインのブラックリスト</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2528"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2616"/>
         <source>Plug-in files (*.%1)</source>
         <translation>プラグインファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2644"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2732"/>
         <source>Messages Font</source>
         <translation>メッセージのフォント</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2672"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2760"/>
         <source>Messages Log</source>
         <translation>メッセージログ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2675"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2763"/>
         <source>Log files (*.%1)</source>
         <translation>ログファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1786"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2529"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2676"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2722"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1825"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2028"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2617"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2764"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2810"/>
         <source>All files (*.*)</source>
         <translation>全ファイル (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2718"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2806"/>
         <source>Session Template</source>
         <translation>セッションのテンプレート</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2721"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2809"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>セッションのテンプレートファイル(*.qtr *.qts *.%1)</translation>
     </message>

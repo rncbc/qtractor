@@ -15119,10 +15119,10 @@ Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../qtractorOptionsForm.ui" line="2937"/>
-        <location filename="../qtractorOptionsForm.ui" line="3300"/>
-        <location filename="../qtractorOptionsForm.ui" line="3387"/>
-        <location filename="../qtractorOptionsForm.ui" line="3433"/>
-        <location filename="../qtractorOptionsForm.ui" line="3516"/>
+        <location filename="../qtractorOptionsForm.ui" line="3334"/>
+        <location filename="../qtractorOptionsForm.ui" line="3421"/>
+        <location filename="../qtractorOptionsForm.ui" line="3467"/>
+        <location filename="../qtractorOptionsForm.ui" line="3550"/>
         <location filename="../qtractorOptionsForm.cpp" line="120"/>
         <source>(default)</source>
         <translation>(standard)</translation>
@@ -15208,547 +15208,557 @@ Vill du fortsätta?</translation>
         <translation>&amp;Temanamn:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3158"/>
+        <location filename="../qtractorOptionsForm.ui" line="3178"/>
+        <source>Open custom theme preset into current settings</source>
+        <translation>Öppna en anpassad temaförinställning i de aktuella inställningarna</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3181"/>
+        <source>&amp;Open</source>
+        <translation>&amp;Öppna</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.ui" line="3200"/>
         <source>Custom theme preset name</source>
         <translation>Namn på anpassad temaförinställning</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3203"/>
+        <location filename="../qtractorOptionsForm.ui" line="3237"/>
         <source>Save current settings as a custom theme preset</source>
         <translation>Spara aktuella inställningar som en anpassad temaförinställning</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3206"/>
+        <location filename="../qtractorOptionsForm.ui" line="3240"/>
         <source>&amp;Save</source>
         <translation>&amp;Spara</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3237"/>
+        <location filename="../qtractorOptionsForm.ui" line="3271"/>
         <source>Delete the selected custom theme preset</source>
         <translation>Ta bort den valda anpassade temaförinställningen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3240"/>
+        <location filename="../qtractorOptionsForm.ui" line="3274"/>
         <source>&amp;Delete</source>
         <translation>&amp;Ta bort</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3268"/>
+        <location filename="../qtractorOptionsForm.ui" line="3302"/>
         <source>&amp;Color theme:</source>
         <translation>&amp;Färgtema:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3293"/>
+        <location filename="../qtractorOptionsForm.ui" line="3327"/>
         <source>Custom color palette theme</source>
         <translation>Eget palettema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3305"/>
+        <location filename="../qtractorOptionsForm.ui" line="3339"/>
         <source>Wonton Soup</source>
         <translation>Wonton Soup</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3310"/>
+        <location filename="../qtractorOptionsForm.ui" line="3344"/>
         <source>KXStudio</source>
         <translation>KXStudio</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3339"/>
+        <location filename="../qtractorOptionsForm.ui" line="3373"/>
         <source>Manage custom color palette themes</source>
         <translation>Hantera egna färgteman</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3342"/>
-        <location filename="../qtractorOptionsForm.ui" line="3703"/>
-        <location filename="../qtractorOptionsForm.ui" line="3822"/>
-        <location filename="../qtractorOptionsForm.ui" line="4205"/>
-        <location filename="../qtractorOptionsForm.ui" line="4433"/>
-        <location filename="../qtractorOptionsForm.ui" line="4691"/>
+        <location filename="../qtractorOptionsForm.ui" line="3376"/>
+        <location filename="../qtractorOptionsForm.ui" line="3737"/>
+        <location filename="../qtractorOptionsForm.ui" line="3856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4239"/>
+        <location filename="../qtractorOptionsForm.ui" line="4467"/>
+        <location filename="../qtractorOptionsForm.ui" line="4725"/>
         <source>...</source>
         <translation>…</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3358"/>
+        <location filename="../qtractorOptionsForm.ui" line="3392"/>
         <source>&amp;Style theme:</source>
         <translation>&amp;Stiltema:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3380"/>
+        <location filename="../qtractorOptionsForm.ui" line="3414"/>
         <source>Custom widget style theme</source>
         <translation>Eget tema för gränssnittets kontroller</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3404"/>
+        <location filename="../qtractorOptionsForm.ui" line="3438"/>
         <source>&amp;Icons theme:</source>
         <translation>&amp;Ikontema:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3426"/>
+        <location filename="../qtractorOptionsForm.ui" line="3460"/>
         <source>Custom icons theme directory</source>
         <translation>Mapp för eget ikontema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3468"/>
+        <location filename="../qtractorOptionsForm.ui" line="3502"/>
         <source>Browse for custom icons theme directory</source>
         <translation>Bläddra efter en mapp för eget ikontema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3487"/>
+        <location filename="../qtractorOptionsForm.ui" line="3521"/>
         <source>St&amp;yle sheet:</source>
         <translation>St&amp;ilmall:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3509"/>
+        <location filename="../qtractorOptionsForm.ui" line="3543"/>
         <source>Custom style sheet (*.qss)</source>
         <translation>Egen stilmall (*.qss)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3551"/>
+        <location filename="../qtractorOptionsForm.ui" line="3585"/>
         <source>Browse for custom style sheet (*.qss)</source>
         <translation>Bläddra efter en egen stilmall (*.qss)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3583"/>
+        <location filename="../qtractorOptionsForm.ui" line="3617"/>
         <source>Meters</source>
         <translation>Nivåmätare</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3598"/>
+        <location filename="../qtractorOptionsForm.ui" line="3632"/>
         <source>&amp;Audio:</source>
         <translation>&amp;Ljud:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3620"/>
+        <location filename="../qtractorOptionsForm.ui" line="3654"/>
         <source>Audio meter level</source>
         <translation>Ljudmätarens nivå</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3624"/>
-        <location filename="../qtractorOptionsForm.ui" line="3763"/>
+        <location filename="../qtractorOptionsForm.ui" line="3658"/>
+        <location filename="../qtractorOptionsForm.ui" line="3797"/>
         <source>Over</source>
         <translation>Överstyrning</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3629"/>
+        <location filename="../qtractorOptionsForm.ui" line="3663"/>
         <source>0 dB</source>
         <translation>0 dB</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3634"/>
+        <location filename="../qtractorOptionsForm.ui" line="3668"/>
         <source>3 dB</source>
         <translation>3 dB</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3639"/>
+        <location filename="../qtractorOptionsForm.ui" line="3673"/>
         <source>6 dB</source>
         <translation>6 dB</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3644"/>
+        <location filename="../qtractorOptionsForm.ui" line="3678"/>
         <source>10 dB</source>
         <translation>10 dB</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3649"/>
-        <location filename="../qtractorOptionsForm.ui" line="3768"/>
+        <location filename="../qtractorOptionsForm.ui" line="3683"/>
+        <location filename="../qtractorOptionsForm.ui" line="3802"/>
         <source>Back</source>
         <translation>Bakgrund</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3669"/>
+        <location filename="../qtractorOptionsForm.ui" line="3703"/>
         <source>Audio meter color</source>
         <translation>Ljudmätarens färg</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3697"/>
+        <location filename="../qtractorOptionsForm.ui" line="3731"/>
         <source>Select custom audio meter color</source>
         <translation>Välj egen färg för ljudmätaren</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3729"/>
+        <location filename="../qtractorOptionsForm.ui" line="3763"/>
         <source>&amp;MIDI:</source>
         <translation>&amp;MIDI:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3754"/>
+        <location filename="../qtractorOptionsForm.ui" line="3788"/>
         <source>MIDI meter level</source>
         <translation>MIDI-mätarens nivå</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3758"/>
+        <location filename="../qtractorOptionsForm.ui" line="3792"/>
         <source>Peak</source>
         <translation>Toppvärde</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3788"/>
+        <location filename="../qtractorOptionsForm.ui" line="3822"/>
         <source>MIDI meter color</source>
         <translation>MIDI-mätarens färg</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3816"/>
+        <location filename="../qtractorOptionsForm.ui" line="3850"/>
         <source>Select custom MIDI meter color</source>
         <translation>Välj egen färg för MIDI-mätaren</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3848"/>
+        <location filename="../qtractorOptionsForm.ui" line="3882"/>
         <source>Reset meter colors to default</source>
         <translation>Återställ mätarnas standardfärger</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3851"/>
-        <location filename="../qtractorOptionsForm.ui" line="5099"/>
+        <location filename="../qtractorOptionsForm.ui" line="3885"/>
+        <location filename="../qtractorOptionsForm.ui" line="5133"/>
         <source>&amp;Reset</source>
         <translation>&amp;Återställ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3883"/>
+        <location filename="../qtractorOptionsForm.ui" line="3917"/>
         <source>Messages</source>
         <translation>Meddelanden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3916"/>
+        <location filename="../qtractorOptionsForm.ui" line="3950"/>
         <source>Sample messages text font display</source>
         <translation>Exempeltext med meddelandefönstrets teckensnitt</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3941"/>
+        <location filename="../qtractorOptionsForm.ui" line="3975"/>
         <source>Select font for the messages text display</source>
         <translation>Välj teckensnitt för meddelandefönstret</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3944"/>
+        <location filename="../qtractorOptionsForm.ui" line="3978"/>
         <source>&amp;Font...</source>
         <translation>&amp;Teckensnitt…</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3973"/>
+        <location filename="../qtractorOptionsForm.ui" line="4007"/>
         <source>Whether to keep a maximum number of lines in the messages window</source>
         <translation>Begränsa antalet rader i meddelandefönstret</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3976"/>
+        <location filename="../qtractorOptionsForm.ui" line="4010"/>
         <source>M&amp;essages limit:</source>
         <translation>Max antal &amp;meddelanden:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3989"/>
+        <location filename="../qtractorOptionsForm.ui" line="4023"/>
         <source>The maximum number of message lines to keep in view</source>
         <translation>Högsta antal meddelanderader som visas</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="3992"/>
+        <location filename="../qtractorOptionsForm.ui" line="4026"/>
         <source> lines</source>
         <translation> rader</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4020"/>
+        <location filename="../qtractorOptionsForm.ui" line="4054"/>
         <source>Logging</source>
         <translation>Loggning</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4053"/>
+        <location filename="../qtractorOptionsForm.ui" line="4087"/>
         <source>Messages log file</source>
         <translation>Loggfil för meddelanden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4084"/>
+        <location filename="../qtractorOptionsForm.ui" line="4118"/>
         <source>Browse for the messages log file location</source>
         <translation>Välj plats för meddelandenas loggfil</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4100"/>
+        <location filename="../qtractorOptionsForm.ui" line="4134"/>
         <source>Whether to activate a messages logging to file.</source>
         <translation>Skriv meddelanden till en loggfil.</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4103"/>
+        <location filename="../qtractorOptionsForm.ui" line="4137"/>
         <source>Messages &amp;log file:</source>
         <translation>&amp;Loggfil för meddelanden:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4114"/>
+        <location filename="../qtractorOptionsForm.ui" line="4148"/>
         <source>&amp;Plugins</source>
         <translation>&amp;Insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4132"/>
+        <location filename="../qtractorOptionsForm.ui" line="4166"/>
         <source>Paths</source>
         <translation>Sökvägar</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4155"/>
+        <location filename="../qtractorOptionsForm.ui" line="4189"/>
         <source>Plugin type</source>
         <translation>Typ av insticksmodul</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4174"/>
+        <location filename="../qtractorOptionsForm.ui" line="4208"/>
         <source>Plugin path</source>
         <translation>Sökväg till insticksmodul</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4202"/>
+        <location filename="../qtractorOptionsForm.ui" line="4236"/>
         <source>Browse plugin path</source>
         <translation>Bläddra efter en sökväg för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4233"/>
+        <location filename="../qtractorOptionsForm.ui" line="4267"/>
         <source>Add plugin path</source>
         <translation>Lägg till sökväg för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4236"/>
-        <location filename="../qtractorOptionsForm.ui" line="4722"/>
+        <location filename="../qtractorOptionsForm.ui" line="4270"/>
+        <location filename="../qtractorOptionsForm.ui" line="4756"/>
         <source>&amp;Add</source>
         <translation>&amp;Lägg till</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4260"/>
+        <location filename="../qtractorOptionsForm.ui" line="4294"/>
         <source>Plugin paths</source>
         <translation>Sökvägar för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4291"/>
+        <location filename="../qtractorOptionsForm.ui" line="4325"/>
         <source>Remove plugin path</source>
         <translation>Ta bort sökväg för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4294"/>
-        <location filename="../qtractorOptionsForm.ui" line="4780"/>
+        <location filename="../qtractorOptionsForm.ui" line="4328"/>
+        <location filename="../qtractorOptionsForm.ui" line="4814"/>
         <source>&amp;Remove</source>
         <translation>&amp;Ta bort</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4322"/>
+        <location filename="../qtractorOptionsForm.ui" line="4356"/>
         <source>Move up path</source>
         <translation>Flytta upp sökvägen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4325"/>
+        <location filename="../qtractorOptionsForm.ui" line="4359"/>
         <source>&amp;Up</source>
         <translation>&amp;Upp</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4353"/>
+        <location filename="../qtractorOptionsForm.ui" line="4387"/>
         <source>Move down path</source>
         <translation>Flytta ned sökvägen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4356"/>
+        <location filename="../qtractorOptionsForm.ui" line="4390"/>
         <source>&amp;Down</source>
         <translation>&amp;Ned</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4374"/>
+        <location filename="../qtractorOptionsForm.ui" line="4408"/>
         <source>&amp;LV2 Presets directory:</source>
         <translation>Mapp för &amp;LV2-förinställningar:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4402"/>
+        <location filename="../qtractorOptionsForm.ui" line="4436"/>
         <source>LV2 Presets directory (default: ~/.lv2)</source>
         <translation>Mapp för LV2-förinställningar (standard: ~/.lv2)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4430"/>
+        <location filename="../qtractorOptionsForm.ui" line="4464"/>
         <source>Browse LV2 Presets directory</source>
         <translation>Bläddra efter mapp för LV2-förinställningar</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4454"/>
+        <location filename="../qtractorOptionsForm.ui" line="4488"/>
         <source>Instruments</source>
         <translation>Instrument</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4475"/>
+        <location filename="../qtractorOptionsForm.ui" line="4509"/>
         <source>Whether to have separate audio output ports</source>
         <translation>Använd separata ljudutgångar</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4478"/>
+        <location filename="../qtractorOptionsForm.ui" line="4512"/>
         <source>Dedicated audi&amp;o outputs:</source>
         <translation>Separata lj&amp;udutgångar:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4491"/>
+        <location filename="../qtractorOptionsForm.ui" line="4525"/>
         <source>Whether to auto-connect dedicated audio output ports</source>
         <translation>Anslut de separata ljudutgångarna automatiskt</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4494"/>
+        <location filename="../qtractorOptionsForm.ui" line="4528"/>
         <source>Au&amp;to-connect</source>
         <translation>Anslut au&amp;tomatiskt</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4523"/>
+        <location filename="../qtractorOptionsForm.ui" line="4557"/>
         <source>Editor (GUI)</source>
         <translation>Redigeringsfönster</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4544"/>
+        <location filename="../qtractorOptionsForm.ui" line="4578"/>
         <source>Whether to open plugin&apos;s editor (GUI) by default</source>
         <translation>Öppna insticksmodulens redigeringsfönster som standard</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4547"/>
+        <location filename="../qtractorOptionsForm.ui" line="4581"/>
         <source>Open plugin&apos;s &amp;editor by default</source>
         <translation>Öppna insticksmodulens &amp;redigeringsfönster som standard</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4573"/>
+        <location filename="../qtractorOptionsForm.ui" line="4607"/>
         <source>Whether to keep all plugin editors (GUI) always on top</source>
         <translation>Håll alltid insticksmodulernas redigeringsfönster överst</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4576"/>
+        <location filename="../qtractorOptionsForm.ui" line="4610"/>
         <source>&amp;Keep plugin editors always on top</source>
         <translation>&amp;Håll alltid insticksmodulernas redigeringsfönster överst</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4589"/>
+        <location filename="../qtractorOptionsForm.ui" line="4623"/>
         <source>Whether to select plugin&apos;s editor (GUI) type if more than one are available</source>
         <translation>Välj typ av redigeringsfönster om insticksmodulen erbjuder flera</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4592"/>
+        <location filename="../qtractorOptionsForm.ui" line="4626"/>
         <source>&amp;Select plugin&apos;s editor type if more than one are available</source>
         <translation>&amp;Välj typ av redigeringsfönster om insticksmodulen erbjuder flera</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4605"/>
+        <location filename="../qtractorOptionsForm.ui" line="4639"/>
         <source>Whether to reset plugin&apos;s editor (GUI) type if previously selected</source>
         <translation>Återställ ett tidigare val av redigeringsfönster för insticksmodulen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4608"/>
+        <location filename="../qtractorOptionsForm.ui" line="4642"/>
         <source>Rese&amp;t plugin&apos;s editor type</source>
         <translation>Återställ &amp;typen av redigeringsfönster för insticksmodulen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4637"/>
+        <location filename="../qtractorOptionsForm.ui" line="4671"/>
         <source>Blacklist</source>
         <translation>Spärrlista</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4660"/>
+        <location filename="../qtractorOptionsForm.ui" line="4694"/>
         <source>Plugin blacklist path</source>
         <translation>Sökväg till spärrad insticksmodul</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4688"/>
+        <location filename="../qtractorOptionsForm.ui" line="4722"/>
         <source>Browse plugin blacklist path</source>
         <translation>Bläddra efter en insticksmodul att spärra</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4719"/>
+        <location filename="../qtractorOptionsForm.ui" line="4753"/>
         <source>Add plugin blacklist path</source>
         <translation>Lägg till en sökväg i spärrlistan för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4746"/>
+        <location filename="../qtractorOptionsForm.ui" line="4780"/>
         <source>Plugin blacklist paths</source>
         <translation>Spärrade sökvägar för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4777"/>
+        <location filename="../qtractorOptionsForm.ui" line="4811"/>
         <source>Remove plugin blacklist path</source>
         <translation>Ta bort en sökväg från spärrlistan för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4821"/>
+        <location filename="../qtractorOptionsForm.ui" line="4855"/>
         <source>Clear plugin blacklist paths</source>
         <translation>Töm spärrlistan för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4824"/>
+        <location filename="../qtractorOptionsForm.ui" line="4858"/>
         <source>&amp;Clear</source>
         <translation>&amp;Rensa</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4838"/>
+        <location filename="../qtractorOptionsForm.ui" line="4872"/>
         <source>&amp;OSC</source>
         <translation>&amp;OSC</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4856"/>
+        <location filename="../qtractorOptionsForm.ui" line="4890"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4871"/>
+        <location filename="../qtractorOptionsForm.ui" line="4905"/>
         <source>Whether to enable OSC control server/listener</source>
         <translation>Aktivera en server som lyssnar efter OSC-kommandon</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4874"/>
+        <location filename="../qtractorOptionsForm.ui" line="4908"/>
         <source>Enable &amp;OSC server/listener</source>
         <translation>Aktivera &amp;OSC-server</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4900"/>
+        <location filename="../qtractorOptionsForm.ui" line="4934"/>
         <source>&amp;URL: osc.udp://localhost:</source>
         <translation>&amp;URL: osc.udp://localhost:</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4916"/>
+        <location filename="../qtractorOptionsForm.ui" line="4950"/>
         <source>OSC server/listener port</source>
         <translation>Port som OSC-servern lyssnar på</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4941"/>
+        <location filename="../qtractorOptionsForm.ui" line="4975"/>
         <source>Actions</source>
         <translation>Åtgärder</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4956"/>
+        <location filename="../qtractorOptionsForm.ui" line="4990"/>
         <source>OSC actions search string (regular expression)</source>
         <translation>Söktext för OSC-åtgärder (reguljärt uttryck)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4972"/>
+        <location filename="../qtractorOptionsForm.ui" line="5006"/>
         <source>OSC actions</source>
         <translation>OSC-åtgärder</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="4999"/>
+        <location filename="../qtractorOptionsForm.ui" line="5033"/>
         <source>OSC actions filter</source>
         <translation>Filter för OSC-åtgärder</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5003"/>
+        <location filename="../qtractorOptionsForm.ui" line="5037"/>
         <source>All</source>
         <translation>Alla</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5008"/>
+        <location filename="../qtractorOptionsForm.ui" line="5042"/>
         <source>Checked</source>
         <translation>Markerade</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5013"/>
+        <location filename="../qtractorOptionsForm.ui" line="5047"/>
         <source>Unchecked</source>
         <translation>Omarkerade</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5033"/>
+        <location filename="../qtractorOptionsForm.ui" line="5067"/>
         <source>Check OSC actions</source>
         <translation>Markera OSC-åtgärder</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5036"/>
+        <location filename="../qtractorOptionsForm.ui" line="5070"/>
         <source>&amp;Check</source>
         <translation>&amp;Markera</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5058"/>
+        <location filename="../qtractorOptionsForm.ui" line="5092"/>
         <source>Uncheck OSC actions</source>
         <translation>Avmarkera OSC-åtgärder</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5061"/>
+        <location filename="../qtractorOptionsForm.ui" line="5095"/>
         <source>U&amp;ncheck</source>
         <translation>A&amp;vmarkera</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.ui" line="5096"/>
+        <location filename="../qtractorOptionsForm.ui" line="5130"/>
         <source>Reset OSC actions</source>
         <translation>Återställ OSC-åtgärder</translation>
     </message>
@@ -15773,12 +15783,12 @@ Vill du fortsätta?</translation>
         <translation>(valfri)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1331"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1334"/>
         <source>Warning</source>
         <translation>Varning</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1332"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1335"/>
         <source>Some settings have been changed.
 
 Do you want to apply the changes?</source>
@@ -15787,37 +15797,43 @@ Do you want to apply the changes?</source>
 Vill du tillämpa ändringarna?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1396"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1399"/>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1409"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1412"/>
         <source>Metronome Bar Audio File</source>
         <translation>Ljudfil för taktens första slag</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1423"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1426"/>
         <source>Metronome Beat Audio File</source>
         <translation>Ljudfil för övriga taktslag</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1785"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1824"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1886"/>
         <source>Theme files (*.%1)</source>
         <translation>Temafiler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1789"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1836"/>
+        <source>Open Custom Theme</source>
+        <translation>Öppna anpassat tema</translation>
+    </message>
+    <message>
+        <location filename="../qtractorOptionsForm.cpp" line="1897"/>
         <source>Save Custom Theme</source>
         <translation>Spara anpassat tema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1839"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1927"/>
         <source>Delete Custom Theme</source>
         <translation>Ta bort anpassat tema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1840"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1928"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15830,81 +15846,81 @@ Are you sure ?</source>
 Är du säker?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1936"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2024"/>
         <source>Open Style Sheet</source>
         <translation>Öppna stilmall</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2027"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>Stilmallar (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1786"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2529"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2676"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2722"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1825"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2028"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2617"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2764"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2810"/>
         <source>All files (*.*)</source>
         <translation>Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1986"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2074"/>
         <source>Icons Theme Directory</source>
         <translation>Mapp för ikontema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1524"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1527"/>
         <source>Audio Meter Color</source>
         <translation>Färg för ljudmätare</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1546"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1549"/>
         <source>MIDI Meter Color</source>
         <translation>Färg för MIDI-mätare</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2183"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2271"/>
         <source>Plug-in Directory</source>
         <translation>Mapp för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2467"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2555"/>
         <source>LV2 Presets Directory</source>
         <translation>Mapp för LV2-förinställningar</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2519"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2607"/>
         <source>Plug-in Blacklist</source>
         <translation>Spärrlista för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2528"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2616"/>
         <source>Plug-in files (*.%1)</source>
         <translation>Filer för insticksmoduler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2644"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2732"/>
         <source>Messages Font</source>
         <translation>Teckensnitt för meddelanden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2672"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2760"/>
         <source>Messages Log</source>
         <translation>Meddelandelogg</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2675"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2763"/>
         <source>Log files (*.%1)</source>
         <translation>Loggfiler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2718"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2806"/>
         <source>Session Template</source>
         <translation>Sessionsmall</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2721"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2809"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>Sessionsmallar (*.qtr *.qts *.%1)</translation>
     </message>

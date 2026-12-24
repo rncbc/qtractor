@@ -223,7 +223,7 @@ qtractorOptionsForm::qtractorOptionsForm ( QWidget *pParent )
 
 	// Set dialog validators...
 	m_pCustomValidator = new QRegularExpressionValidator(QRegularExpression("[^/\\\\]+"));
-	m_ui.CustomThemeComboBox->setValidator(m_pCustomValidator);
+	m_ui.CustomThemeNameComboBox->setValidator(m_pCustomValidator);
 
 	// Plugin path types...
 	m_ui.PluginTypeComboBox->clear();
@@ -523,9 +523,12 @@ qtractorOptionsForm::qtractorOptionsForm ( QWidget *pParent )
 	QObject::connect(m_ui.SessionAutoSaveSpinBox,
 		SIGNAL(valueChanged(int)),
 		SLOT(changed()));
-	QObject::connect(m_ui.CustomThemeComboBox,
+	QObject::connect(m_ui.CustomThemeOpenToolButton,
+		SIGNAL(clicked()),
+		SLOT(openCustomTheme()));
+	QObject::connect(m_ui.CustomThemeNameComboBox,
 		SIGNAL(editTextChanged(const QString&)),
-		SLOT(customThemeChanged(const QString&)));
+		SLOT(customThemeNameChanged(const QString&)));
 	QObject::connect(m_ui.CustomThemeSaveToolButton,
 		SIGNAL(clicked()),
 		SLOT(saveCustomTheme()));
@@ -1214,12 +1217,12 @@ void qtractorOptionsForm::accept (void)
 		m_pOptions->sCustomIconsTheme = m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
 		// Custom theme preset name — store the current name, if not default.
 		if (m_iDirtyCustomTheme > 0 ||
-			m_ui.CustomThemeComboBox->currentIndex() < 1) {
+			m_ui.CustomThemeNameComboBox->currentIndex() < 1) {
 			m_pOptions->sCustomTheme.clear();
 			m_iDirtyCustomTheme = 0;
 		} else {
 			m_pOptions->sCustomTheme
-				= m_ui.CustomThemeComboBox->currentText().trimmed();
+				= m_ui.CustomThemeNameComboBox->currentText().trimmed();
 		}
 	#ifdef CONFIG_OSC
 		// OSC options..
@@ -1689,53 +1692,26 @@ QString qtractorOptionsForm::customThemeFile (
 }
 
 
-// Custom themes settler.
-void qtractorOptionsForm::resetCustomThemes ( const QString& sCustomTheme )
+// Custom theme preset file loader/saver.
+bool qtractorOptionsForm::loadCustomThemeFile ( const QString& sFilename )
 {
-	const bool bBlockSignals
-		= m_ui.CustomThemeComboBox->blockSignals(true);
-
-	m_ui.CustomThemeComboBox->clear();
-	m_ui.CustomThemeComboBox->addItem(
-		tr(g_pszDefName));
-	m_ui.CustomThemeComboBox->addItems(customThemesList());
-
-	int iCustomTheme = 0;
-	if (!sCustomTheme.isEmpty()) {
-		iCustomTheme = m_ui.CustomThemeComboBox->findText(
-			sCustomTheme);
-		if (iCustomTheme < 0)
-			iCustomTheme = 0;
-	}
-	m_ui.CustomThemeComboBox->setCurrentIndex(iCustomTheme);
-
-	m_ui.CustomThemeComboBox->blockSignals(bBlockSignals);
-	updateCustomThemes();
-}
-
-
-// Custom theme preset combo text changed.
-void qtractorOptionsForm::customThemeChanged ( const QString& sName )
-{
-	if (m_pOptions == nullptr)
-		return;
-
-	// Load the preset into the four editor rows.
-	const QString& sNameTrimmed = sName.trimmed();
-	const QString& sFilename = customThemeFile(sNameTrimmed);
-
-	if (sFilename.isEmpty() || !QFile::exists(sFilename)) {
-		updateCustomThemes();
-		return;
-	}
+	if (sFilename.isEmpty() || !QFile::exists(sFilename))
+		return false;
 
 	// Read theme preset from the INI file...
 	QSettings settings(sFilename, QSettings::IniFormat);
 	settings.beginGroup(CustomThemeGroup);
-	const QString& sColorTheme = settings.value(CustomColorThemeKey).toString();
-	const QString& sStyleTheme = settings.value(CustomStyleThemeKey).toString();
-	const QString& sStyleSheet = settings.value(CustomStyleSheetKey).toString();
-	const QString& sIconsTheme = settings.value(CustomIconsThemeKey).toString();
+	const QString& sColorTheme
+		= settings.value(CustomColorThemeKey).toString();
+	const QString& sStyleTheme
+		= settings.value(CustomStyleThemeKey).toString();
+	const QDir dir(QFileInfo(sFilename).absolutePath());
+	QString sStyleSheet = settings.value(CustomStyleSheetKey).toString();
+	if (!sStyleSheet.isEmpty())
+		sStyleSheet = QFileInfo(dir.filePath(sStyleSheet)).canonicalFilePath();
+	QString sIconsTheme = settings.value(CustomIconsThemeKey).toString();
+	if (!sIconsTheme.isEmpty())
+		sIconsTheme = QFileInfo(dir.filePath(sIconsTheme)).canonicalFilePath();
 	settings.endGroup();
 
 	resetCustomColorThemes(sColorTheme);
@@ -1749,8 +1725,130 @@ void qtractorOptionsForm::customThemeChanged ( const QString& sName )
 	previewCustomStyleSheet(sStyleSheet);
 	previewCustomIconsTheme(sIconsTheme);
 
+	return true;
+}
+
+
+bool qtractorOptionsForm::saveCustomThemeFile ( const QString& sFilename ) const
+{
+	if (sFilename.isEmpty())
+		return false;
+
+	// Collect values from the four editor rows.
+	//
+	QString sColorTheme;
+	if (m_ui.CustomColorThemeComboBox->currentIndex() > 0)
+		sColorTheme = m_ui.CustomColorThemeComboBox->currentText();
+	QString sStyleTheme;
+	if (m_ui.CustomStyleThemeComboBox->currentIndex() > 0)
+		sStyleTheme = m_ui.CustomStyleThemeComboBox->currentText();
+
+	const QDir dir(QFileInfo(sFilename).absolutePath());
+	QString sStyleSheet = m_pOptions->comboBoxCurrentFile(m_ui.CustomStyleSheetComboBox);
+	if (!sStyleSheet.isEmpty())
+		sStyleSheet = dir.relativeFilePath(sStyleSheet);
+	QString sIconsTheme = m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
+	if (!sIconsTheme.isEmpty())
+		sIconsTheme = dir.relativeFilePath(sIconsTheme);
+
+	// Write a theme preset to an INI file...
+	QSettings settings(sFilename, QSettings::IniFormat);
+	settings.beginGroup(CustomThemeGroup);
+	settings.setValue(CustomColorThemeKey, sColorTheme);
+	settings.setValue(CustomStyleThemeKey, sStyleTheme);
+	settings.setValue(CustomStyleSheetKey, sStyleSheet);
+	settings.setValue(CustomIconsThemeKey, sIconsTheme);
+	settings.endGroup();
+
+	return true;
+}
+
+
+// Custom themes settler.
+void qtractorOptionsForm::resetCustomThemes ( const QString& sCustomTheme )
+{
+	const bool bBlockSignals
+		= m_ui.CustomThemeNameComboBox->blockSignals(true);
+
+	m_ui.CustomThemeNameComboBox->clear();
+	m_ui.CustomThemeNameComboBox->addItem(
+		tr(g_pszDefName));
+	m_ui.CustomThemeNameComboBox->addItems(customThemesList());
+
+	int iCustomTheme = 0;
+	if (!sCustomTheme.isEmpty()) {
+		iCustomTheme = m_ui.CustomThemeNameComboBox->findText(
+			sCustomTheme);
+		if (iCustomTheme < 0)
+			iCustomTheme = 0;
+	}
+	m_ui.CustomThemeNameComboBox->setCurrentIndex(iCustomTheme);
+
+	m_ui.CustomThemeNameComboBox->blockSignals(bBlockSignals);
+	updateCustomThemes();
+}
+
+
+// Custom theme preset combo text chan  ged.
+void qtractorOptionsForm::customThemeNameChanged ( const QString& sName )
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	// Load the preset into the four editor rows....
+	const QString& sNameTrimmed = sName.trimmed();
+	const QString& sFilename = customThemeFile(sNameTrimmed);
+
+	if (!loadCustomThemeFile(sFilename)) {
+		updateCustomThemes();
+		return;
+	}
+
 	m_iDirtyCustomTheme = 0;
 	updateCustomThemes();
+	changed();
+}
+
+
+// Open a custom theme preset and load the four-row values.
+void qtractorOptionsForm::openCustomTheme (void)
+{
+	if (m_pOptions == nullptr)
+		return;
+
+	// Determine target filename — prompt with a save dialog.
+	const QString& sExt = CustomThemeSuffix;
+	const QString& sDefaultDir = m_pOptions->sCustomThemeDir;
+
+	QStringList filters;
+	filters.append(tr("Theme files (*.%1)").arg(sExt));
+	filters.append(tr("All files (*.*)"));
+
+	QWidget *pParentWidget = nullptr;
+	QFileDialog::Options options;
+	if (m_pOptions->bDontUseNativeDialogs) {
+		options |= QFileDialog::DontUseNativeDialog;
+		pParentWidget = QWidget::window();
+	}
+
+	const QString& sFilename
+		= QFileDialog::getOpenFileName(pParentWidget,
+			tr("Open Custom Theme"), sDefaultDir,
+			filters.join(";;"), nullptr, options);
+
+	// Load the preset into the four editor rows....
+	if (!loadCustomThemeFile(sFilename))
+		return;
+
+	const QFileInfo info(sFilename);
+	const QString& sNameTrimmed = info.baseName().trimmed();
+	setCustomThemeFile(sNameTrimmed, sFilename);
+
+	// Remember this directory for next time.
+	m_pOptions->sCustomThemeDir = info.absolutePath();
+
+	m_iDirtyCustomTheme = 0;
+	resetCustomThemes(sNameTrimmed);
 	changed();
 }
 
@@ -1762,17 +1860,31 @@ void qtractorOptionsForm::saveCustomTheme (void)
 		return;
 
 	const QString& sNameTrimmed
-		= m_ui.CustomThemeComboBox->currentText().trimmed();
+		= m_ui.CustomThemeNameComboBox->currentText().trimmed();
 	if (sNameTrimmed.isEmpty())
 		return;
 
-	// Determine target filename — prompt with a save dialog.
+	// Determine target filename — if set, save and bail out.
+	QString sFilename = customThemeFile(sNameTrimmed);
+
+	if (saveCustomThemeFile(sFilename)) {
+		m_iDirtyCustomTheme = 0;
+		resetCustomThemes(sNameTrimmed);
+	//	changed();
+		return;
+	}
+
+	// Prompt with a save dialog...
 	const QString& sExt = CustomThemeSuffix;
 	const QString& sDefaultDir = m_pOptions->sCustomThemeDir;
-	QString sFilename = sDefaultDir;
+	sFilename = sDefaultDir;
 	if (!sFilename.isEmpty())
-		sFilename += '/';
+		sFilename += QDir::separator();
 	sFilename += sNameTrimmed + '.' + sExt;
+
+	QStringList filters;
+	filters.append(tr("Theme files (*.%1)").arg(sExt));
+//	filters.append(tr("All files (*.*)"));
 
 	QWidget *pParentWidget = nullptr;
 	QFileDialog::Options options;
@@ -1781,37 +1893,13 @@ void qtractorOptionsForm::saveCustomTheme (void)
 		pParentWidget = QWidget::window();
 	}
 
-	QStringList filters;
-	filters.append(tr("Theme files (*.%1)").arg(CustomThemeSuffix));
-	filters.append(tr("All files (*.*)"));
-
 	sFilename = QFileDialog::getSaveFileName(pParentWidget,
 		tr("Save Custom Theme"), sFilename,
 		filters.join(";;"), nullptr, options);
 
-	if (sFilename.isEmpty())
+	// Save the preset from the four editor rows....
+	if (!saveCustomThemeFile(sFilename))
 		return;
-
-	// Collect values from the four editor rows.
-	const QString sColorTheme
-		= (m_ui.CustomColorThemeComboBox->currentIndex() > 0)
-		? m_ui.CustomColorThemeComboBox->currentText() : QString();
-	const QString sStyleTheme
-		= (m_ui.CustomStyleThemeComboBox->currentIndex() > 0)
-		? m_ui.CustomStyleThemeComboBox->currentText() : QString();
-	const QString sStyleSheet
-		= m_pOptions->comboBoxCurrentFile(m_ui.CustomStyleSheetComboBox);
-	const QString sIconsTheme
-		= m_pOptions->comboBoxCurrentFile(m_ui.CustomIconsThemeComboBox);
-
-	// Write a theme preset to an INI file...
-	QSettings settings(sFilename, QSettings::IniFormat);
-	settings.beginGroup(CustomThemeGroup);
-	settings.setValue(CustomColorThemeKey, sColorTheme);
-	settings.setValue(CustomStyleThemeKey, sStyleTheme);
-	settings.setValue(CustomStyleSheetKey, sStyleSheet);
-	settings.setValue(CustomIconsThemeKey, sIconsTheme);
-	settings.endGroup();
 
 	setCustomThemeFile(sNameTrimmed, sFilename);
 
@@ -1820,7 +1908,7 @@ void qtractorOptionsForm::saveCustomTheme (void)
 
 	m_iDirtyCustomTheme = 0;
 	resetCustomThemes(sNameTrimmed);
-	changed();
+//	changed();
 }
 
 
@@ -1831,8 +1919,8 @@ void qtractorOptionsForm::deleteCustomTheme (void)
 		return;
 
 	const QString sNameTrimmed
-		= m_ui.CustomThemeComboBox->currentText().trimmed();
-	if (m_ui.CustomThemeComboBox->findText(sNameTrimmed) < 0)
+		= m_ui.CustomThemeNameComboBox->currentText().trimmed();
+	if (m_ui.CustomThemeNameComboBox->findText(sNameTrimmed) < 0)
 		return;
 
 	if (QMessageBox::warning(this,
@@ -1854,7 +1942,7 @@ void qtractorOptionsForm::deleteCustomTheme (void)
 
 //	m_iDirtyCustomTheme = 0;
 	resetCustomThemes(QString());
-	changed();
+//	changed();
 }
 
 
@@ -2048,11 +2136,11 @@ QStringList qtractorOptionsForm::customThemesList (void) const
 void qtractorOptionsForm::updateCustomThemes (void)
 {
 	const QString& sName
-		= m_ui.CustomThemeComboBox->currentText().trimmed();
+		= m_ui.CustomThemeNameComboBox->currentText().trimmed();
 	const bool bExists
-		= (m_ui.CustomThemeComboBox->findText(sName) >= 0);
+		= (m_ui.CustomThemeNameComboBox->findText(sName) >= 0);
 	const bool bValid
-		= (m_ui.CustomThemeComboBox->currentIndex() > 0);
+		= (m_ui.CustomThemeNameComboBox->currentIndex() > 0);
 
 	m_ui.CustomThemeSaveToolButton->setEnabled(
 		!sName.isEmpty() && (!bExists || m_iDirtyCustomTheme > 0));
