@@ -1695,6 +1695,9 @@ QString qtractorOptionsForm::customThemeFile (
 // Custom theme preset file loader/saver.
 bool qtractorOptionsForm::loadCustomThemeFile ( const QString& sFilename )
 {
+	if (m_pOptions == nullptr)
+		return false;
+
 	if (sFilename.isEmpty() || !QFile::exists(sFilename))
 		return false;
 
@@ -1731,6 +1734,9 @@ bool qtractorOptionsForm::loadCustomThemeFile ( const QString& sFilename )
 
 bool qtractorOptionsForm::saveCustomThemeFile ( const QString& sFilename ) const
 {
+	if (m_pOptions == nullptr)
+		return false;
+
 	if (sFilename.isEmpty())
 		return false;
 
@@ -1799,14 +1805,14 @@ void qtractorOptionsForm::customThemeNameChanged ( const QString& sName )
 	const QString& sNameTrimmed = sName.trimmed();
 	const QString& sFilename = customThemeFile(sNameTrimmed);
 
-	if (!loadCustomThemeFile(sFilename)) {
+	if (loadCustomThemeFile(sFilename)) {
+		m_iDirtyCustomTheme = 0;
+		resetCustomThemes(sNameTrimmed);
+		changed();
+	} else {
+		++m_iDirtyCustomTheme;
 		updateCustomThemes();
-		return;
 	}
-
-	m_iDirtyCustomTheme = 0;
-	updateCustomThemes();
-	changed();
 }
 
 
@@ -1836,19 +1842,22 @@ void qtractorOptionsForm::openCustomTheme (void)
 			tr("Open Custom Theme"), sDefaultDir,
 			filters.join(";;"), nullptr, options);
 
+	if (sFilename.isEmpty())
+		return;
+
 	// Load the preset into the four editor rows....
 	if (!loadCustomThemeFile(sFilename))
 		return;
 
 	const QFileInfo info(sFilename);
-	const QString& sNameTrimmed = info.baseName().trimmed();
-	setCustomThemeFile(sNameTrimmed, sFilename);
+	const QString& sName = info.baseName();
+	setCustomThemeFile(sName, sFilename);
 
 	// Remember this directory for next time.
 	m_pOptions->sCustomThemeDir = info.absolutePath();
 
 	m_iDirtyCustomTheme = 0;
-	resetCustomThemes(sNameTrimmed);
+	resetCustomThemes(sName);
 	changed();
 }
 
@@ -1896,6 +1905,9 @@ void qtractorOptionsForm::saveCustomTheme (void)
 	sFilename = QFileDialog::getSaveFileName(pParentWidget,
 		tr("Save Custom Theme"), sFilename,
 		filters.join(";;"), nullptr, options);
+
+	if (sFilename.isEmpty())
+		return;
 
 	// Save the preset from the four editor rows....
 	if (!saveCustomThemeFile(sFilename))

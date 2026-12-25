@@ -15804,28 +15804,28 @@ Wollen Sie diese übernehmen?</translation>
         <translation>Metronom-Beat-Audiodatei</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1824"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1886"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1830"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1895"/>
         <source>Theme files (*.%1)</source>
         <translation>Design-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1836"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1842"/>
         <source>Open Custom Theme</source>
         <translation>Benutzerdefiniertes Design öffnen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1897"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1906"/>
         <source>Save Custom Theme</source>
         <translation>Benutzerdefiniertes Design speichern</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1927"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
         <source>Delete Custom Theme</source>
         <translation>Benutzerdefiniertes Design löschen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1928"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15838,17 +15838,17 @@ Are you sure ?</source>
 Sind Sie sicher?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2024"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2036"/>
         <source>Open Style Sheet</source>
         <translation>Öffnen Sie das Stylesheet</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2027"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2039"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>Stylesheet-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2074"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2086"/>
         <source>Icons Theme Directory</source>
         <translation>Icons-Themenverzeichnis</translation>
     </message>
@@ -15863,56 +15863,56 @@ Sind Sie sicher?</translation>
         <translation>Farbe des MIDI-Meters</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2271"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2283"/>
         <source>Plug-in Directory</source>
         <translation>Plug-in-Verzeichnis</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2555"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2567"/>
         <source>LV2 Presets Directory</source>
         <translation>Verzeichnis der LV2-Voreinstellungen</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2607"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2619"/>
         <source>Plug-in Blacklist</source>
         <translation>Plug-in-Blacklist</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2616"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2628"/>
         <source>Plug-in files (*.%1)</source>
         <translation>Plug-in-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2732"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2744"/>
         <source>Messages Font</source>
         <translation>Schriftart für Nachrichten</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2760"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2772"/>
         <source>Messages Log</source>
         <translation>Meldungsprotokoll</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2763"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2775"/>
         <source>Log files (*.%1)</source>
         <translation>Log-Dateien (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1825"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2028"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2617"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2764"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2810"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1831"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2040"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2629"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2776"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2822"/>
         <source>All files (*.*)</source>
         <translation>Alle Dateien (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2806"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2818"/>
         <source>Session Template</source>
         <translation>Sitzungsvorlage</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2809"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2821"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>Sitzungsvorlagendateien (*.qtr *.qts *.%1)</translation>
     </message>

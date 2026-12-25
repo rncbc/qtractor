@@ -15816,28 +15816,28 @@ Do you want to apply the changes?</source>
         <translation>节拍器弱拍音频文件</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1824"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1886"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1830"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1895"/>
         <source>Theme files (*.%1)</source>
         <translation>主题文件 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1836"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1842"/>
         <source>Open Custom Theme</source>
         <translation>打开自定义主题</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1897"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1906"/>
         <source>Save Custom Theme</source>
         <translation>保存自定义主题</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1927"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
         <source>Delete Custom Theme</source>
         <translation>删除自定义主题</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1928"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15850,17 +15850,17 @@ Are you sure ?</source>
 确定吗？</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2024"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2036"/>
         <source>Open Style Sheet</source>
         <translation>打开样式表</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2027"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2039"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>样式表文件 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2074"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2086"/>
         <source>Icons Theme Directory</source>
         <translation>图标主题目录</translation>
     </message>
@@ -15875,56 +15875,56 @@ Are you sure ?</source>
         <translation>MIDI 电平表颜色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2271"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2283"/>
         <source>Plug-in Directory</source>
         <translation>插件目录</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2555"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2567"/>
         <source>LV2 Presets Directory</source>
         <translation>LV2 预设目录</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2607"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2619"/>
         <source>Plug-in Blacklist</source>
         <translation>插件黑名单</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2616"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2628"/>
         <source>Plug-in files (*.%1)</source>
         <translation>插件文件 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2732"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2744"/>
         <source>Messages Font</source>
         <translation>消息字体</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2760"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2772"/>
         <source>Messages Log</source>
         <translation>消息日志</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2763"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2775"/>
         <source>Log files (*.%1)</source>
         <translation>日志文件 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1825"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2028"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2617"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2764"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2810"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1831"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2040"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2629"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2776"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2822"/>
         <source>All files (*.*)</source>
         <translation>所有文件 (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2806"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2818"/>
         <source>Session Template</source>
         <translation>工程模板</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2809"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2821"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>工程模板文件 (*.qtr *.qts *.%1)</translation>
     </message>
