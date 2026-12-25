@@ -579,7 +579,24 @@ if (UNIX AND NOT APPLE)
   install (FILES instruments/Standard1.ins
     DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/instruments)
   install (FILES palette/KXStudio.conf palette/Wonton\ Soup.conf
+           palette/Moderne\ Dark.conf palette/Moderne\ Light.conf
     DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/palette)
+
+  # Moderne theme QSS files
+  install (FILES themes/modern-dark.qss themes/modern-light.qss
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/themes)
+
+  # Moderne icons (dark and light)
+  file (GLOB MODERNE_DARK_ICONS "images/moderne/dark/*.svg")
+  file (GLOB MODERNE_LIGHT_ICONS "images/moderne/light/*.svg")
+  if (MODERNE_DARK_ICONS)
+    install (FILES ${MODERNE_DARK_ICONS}
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/images/moderne/dark)
+  endif ()
+  if (MODERNE_LIGHT_ICONS)
+    install (FILES ${MODERNE_LIGHT_ICONS}
+      DESTINATION ${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}/images/moderne/light)
+  endif ()
 endif ()
 
 if (WIN32)
