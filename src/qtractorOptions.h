@@ -24,7 +24,6 @@
 
 #include <QSettings>
 #include <QStringList>
-#include <QMap>
 
 class QWidget;
 class QComboBox;
@@ -416,6 +415,10 @@ public:
 	// OSC action mapping persistence helper methods.
 	void loadOscActions(QObject *pObject);
 	void saveOscActions(QObject *pObject);
+
+	// Plugin weight persistence helper methods.
+	int  pluginWeight(const QString& sKey) const;
+	void setPluginWeight(const QString& sKey, int iWeight);
 
 	// Singleton instance accessor.
 	static qtractorOptions *getInstance();

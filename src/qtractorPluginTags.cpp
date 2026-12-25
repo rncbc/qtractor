@@ -61,6 +61,8 @@ static bool qtractor_sanitize_raw_tags (
 	QStringList& cleanTags, const QString& sRawTags )
 {
 	static const QHash<QString, QString> aliasMap = {
+		{ "note-effect", "midi" },
+		{ "tools",       "vst3-tools" },
 		{ "equaliser",    "eq" },
 		{ "equalizer",    "eq" },
 		{ "eq",           "eq" },
@@ -323,10 +325,12 @@ static void qtractor_resolve_tag_hierarchy (
 
 // --- PHASE C1: MIDI-exclusive inference rules ---
 static void qtractor_infer_midi_tags (
-	QStringList& cleanTags, const QString& sLowerName )
+	QStringList& cleanTags, const QString& sName, const QString& sLowerName )
 {
-	// Fix false positives from audio rules (e.g. Sustain/Tonal Pedal != Guitar Pedal)
+	// Fix false positives from audio rules (zero audio outputs != audio instrument/guitar/analyser)
+	cleanTags.removeAll("instrument");
 	cleanTags.removeAll("guitar");
+	cleanTags.removeAll("analyser");
 
 	static const QList<QPair<QString, QString>> midiNameRules = {
 		// Filters & Blockers
@@ -351,13 +355,22 @@ static void qtractor_infer_midi_tags (
 		{ "thru",      "router" },
 		{ "channel",   "router" },
 
-		// Pitch, Scale & Harmony
+		// Harmony, Scales & Chords
+		{ "scale",     "harmony" },
+		{ "chord",     "harmony" },
+		{ "unison",    "harmony" },
+		{ "harmoniz",  "harmony" },
+		{ "voicing",   "harmony" },
+
+		// Arpeggiators & Strummers (explicit strum; "arp" handled safely below)
+		{ "strum",     "arp" },
+		{ "rasgue",    "arp" },
+
+		// Pitch & Transposition
 		{ "transpose", "pitch" },
-		{ "scale",     "pitch" },
-		{ "chord",     "pitch" },
-		{ "unison",    "pitch" },
-		{ "strum",     "pitch" },
 		{ "octave",    "pitch" },
+		{ "shift",     "pitch" },
+		{ "detune",    "pitch" },
 
 		// Dynamics & Articulation
 		{ "velocity",  "velocity" },
@@ -366,10 +379,22 @@ static void qtractor_infer_midi_tags (
 		{ "sostenuto", "pedal" },
 		{ "sustain",   "pedal" },
 
-		// Timing, Arpeggiators & Sequencers
-		{ "arp",       "sequencer" },
+		// Timing & Sequencers
 		{ "seq",       "sequencer" },
 		{ "step",      "sequencer" },
+		{ "pattern",   "sequencer" },
+		{ "euclid",    "sequencer" },
+		{ "looper",    "sequencer" },
+		{ "phrase",    "sequencer" },
+		{ "riff",      "sequencer" },
+		{ "melod",     "sequencer" },
+		{ "generat",   "sequencer" },
+		{ "beat",      "sequencer" },
+		{ "drum",      "sequencer" },
+		{ "drum",      "drum" },
+		{ "beat",      "drum" },
+		{ "echo",      "delay" },
+		{ "delay",     "delay" },
 		{ "quantiz",   "quantize" },
 		{ "humaniz",   "quantize" },
 		{ "swing",     "quantize" },
@@ -379,24 +404,33 @@ static void qtractor_infer_midi_tags (
 
 		// Modulation & CC Generators
 		{ "lfo",       "modulator" },
-		{ "random",    "modulator" }
+		{ "random",    "modulator" },
+
+		// Monitoring & Diagnostics
+		{ "monitor",   "monitor" },
+		{ "meter",     "monitor" },
+		{ "log",       "monitor" }
 	};
 
 	qtractor_apply_tag_rules(cleanTags, sLowerName, midiNameRules);
+
+	// Safe "arp" match: catches Arp, Arpeggiator, QMidiArp, BlueARP; skips Sharp & Warp
+	static const QRegularExpression rxArp(QStringLiteral("(?:^|[^a-z])arp"));
+	if (sName.contains(QStringLiteral("Arp")) || rxArp.match(sLowerName).hasMatch()) {
+		qtractor_add_unique_tag(cleanTags, "arp");
+		qtractor_add_unique_tag(cleanTags, "sequencer");
+	}
 }
-// --- PHASE C2: Append channel configuration tags (always at the end) ---
+// --- PHASE C2: Append channel configuration tags ---
 static void qtractor_apply_channel_tags (
 	QStringList& cleanTags, const QString& sLowerName, int iAudioOuts )
 {
 	if (iAudioOuts == 0) {
-		if (!cleanTags.contains("analyser")
-			&& !cleanTags.contains("utility"))
-		{
-			qtractor_add_unique_tag(cleanTags, "midi");
-		}
+		const bool bAudioUtility = !sLowerName.contains("midi")
+			&& (cleanTags.contains("analyser") || sLowerName.contains("compensat"));
 
-		if (cleanTags.contains("midi"))
-			qtractor_infer_midi_tags(cleanTags, sLowerName);
+		if (!bAudioUtility)
+			qtractor_add_unique_tag(cleanTags, "midi");
 	}
 	else {
 		cleanTags.removeAll("mono");
@@ -421,12 +455,29 @@ static void qtractor_apply_channel_tags (
 
 
 // --- PHASE D: Single mutually-exclusive parent category at the start ---
-static void qtractor_finalize_parent_tag ( QStringList& cleanTags )
+static void qtractor_finalize_parent_tag (
+	QStringList& cleanTags, const QString& sName, const QString& sLowerName )
 {
+	// Resolve ambiguous VST3 "tools" category before choosing parent
+	if (cleanTags.removeAll("vst3-tools") > 0 && !cleanTags.contains("midi")) {
+		if (sLowerName.startsWith("midi") || sLowerName.contains("to midi")
+			|| sLowerName.contains("arpegg") || sLowerName.contains("chord")
+			|| sLowerName.contains("scale") || sLowerName.contains("strum")
+			|| sLowerName.contains("euclid") || sLowerName.contains("humaniz")
+			|| sLowerName.contains("note echo") || sLowerName.contains("riff")
+			|| sLowerName.contains("beat gen") || sLowerName.contains("trigger"))
+		{
+			qtractor_add_unique_tag(cleanTags, "midi");
+		}
+		else {
+			qtractor_add_unique_tag(cleanTags, "utility");
+		}
+	}
+
 	static const QStringList parentPriority = {
 		"instrument",
-		"utility",
 		"midi",
+		"utility",
 		"fx"
 	};
 
@@ -440,6 +491,16 @@ static void qtractor_finalize_parent_tag ( QStringList& cleanTags )
 
 	for (const QString& sParent : parentPriority)
 		cleanTags.removeAll(sParent);
+
+	// Enrich MIDI plug-ins and strip any dummy audio channel tags
+	if (sChosenParent == "midi") {
+		qtractor_infer_midi_tags(cleanTags, sName, sLowerName);
+		cleanTags.removeAll("mono");
+		cleanTags.removeAll("stereo");
+		cleanTags.removeAll("multichannel");
+		cleanTags.removeAll("mid-side");
+		cleanTags.removeAll("left-right");
+	}
 
 	cleanTags.prepend(sChosenParent);
 }
@@ -460,10 +521,9 @@ QString qtractor_sanitize_tags (
 	qtractor_infer_name_tags(cleanTags, sLowerName);
 	qtractor_resolve_tag_hierarchy(cleanTags, sLowerName, bNativeNonInstrument);
 	qtractor_apply_channel_tags(cleanTags, sLowerName, iAudioOuts);
-	qtractor_finalize_parent_tag(cleanTags);
+	qtractor_finalize_parent_tag(cleanTags, sName, sLowerName);
 
 	return cleanTags.join(", ");
 }
 
 // end of qtractorPluginTags.cpp
-

@@ -27,6 +27,7 @@
 #include <QSplitter>
 #include <QAction>
 #include <QList>
+#include <QMap>
 #include <QDir>
 #include <QFileInfo>
 #include <QTextStream>
@@ -68,6 +69,7 @@ qtractorOptions *qtractorOptions::getInstance (void)
 	return g_pOptions;
 }
 
+static QMap<QString, int> g_pluginWeights;
 
 // Constructor.
 qtractorOptions::qtractorOptions (void)
@@ -463,15 +465,6 @@ void qtractorOptions::loadOptions (void)
 	bOscServer     = m_settings.value("/Server", false).toBool();
 	iOscServerPort = m_settings.value("/ServerPort", 0).toInt();
 	m_settings.endGroup();
-
-	// Plugin list weight options.
-	m_settings.beginGroup("/PluginsListWeight");
-	for (const QString& sKey : m_settings.childKeys()) {
-		const int iWeight = m_settings.value(sKey, 1).toInt();
-		if (iWeight == 0 || iWeight == 2)
-			pluginWeights.insert(sKey, iWeight);
-	}
-	m_settings.endGroup();
 }
 
 
@@ -679,6 +672,13 @@ void qtractorOptions::saveOptions (void)
 	m_settings.setValue("/DummyVst3Hash", iDummyVst3Hash);
 	m_settings.setValue("/DummyClapHash", iDummyClapHash);
 	m_settings.setValue("/DummyLv2Hash", iDummyLv2Hash);
+	m_settings.endGroup();
+
+	// Plugin list weight options.
+	m_settings.beginGroup("/PluginsListWeight");
+	m_settings.remove("");
+	for (auto it = g_pluginWeights.constBegin(); it != g_pluginWeights.constEnd(); ++it)
+		m_settings.setValue(it.key(), it.value());
 	m_settings.endGroup();
 
 	// Instrument file list.
@@ -1508,6 +1508,24 @@ void qtractorOptions::saveOscActions ( QObject *pObject )
 	m_settings.endGroup();
 
 #endif
+}
+
+
+//---------------------------------------------------------------------------
+// Plugin weight persistence helper methods.
+
+int qtractorOptions::pluginWeight ( const QString& sKey ) const
+{
+	return g_pluginWeights.value(sKey, 1);
+}
+
+
+void qtractorOptions::setPluginWeight ( const QString& sKey, int iWeight )
+{
+	if (iWeight == 1)
+		g_pluginWeights.remove(sKey);
+	else
+		g_pluginWeights.insert(sKey, iWeight);
 }
 
 

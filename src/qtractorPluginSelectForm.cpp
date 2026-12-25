@@ -545,7 +545,7 @@ void qtractorPluginSelectForm::refresh (void)
 				= pType->instances(iChannels, bMidi);
 
 			const QString sWeightKey = sName + '\t' + sFilename;
-			const int iWeight = (pOptions ? pOptions->pluginWeights.value(sWeightKey, 1) : 1);
+			const int iWeight = (pOptions ? pOptions->pluginWeight(sWeightKey) : 1);
 
 			cols.clear();
 			cols << QString(); // Column 0: Fav
@@ -634,11 +634,12 @@ static int tagPriority ( const QString& sTag )
 {
 	// Keep in sync with qtractorPluginTags (or move to qtractorPluginTags::priority)
 	static const QStringList s_curatedTags = {
-		"instrument", "fx", "midi", "utility",
+		"instrument", "midi", "fx", "utility",
 		"synth", "sampler", "melodic", "drum",
-		"eq", "filter", "reverb", "delay", "chorus",
+		"harmony", "arp", "sequencer", "router", "filter", "modulator", "pitch",
+		"eq", "reverb", "delay", "chorus",
 		"compressor", "limiter", "amp", "guitar",
-		"analyser"
+		"analyser", "monitor"
 	};
 	return s_curatedTags.indexOf(sTag);
 }
@@ -780,7 +781,8 @@ void qtractorPluginSelectForm::updateTagCloud (void)
 		if (!bActive) {
 			if (bIsParent && bHideUnselectedParents)
 				continue;
-			if (iShown >= 15 || pair.first < 2)
+			const int iMinCount = m_selectedTags.isEmpty() ? 2 : 1;
+			if (iShown >= 15 || pair.first < iMinCount)
 				continue;
 		}
 
@@ -905,10 +907,7 @@ void qtractorPluginSelectForm::pluginContextMenu ( const QPoint& pos )
 
 		if (pOptions) {
 			const QString sKey = pItem->text(1) + '\t' + pItem->text(6);
-			if (iNewWeight == 1)
-				pOptions->pluginWeights.remove(sKey);
-			else
-				pOptions->pluginWeights.insert(sKey, iNewWeight);
+			pOptions->setPluginWeight(sKey, iNewWeight);
 		}
 	}
 
