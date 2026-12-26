@@ -1998,7 +1998,7 @@ void qtractorMidiEngine::capture ( snd_seq_event_t *pEv )
 	if (m_pIControlBus && m_pIControlBus->alsaPort() == iAlsaPort) {
 		// Post the stuffed event...
 		m_proxy.notifyCtlEvent(
-			new qtractorCtlEvent(type, channel, param, value));
+			qtractorCtlEvent(type, channel, param, value));
 	}
 
 	// Notify step-input events...

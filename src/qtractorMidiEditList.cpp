@@ -261,6 +261,17 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
 			: QColor(120, 120, 255, 120));
 	}
 
+	// Draw MIDI input note highlights.
+	if (!m_midiNotes.isEmpty()) {
+        QListIterator<Note> iter(m_midiNotes);
+        while (iter.hasNext()) {
+            const Note& next = iter.next();
+            painter.fillPath(next.path, next.velocity > 0
+                    ? QColor(255,   0, 120, 40)
+                    : QColor(120, 120, 255, 40));
+        }
+	}
+
 	// Draw note/drum names above the highlight when panel is widened...
 	const int w = qtractorScrollView::viewport()->width();
 	const int wk = qMin(32, (w << 1) / 3);
@@ -314,7 +325,6 @@ void qtractorMidiEditList::contentsYMovingSlot ( int /*cx*/, int cy )
 	if (qtractorScrollView::contentsY() != cy)
 		qtractorScrollView::setContentsPos(qtractorScrollView::contentsX(), cy);
 }
-
 
 // Piano keyboard note-on position handler.
 void qtractorMidiEditList::dragNoteOn ( const QPoint& pos, int iVelocity )
@@ -399,6 +409,84 @@ void qtractorMidiEditList::dragNoteOff (void)
 	m_pEditor->editView()->dragNoteOff();
 }
 
+void qtractorMidiEditList::midiNoteOn( int iNote, int iVelocity ) {
+    if (iNote < 0) {
+        return;
+    }
+
+    int index = -1;
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        const Note& note = iter.next();
+        if (note.id == iNote) {
+            if (note.velocity >= iVelocity)
+                return;
+
+            index = m_midiNotes.indexOf(note);
+            break;
+        }
+    }
+
+    QPainterPath path = notePath(iNote);
+
+    if (index >= 0) {
+        Note& note = m_midiNotes[index];
+        note.velocity = iVelocity;
+        note.path = path;
+    } else {
+        Note note;
+        note.id = iNote;
+        note.velocity = iVelocity;
+        note.path = path;
+        m_midiNotes.append(note);
+    }
+
+    qtractorScrollView::viewport()->update(path.boundingRect().toRect());
+}
+
+// MIDI input note-off handler.
+void qtractorMidiEditList::midiNoteOff( int iNote ) {
+    if (iNote < 0) {
+        return;
+    }
+
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        const Note& note = iter.next();
+        if (note.id == iNote) {
+            const int index = m_midiNotes.indexOf(note);
+            const QRect rect = note.path.boundingRect().toRect();
+            m_midiNotes.removeAt(index);
+
+            qtractorScrollView::viewport()->update(
+                QRect(contentsToViewport(rect.topLeft()),
+                rect.size()));
+
+            return;
+        }
+    }
+}
+
+// MIDI input notes clear handler.
+void qtractorMidiEditList::midiNotesClear()
+{
+    if (m_midiNotes.isEmpty()) {
+        return;
+    }
+
+    QRect rect;
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        rect = rect.united(iter.next().path.boundingRect().toRect());
+    }
+    m_midiNotes.clear();
+
+    if (!rect.isEmpty()) {
+        qtractorScrollView::viewport()->update(
+            QRect(contentsToViewport(rect.topLeft()),
+            rect.size()));
+    }
+}
 
 // Piano keyboard note-key shaper.
 QPainterPath qtractorMidiEditList::notePath ( int iNote ) const

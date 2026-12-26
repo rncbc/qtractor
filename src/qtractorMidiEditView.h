@@ -24,6 +24,7 @@
 
 #include "qtractorScrollView.h"
 
+#include "qtractorCtlEvent.h"
 #include "qtractorMidiEvent.h"
 
 #include <QPixmap>
@@ -71,6 +72,11 @@ public:
 	// Single note-on/off handlers.
 	void dragNoteOn(int iNote, int iVelocity = 1);
 	void dragNoteOff();
+
+	// MIDI input note-on/off handlers.
+	void midiNoteOn(int iNote, int iVelocity = 1);
+	void midiNoteOff(int iNote);
+	void midiNotesClear();
 
 protected:
 
@@ -120,7 +126,17 @@ protected slots:
 	// (Re)create the complete track view pixmap.
 	void updatePixmap(int cx, int cy);
 
+
 private:
+    struct Note {
+        int   id = -1;
+        int   velocity = -1;
+        QRect rect;
+
+        bool operator==(const Note& other) const {
+            return id == other.id;
+        }
+    };
 
 	// The logical parent binding.
 	qtractorMidiEditor *m_pEditor;
@@ -144,6 +160,9 @@ private:
 	int    m_iNoteOn;
 	int    m_iNoteVel;
 	QRect  m_rectNote;
+
+	// List of MIDI input notes for showing highlight.
+    QList<Note> m_midiNotes;
 };
 
 

@@ -67,8 +67,8 @@ public:
 	// Event notifications.
 	void notifyMmcEvent(qtractorMmcEvent *pMmcEvent)
 		{ emit mmcEvent(pMmcEvent); }
-	void notifyCtlEvent(qtractorCtlEvent *pCtlEvent)
-		{ emit ctlEvent(pCtlEvent); }
+	void notifyCtlEvent(const qtractorCtlEvent& ctle)
+		{ emit ctlEvent(ctle); }
 	void notifySppEvent(int iSppCmd, unsigned short iSongPos)
 		{ emit sppEvent(iSppCmd, iSongPos); }
 	void notifyClkEvent(float fTempo)
@@ -80,7 +80,7 @@ signals:
 	
 	// Event signals.
 	void mmcEvent(qtractorMmcEvent *pMmcEvent);
-	void ctlEvent(qtractorCtlEvent *pCtlEvent);
+	void ctlEvent(qtractorCtlEvent ctlEvent);
 	void sppEvent(int iSppCmd, unsigned short iSongPos);
 	void clkEvent(float fTempo);
 	void inpEvent(unsigned short flags);

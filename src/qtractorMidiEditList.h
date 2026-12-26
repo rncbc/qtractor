@@ -23,6 +23,7 @@
 #define __qtractorMidiEditList_h
 
 #include "qtractorScrollView.h"
+#include "qtractorCtlEvent.h"
 
 #include <QPainterPath>
 #include <QPixmap>
@@ -68,6 +69,11 @@ public:
 	// Piano keyboard note-on/off handlers.
 	void dragNoteOn(int iNote, int iVelocity = 1, bool bForce = false);
 	void dragNoteOff();
+
+	// MIDI input note-on/off handlers.
+	void midiNoteOn(int iNote, int iVelocity = 1);
+	void midiNoteOff(int iNote);
+	void midiNotesClear();
 
 protected:
 
@@ -115,6 +121,15 @@ protected slots:
 	void updatePixmap(int cx, int cy);
 
 private:
+    struct Note {
+        int id = -1;
+        int velocity = -1;
+        QPainterPath path;
+
+        bool operator==(const Note& other) const {
+            return id == other.id;
+        }
+    };
 
 	// The logical parent binding.
 	qtractorMidiEditor *m_pEditor;
@@ -138,6 +153,9 @@ private:
 	int    m_iNoteVel;
 
 	QPainterPath  m_pathNote;
+
+	// List of MIDI input notes for showing highlight.
+    QList<Note> m_midiNotes;
 };
 
 

@@ -354,8 +354,8 @@ qtractorMainForm::qtractorMainForm (
 			SIGNAL(mmcEvent(qtractorMmcEvent *)),
 			SLOT(midiMmcNotify(qtractorMmcEvent *)));
 		QObject::connect(pMidiEngineProxy,
-			SIGNAL(ctlEvent(qtractorCtlEvent *)),
-			SLOT(midiCtlNotify(qtractorCtlEvent *)));
+			SIGNAL(ctlEvent(qtractorCtlEvent)),
+			SLOT(midiCtlNotify(qtractorCtlEvent)));
 		QObject::connect(pMidiEngineProxy,
 			SIGNAL(sppEvent(int, unsigned short)),
 			SLOT(midiSppNotify(int, unsigned short)));
@@ -9312,10 +9312,9 @@ void qtractorMainForm::midiMmcNotify ( qtractorMmcEvent *pMmcEvent )
 
 
 // Custom controller event handler.
-void qtractorMainForm::midiCtlNotify ( qtractorCtlEvent *pCtlEvent )
+void qtractorMainForm::midiCtlNotify ( qtractorCtlEvent ctlEvent )
 {
-	if (pCtlEvent == nullptr)
-		return;
+	qtractorCtlEvent *pCtlEvent = &ctlEvent;
 
 #ifdef CONFIG_DEBUG
 	QString sCtlText(tr("MIDI CTL: %1, Channel %2, Param %3, Value %4")
@@ -9399,8 +9398,6 @@ void qtractorMainForm::midiCtlNotify ( qtractorCtlEvent *pCtlEvent )
 			}
 		}
 	}
-
-	delete pCtlEvent;
 }
 
 

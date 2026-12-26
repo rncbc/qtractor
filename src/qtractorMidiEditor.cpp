@@ -932,6 +932,24 @@ qtractorClip *qtractorMidiEditor::clip (void) const
 // Editing sequence accessor.
 void qtractorMidiEditor::setMidiClip ( qtractorMidiClip *pMidiClip )
 {
+    // Clean up existing connection.
+    if (m_pMidiClip 
+            && m_pMidiClip->track() 
+            && m_pMidiClip->track()->session() 
+            && m_pMidiClip->track()->session()->midiEngine()) {
+        qtractorMidiEngineProxy *pProxy = m_pMidiClip->track()->session()->midiEngine()->proxy();
+        if (pProxy) {
+            QObject::disconnect(pProxy,
+                    SIGNAL(ctlEvent(qtractorCtlEvent)),
+                    this,
+                    SLOT(ctlEventSlot(qtractorCtlEvent)));
+        }
+    }
+
+    // Clean up existing highlighted notes.
+    m_pEditList->midiNotesClear();
+    m_pEditView->midiNotesClear();
+
 	// So, this is the brand new object to edit...
 	m_pMidiClip = pMidiClip;
 
@@ -968,6 +986,16 @@ void qtractorMidiEditor::setMidiClip ( qtractorMidiClip *pMidiClip )
 					}
 				}
 			}
+
+            if (pSession) {
+                qtractorMidiEngine *pEngine = pSession->midiEngine();
+                if (pEngine && pEngine->proxy()) {
+                    QObject::connect(pEngine->proxy(),
+                            SIGNAL(ctlEvent(qtractorCtlEvent)),
+                            this,
+                            SLOT(ctlEventSlot(qtractorCtlEvent)));
+                }
+            }
 		}
 		// And the last but not least...
 		qtractorMidiSequence *pSeq = m_pMidiClip->sequence();
@@ -1683,6 +1711,16 @@ void qtractorMidiEditor::verticalSplitterSlot (void)
 		m_pMidiClip->setEditorVerticalSizes(m_pVSplitter->sizes());
 }
 
+void qtractorMidiEditor::ctlEventSlot(qtractorCtlEvent ctlEvent) {
+    if (ctlEvent.type() == qtractorMidiEvent::NOTEON) {
+        m_pEditList->midiNoteOn(ctlEvent.param(), ctlEvent.value());
+        m_pEditView->midiNoteOn(ctlEvent.param(), ctlEvent.value());
+    }
+    else if (ctlEvent.type() == qtractorMidiEvent::NOTEOFF) {
+        m_pEditList->midiNoteOff(ctlEvent.param());
+        m_pEditView->midiNoteOff(ctlEvent.param());
+    }
+}
 
 // Tell whether we can undo last command...
 bool qtractorMidiEditor::canUndo (void) const
