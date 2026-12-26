@@ -252,7 +252,7 @@ void qtractorMidiEditView::dragNoteOn ( int iNote, int iVelocity )
 }
 
 
-// Single note-on handler.
+// Single note-off handler.
 void qtractorMidiEditView::dragNoteOff (void)
 {
 	if (m_iNoteOn < 0)
@@ -264,6 +264,98 @@ void qtractorMidiEditView::dragNoteOff (void)
 	qtractorScrollView::viewport()->update(
 		QRect(contentsToViewport(m_rectNote.topLeft()),
 		m_rectNote.size()));
+}
+
+
+// MIDI input note-on handler.
+void qtractorMidiEditView::midiNoteOn ( int iNote, int iVelocity )
+{
+    if (iNote < 0) {
+        return;
+    }
+
+    int index = -1;
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        const Note& note = iter.next();
+        if (note.id == iNote) {
+            if (note.velocity >= iVelocity)
+                return;
+
+            index = m_midiNotes.indexOf(note);
+            break;
+        }
+    }
+
+    QWidget *pViewport = qtractorScrollView::viewport();
+    const int wk = pViewport->width();
+    const int hk = m_pEditor->editList()->itemHeight();
+    const int xk = qtractorScrollView::contentsX();
+    const int yk = ((127 - iNote) * hk) + 1;
+
+    QRect rect = QRect(xk, yk, wk, hk);
+
+    if (index >= 0) {
+        Note& note = m_midiNotes[index];
+        note.velocity = iVelocity;
+        note.rect = rect;
+    } else {
+        Note note;
+        note.id = iNote;
+        note.velocity = iVelocity;
+        note.rect = rect;
+        m_midiNotes.append(note);
+    }
+
+    qtractorScrollView::viewport()->update(
+        QRect(contentsToViewport(rect.topLeft()),
+        rect.size()));
+}
+
+
+// MIDI input note-off handler.
+void qtractorMidiEditView::midiNoteOff ( int iNote )
+{
+    if (iNote < 0) {
+        return;
+    }
+
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        const Note& note = iter.next();
+        if (note.id == iNote) {
+            const int index = m_midiNotes.indexOf(note);
+            const QRect rect = note.rect;
+            m_midiNotes.removeAt(index);
+
+            qtractorScrollView::viewport()->update(
+                QRect(contentsToViewport(rect.topLeft()),
+                rect.size()));
+
+            return;
+        }
+    }
+}
+
+// MIDI input notes clear handler.
+void qtractorMidiEditView::midiNotesClear()
+{
+    if (m_midiNotes.isEmpty()) {
+        return;
+    }
+
+    QRect rect;
+    QListIterator<Note> iter = QListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        rect = rect.united(iter.next().rect);
+    }
+    m_midiNotes.clear();
+
+    if (!rect.isEmpty()) {
+        qtractorScrollView::viewport()->update(
+            QRect(contentsToViewport(rect.topLeft()),
+            rect.size()));
+    }
 }
 
 
@@ -703,6 +795,20 @@ void qtractorMidiEditView::drawContents ( QPainter& painter, const QRect& rect )
 				: QColor(120, 120, 255, 40));
 	}
 
+	// Draw MIDI input note highlights.
+	if (!m_midiNotes.isEmpty()) {
+        QListIterator<Note> iter(m_midiNotes);
+        while (iter.hasNext()) {
+            const Note& next = iter.next();
+            const QRect rect = QRect(
+                contentsToViewport(next.rect.topLeft()),
+                next.rect.size());
+            painter.fillRect(rect, next.velocity > 0
+                    ? QColor(255,   0, 120, 40)
+                    : QColor(120, 120, 255, 40));
+        }
+	}
+
 	// Draw special play/edit-head/tail headers...
 	const int cx = qtractorScrollView::contentsX();
 
@@ -748,7 +854,6 @@ void qtractorMidiEditView::contentsYMovingSlot ( int /*cx*/, int cy )
 	if (qtractorScrollView::contentsY() != cy)
 		qtractorScrollView::setContentsPos(qtractorScrollView::contentsX(), cy);
 }
-
 
 // Focus lost event.
 void qtractorMidiEditView::focusOutEvent ( QFocusEvent *pFocusEvent )

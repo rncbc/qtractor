@@ -24,6 +24,8 @@
 
 #include "qtractorMidiEvent.h"
 
+#include <QMetaType>
+
 
 //----------------------------------------------------------------------
 // qtractorCtlEvent - MIDI Control custom event.
@@ -59,6 +61,8 @@ private:
 	unsigned short m_param;
 	unsigned short m_value;
 };
+
+Q_DECLARE_METATYPE(qtractorCtlEvent)
 
 
 #endif  // __qtractorCtlEvent_h

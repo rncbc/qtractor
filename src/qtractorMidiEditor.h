@@ -27,6 +27,7 @@
 #include "qtractorMidiCursor.h"
 #include "qtractorMidiEditSelect.h"
 
+#include "qtractorCtlEvent.h"
 #include "qtractorMidiEvent.h"
 
 #include <QHash>
@@ -503,6 +504,9 @@ protected slots:
 	// Splitters moved slots.
 	void horizontalSplitterSlot();
 	void verticalSplitterSlot();
+
+    // For highlighting MIDI input notes.
+    void ctlEventSlot(qtractorCtlEvent ctlEvent);
 
 signals:
 

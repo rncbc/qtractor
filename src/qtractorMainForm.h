@@ -355,7 +355,7 @@ protected slots:
 	void audioSelfNotify();
 
 	void midiMmcNotify(qtractorMmcEvent *pMmcEvent);
-	void midiCtlNotify(qtractorCtlEvent *pCtlEvent);
+	void midiCtlNotify(qtractorCtlEvent ctlEvent);
 	void midiSppNotify(int iSppCmd, unsigned short iSongPos);
 	void midiClkNotify(float fTempo);
 	void midiInpNotify(unsigned short flags);
