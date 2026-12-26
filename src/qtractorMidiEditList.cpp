@@ -324,6 +324,14 @@ void qtractorMidiEditList::contentsYMovingSlot ( int /*cx*/, int cy )
 
 	if (qtractorScrollView::contentsY() != cy)
 		qtractorScrollView::setContentsPos(qtractorScrollView::contentsX(), cy);
+
+    // Update after scrolling.
+    QMutableListIterator<Note> iter = QMutableListIterator(m_midiNotes);
+    while (iter.hasNext()) {
+        Note& note = iter.next();
+        note.path = notePath(note.id);
+        qtractorScrollView::viewport()->update(note.path.boundingRect().toRect());
+    }
 }
 
 // Piano keyboard note-on position handler.
@@ -458,9 +466,7 @@ void qtractorMidiEditList::midiNoteOff( int iNote ) {
             const QRect rect = note.path.boundingRect().toRect();
             m_midiNotes.removeAt(index);
 
-            qtractorScrollView::viewport()->update(
-                QRect(contentsToViewport(rect.topLeft()),
-                rect.size()));
+            qtractorScrollView::viewport()->update(rect);
 
             return;
         }
