@@ -267,8 +267,8 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
         while (iter.hasNext()) {
             const Note& next = iter.next();
             painter.fillPath(next.path, next.velocity > 0
-                    ? QColor(255,   0, 120, 40)
-                    : QColor(120, 120, 255, 40));
+                    ? QColor(255,   0, 120, 120)
+                    : QColor(120, 120, 255, 120));
         }
 	}
 
