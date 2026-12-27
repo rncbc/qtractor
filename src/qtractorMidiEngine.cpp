@@ -1918,8 +1918,12 @@ void qtractorMidiEngine::capture ( snd_seq_event_t *pEv )
 				// Track input monitoring...
 				qtractorMidiMonitor *pMidiMonitor
 					= static_cast<qtractorMidiMonitor *> (pTrack->monitor());
-				if (pMidiMonitor)
-					pMidiMonitor->enqueue(type, value);
+				if (pMidiMonitor) {
+					const unsigned char note
+						= (type == qtractorMidiEvent::NOTEON || type == qtractorMidiEvent::NOTEOFF)
+							? (unsigned char) (param & 0x7f) : 0xff;
+					pMidiMonitor->enqueue(type, value, 0, note);
+				}
 				// Output monitoring on record...
 				if (bMonitor) {
 					pMidiBus = static_cast<qtractorMidiBus *> (pTrack->outputBus());
