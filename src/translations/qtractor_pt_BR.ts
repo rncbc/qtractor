@@ -14881,7 +14881,7 @@ Edição do começo/tamanho dos marcadores (azul) definem a mudança de velocida
         <translation>Locais</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2567"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2591"/>
         <source>LV2 Presets Directory</source>
         <translation>Pasta de pré configurações LV2</translation>
     </message>
@@ -14961,7 +14961,7 @@ Edição do começo/tamanho dos marcadores (azul) definem a mudança de velocida
         <translation>Formato padrão de arquivo de sessão (extensão)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2821"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2845"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>Arquivos de modelo de sessão (*.qtr *.qts *.%1)</translation>
     </message>
@@ -14986,7 +14986,7 @@ Edição do começo/tamanho dos marcadores (azul) definem a mudança de velocida
         <translation>Para habilitar o salvamento automático da sessão (recuperação de dados)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2818"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2842"/>
         <source>Session Template</source>
         <translation>Modelo de Sessão</translation>
     </message>
@@ -15131,16 +15131,16 @@ Edição do começo/tamanho dos marcadores (azul) definem a mudança de velocida
         <translation>Sempre mostra o endereço completo dos arquivos de sessão carregados</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2744"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2768"/>
         <source>Messages Font</source>
         <translation>Fonte das Mensagens</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1831"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2040"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2629"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2776"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2822"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1854"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2063"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2653"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2800"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2846"/>
         <source>All files (*.*)</source>
         <translation>Todos os arquivos (*.*)</translation>
     </message>
@@ -15200,7 +15200,7 @@ Edição do começo/tamanho dos marcadores (azul) definem a mudança de velocida
         <translation>&amp;Arquivo (pulso):</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2775"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2799"/>
         <source>Log files (*.%1)</source>
         <translation>Arquivos de Diário de Bordo (*.%1)</translation>
     </message>
@@ -15469,7 +15469,7 @@ Você quer mesmo manter as alterações?</translation>
         <translation>Sempre exibe saídas padrão de captura (stdout/stderr) na janela de mensagens</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2772"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2796"/>
         <source>Messages Log</source>
         <translation>Mensagens do Diário de Bordo</translation>
     </message>
@@ -15589,28 +15589,28 @@ Você quer mesmo manter as alterações?</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1830"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1895"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1853"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1918"/>
         <source>Theme files (*.%1)</source>
         <translation>Arquivos de tema (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1842"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1865"/>
         <source>Open Custom Theme</source>
         <translation>Abrir tema personalizado</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1906"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1929"/>
         <source>Save Custom Theme</source>
         <translation>Salvar tema personalizado</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1962"/>
         <source>Delete Custom Theme</source>
         <translation>Excluir tema personalizado</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1963"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15623,27 +15623,27 @@ Are you sure ?</source>
 Tem certeza?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2036"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2059"/>
         <source>Open Style Sheet</source>
         <translation>Abrir folha de estilo</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2039"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2062"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>Arquivos de folha de estilo (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2086"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2109"/>
         <source>Icons Theme Directory</source>
         <translation>Diretório do tema de ícones</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2619"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2643"/>
         <source>Plug-in Blacklist</source>
         <translation>Lista de Plugins malditos</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2628"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2652"/>
         <source>Plug-in files (*.%1)</source>
         <translation>Arquivos de Plug-in(*.%1)</translation>
     </message>
@@ -15663,7 +15663,7 @@ Tem certeza?</translation>
         <translation>&amp;Exibição</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2283"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2307"/>
         <source>Plug-in Directory</source>
         <translation>Pasta de Efeitos</translation>
     </message>

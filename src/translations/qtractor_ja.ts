@@ -15814,28 +15814,28 @@ Do you want to apply the changes?</source>
         <translation>メトロノームのBeat用の音声ファイル</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1830"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1895"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1853"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1918"/>
         <source>Theme files (*.%1)</source>
         <translation>テーマファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1842"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1865"/>
         <source>Open Custom Theme</source>
         <translation>カスタムテーマを開く</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1906"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1929"/>
         <source>Save Custom Theme</source>
         <translation>カスタムテーマを保存</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1962"/>
         <source>Delete Custom Theme</source>
         <translation>カスタムテーマを削除</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1963"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15848,17 +15848,17 @@ Are you sure ?</source>
 よろしいですか？</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2036"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2059"/>
         <source>Open Style Sheet</source>
         <translation>スタイル シートを開く</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2039"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2062"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>スタイル シート ファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2086"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2109"/>
         <source>Icons Theme Directory</source>
         <translation>アイコン テーマ ディレクトリ</translation>
     </message>
@@ -15873,56 +15873,56 @@ Are you sure ?</source>
         <translation>MIDIメーターの色</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2283"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2307"/>
         <source>Plug-in Directory</source>
         <translation>プラグインディレクトリー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2567"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2591"/>
         <source>LV2 Presets Directory</source>
         <translation>LV2プリセットディレクトリー</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2619"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2643"/>
         <source>Plug-in Blacklist</source>
         <translation>プラグインのブラックリスト</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2628"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2652"/>
         <source>Plug-in files (*.%1)</source>
         <translation>プラグインファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2744"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2768"/>
         <source>Messages Font</source>
         <translation>メッセージのフォント</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2772"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2796"/>
         <source>Messages Log</source>
         <translation>メッセージログ</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2775"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2799"/>
         <source>Log files (*.%1)</source>
         <translation>ログファイル (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1831"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2040"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2629"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2776"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2822"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1854"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2063"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2653"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2800"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2846"/>
         <source>All files (*.*)</source>
         <translation>全ファイル (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2818"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2842"/>
         <source>Session Template</source>
         <translation>セッションのテンプレート</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2821"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2845"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>セッションのテンプレートファイル(*.qtr *.qts *.%1)</translation>
     </message>

@@ -15812,28 +15812,28 @@ Vill du tillämpa ändringarna?</translation>
         <translation>Ljudfil för övriga taktslag</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1830"/>
-        <location filename="../qtractorOptionsForm.cpp" line="1895"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1853"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1918"/>
         <source>Theme files (*.%1)</source>
         <translation>Temafiler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1842"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1865"/>
         <source>Open Custom Theme</source>
         <translation>Öppna anpassat tema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1906"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1929"/>
         <source>Save Custom Theme</source>
         <translation>Spara anpassat tema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1939"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1962"/>
         <source>Delete Custom Theme</source>
         <translation>Ta bort anpassat tema</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1940"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1963"/>
         <source>About to delete custom theme:
 
 &quot;%1&quot;
@@ -15846,26 +15846,26 @@ Are you sure ?</source>
 Är du säker?</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2036"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2059"/>
         <source>Open Style Sheet</source>
         <translation>Öppna stilmall</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2039"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2062"/>
         <source>Style Sheet files (*.%1)</source>
         <translation>Stilmallar (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="1831"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2040"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2629"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2776"/>
-        <location filename="../qtractorOptionsForm.cpp" line="2822"/>
+        <location filename="../qtractorOptionsForm.cpp" line="1854"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2063"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2653"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2800"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2846"/>
         <source>All files (*.*)</source>
         <translation>Alla filer (*.*)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2086"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2109"/>
         <source>Icons Theme Directory</source>
         <translation>Mapp för ikontema</translation>
     </message>
@@ -15880,47 +15880,47 @@ Are you sure ?</source>
         <translation>Färg för MIDI-mätare</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2283"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2307"/>
         <source>Plug-in Directory</source>
         <translation>Mapp för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2567"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2591"/>
         <source>LV2 Presets Directory</source>
         <translation>Mapp för LV2-förinställningar</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2619"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2643"/>
         <source>Plug-in Blacklist</source>
         <translation>Spärrlista för insticksmoduler</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2628"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2652"/>
         <source>Plug-in files (*.%1)</source>
         <translation>Filer för insticksmoduler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2744"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2768"/>
         <source>Messages Font</source>
         <translation>Teckensnitt för meddelanden</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2772"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2796"/>
         <source>Messages Log</source>
         <translation>Meddelandelogg</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2775"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2799"/>
         <source>Log files (*.%1)</source>
         <translation>Loggfiler (*.%1)</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2818"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2842"/>
         <source>Session Template</source>
         <translation>Sessionsmall</translation>
     </message>
     <message>
-        <location filename="../qtractorOptionsForm.cpp" line="2821"/>
+        <location filename="../qtractorOptionsForm.cpp" line="2845"/>
         <source>Session template files (*.qtr *.qts *.%1)</source>
         <translation>Sessionsmallar (*.qtr *.qts *.%1)</translation>
     </message>

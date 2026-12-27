@@ -1717,6 +1717,19 @@ bool qtractorOptionsForm::loadCustomThemeFile ( const QString& sFilename )
 		sIconsTheme = QFileInfo(dir.filePath(sIconsTheme)).canonicalFilePath();
 	settings.endGroup();
 
+	// Load in-line color theme palette...
+	if (!sColorTheme.isEmpty()) {
+		QPalette pal;
+		if (!qtractorPaletteForm::namedPalette(
+				&m_pOptions->settings(), sColorTheme, pal, true)) {
+			if (qtractorPaletteForm::loadNamedPalette(
+					&settings, sColorTheme, pal)) {
+				qtractorPaletteForm::saveNamedPalette(
+					&m_pOptions->settings(), sColorTheme, pal);
+			}
+		}
+	}
+
 	resetCustomColorThemes(sColorTheme);
 	resetCustomStyleThemes(sStyleTheme);
 
@@ -1765,6 +1778,16 @@ bool qtractorOptionsForm::saveCustomThemeFile ( const QString& sFilename ) const
 	settings.setValue(CustomStyleSheetKey, sStyleSheet);
 	settings.setValue(CustomIconsThemeKey, sIconsTheme);
 	settings.endGroup();
+
+	// Save color theme palette in-line...
+	if (!sColorTheme.isEmpty()) {
+		QPalette pal;
+		if (qtractorPaletteForm::namedPalette(
+				&m_pOptions->settings(), sColorTheme, pal, true)) {
+			qtractorPaletteForm::saveNamedPalette(
+				&settings, sColorTheme, pal);
+		}
+	}
 
 	return true;
 }
@@ -2149,15 +2172,16 @@ void qtractorOptionsForm::updateCustomThemes (void)
 {
 	const QString& sName
 		= m_ui.CustomThemeNameComboBox->currentText().trimmed();
+	const bool iIndex
+		= m_ui.CustomThemeNameComboBox->findText(sName);
 	const bool bExists
-		= (m_ui.CustomThemeNameComboBox->findText(sName) >= 0);
+		= (iIndex >= 0);
 	const bool bValid
-		= (m_ui.CustomThemeNameComboBox->currentIndex() > 0);
+		= (iIndex > 0);
 
 	m_ui.CustomThemeSaveToolButton->setEnabled(
-		!sName.isEmpty() && (!bExists || m_iDirtyCustomTheme > 0));
-	m_ui.CustomThemeDeleteToolButton->setEnabled(
-		bExists && bValid);
+		!sName.isEmpty() && (!bExists || (bValid && m_iDirtyCustomTheme > 0)));
+	m_ui.CustomThemeDeleteToolButton->setEnabled(bValid);
 }
 
 
