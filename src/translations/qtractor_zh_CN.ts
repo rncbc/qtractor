@@ -42,16 +42,16 @@ Audio:	%1 channels, %2 Hz</source>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2874"/>
         <location filename="../qtractorAudioEngine.cpp" line="3135"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4085"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4632"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4089"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4636"/>
         <source>%1 In</source>
         <translation>%1 输入</translation>
     </message>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2883"/>
         <location filename="../qtractorAudioEngine.cpp" line="3135"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4094"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4632"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4098"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4636"/>
         <source>%1 Out</source>
         <translation>%1 输出</translation>
     </message>
@@ -708,8 +708,8 @@ MIDI：	</translation>
         <translation>叠加录音</translation>
     </message>
     <message>
-        <location filename="../qtractorMidiEngine.cpp" line="4087"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4096"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4091"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4100"/>
         <location filename="../qtractorTrack.cpp" line="718"/>
         <source>%1 Volume</source>
         <translation>%1 音量</translation>
@@ -724,8 +724,8 @@ MIDI：	</translation>
     <message>
         <location filename="../qtractorAudioEngine.cpp" line="2878"/>
         <location filename="../qtractorAudioEngine.cpp" line="2887"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4089"/>
-        <location filename="../qtractorMidiEngine.cpp" line="4098"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4093"/>
+        <location filename="../qtractorMidiEngine.cpp" line="4102"/>
         <location filename="../qtractorTrack.cpp" line="724"/>
         <source>%1 Pan</source>
         <translation>%1 声像</translation>
@@ -9483,7 +9483,7 @@ Do you want to apply the changes?</source>
 <context>
     <name>qtractorMidiEditList</name>
     <message>
-        <location filename="../qtractorMidiEditList.cpp" line="213"/>
+        <location filename="../qtractorMidiEditList.cpp" line="270"/>
         <source>C%1</source>
         <translation></translation>
     </message>

@@ -6,6 +6,10 @@ ChangeLog
 
 GIT HEAD
 
+- MIDI clip editor (aka. piano-roll) virtual keyboard now showing
+  multi-note highlighting on real-time input (via MIDI Monitor; by
+  G3N-es). (EXPERIMENTAL)
+
 - A new custom theme preset manager has been added to the Options
   dialog (View/Options.../Display/Custom): a named theme preset
   bundles custom color palette, widget style, style sheet and icons
