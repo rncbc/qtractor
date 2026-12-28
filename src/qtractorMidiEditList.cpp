@@ -60,7 +60,7 @@ qtractorMidiEditList::qtractorMidiEditList (
 	m_iNoteVel = -1;
 	m_iNotesMask[0] = 0;
 	m_iNotesMask[1] = 0;
-	m_iTimerId = qtractorScrollView::startTimer(30);
+	m_iTimerId = qtractorScrollView::startTimer(100);
 
 	qtractorScrollView::setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 	qtractorScrollView::setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -334,7 +334,7 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
 				if (n != m_iNoteOn) {
 					const unsigned char vel = pMidiMonitor->note(n);
 					if (vel > 0) {
-						const int alpha = 64 + (int(vel) * 156) / 127;
+						const int alpha = 64 + (int(vel) * 88) / 127;
 						painter.fillPath(notePath(n), QColor(255, 0, 120, alpha));
 					}
 				}
