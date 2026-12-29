@@ -4,6 +4,30 @@ Qtractor - An Audio/MIDI multi-track sequencer
 ChangeLog
 
 
+1.7.2  2026-12-29  An End-Of-Year'26 Release.
+
+- MIDI clip editor (aka. piano-roll) virtual keyboard now showing
+  multi-note highlighting on real-time input (via MIDI Monitor; by
+  G3N-es).
+
+- A new custom theme preset manager has been added to the Options
+  dialog (View/Options.../Display/Custom): a named theme preset
+  bundles custom color palette, widget style, style sheet and icons
+  theme into a portable .qth file, which can be saved, loaded and
+  deleted from the theme preset manager.
+
+- Fixed MIDI Bank MSB select mode not respected during playback.
+
+- Fixed MP3 audio file seek positioning.
+
+- Fixed crash that occurred when maximizing an audio clip editor
+  window with the thumbnail view visible, then reopening it after
+  moving the clip from its original location in the main view.
+
+- Fixed crash when zooming in the audio editor, specially when
+  dealing with short audio files.
+
+
 1.7.1  2026-12-19  An Early-Winter'26 Release.
 
 - Added a minimum recording duration of 24 ticks for MIDI notes.

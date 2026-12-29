@@ -25,8 +25,12 @@
 #include "qtractorMidiEditor.h"
 #include "qtractorMidiEditView.h"
 
+#include "qtractorMidiClip.h"
+#include "qtractorTrack.h"
+
 #include <QApplication>
 
+#include <QTimerEvent>
 #include <QResizeEvent>
 #include <QMouseEvent>
 #include <QKeyEvent>
@@ -54,6 +58,9 @@ qtractorMidiEditList::qtractorMidiEditList (
 
 	m_iNoteOn  = -1;
 	m_iNoteVel = -1;
+	m_iNotesMask[0] = 0;
+	m_iNotesMask[1] = 0;
+	m_iTimerId = qtractorScrollView::startTimer(100);
 
 	qtractorScrollView::setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 	qtractorScrollView::setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -145,6 +152,56 @@ void qtractorMidiEditList::resizeEvent ( QResizeEvent *pResizeEvent )
 {
 	qtractorScrollView::resizeEvent(pResizeEvent);
 	updateContents();
+}
+
+void qtractorMidiEditList::timerEvent ( QTimerEvent *pTimerEvent )
+{
+	if (pTimerEvent->timerId() == m_iTimerId) {
+		quint64 iMask[2] = { 0, 0 };
+		qtractorMidiClip *pMidiClip = m_pEditor->midiClip();
+		qtractorTrack *pTrack = (pMidiClip ? pMidiClip->track() : nullptr);
+		qtractorMidiMonitor *pMidiMonitor = (pTrack
+			? static_cast<qtractorMidiMonitor *> (pTrack->monitor()) : nullptr);
+		if (pMidiMonitor) {
+			iMask[0] = pMidiMonitor->notesMask(0);
+			iMask[1] = pMidiMonitor->notesMask(1);
+		}
+		if (iMask[0] != m_iNotesMask[0] || iMask[1] != m_iNotesMask[1]) {
+			// Auto-scroll if a newly triggered note is off-screen...
+			const quint64 iNew[2] = {
+				iMask[0] & ~m_iNotesMask[0],
+				iMask[1] & ~m_iNotesMask[1]
+			};
+			if (iNew[0] != 0 || iNew[1] != 0) {
+				qtractorMidiEditView *pEditView = m_pEditor->editView();
+				if (pEditView) {
+					const int viewTop = qtractorScrollView::contentsY();
+					const int viewBottom = viewTop + qtractorScrollView::viewport()->height();
+					for (int n = 0; n < 128; ++n) {
+						const bool bNew = (n < 64)
+							? (iNew[0] & (quint64(1) << n))
+							: (iNew[1] & (quint64(1) << (n - 64)));
+						if (bNew) {
+							const int yTop = (127 - n) * m_iItemHeight;
+							const int yBottom = yTop + m_iItemHeight;
+							if (yTop < viewTop || yBottom > viewBottom) {
+								const int yCenter = yTop + (m_iItemHeight >> 1);
+								pEditView->ensureVisible(
+									pEditView->contentsX(), yCenter);
+								break;
+							}
+						}
+					}
+				}
+			}
+			m_iNotesMask[0] = iMask[0];
+			m_iNotesMask[1] = iMask[1];
+			qtractorScrollView::viewport()->update();
+		}
+		return;
+	}
+
+	qtractorScrollView::timerEvent(pTimerEvent);
 }
 
 
@@ -260,6 +317,32 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
 			? QColor(255,   0, 120, 120)
 			: QColor(120, 120, 255, 120));
 	}
+	// Draw live MIDI input notes...
+	if (m_iNotesMask[0] != 0 || m_iNotesMask[1] != 0) {
+		qtractorMidiClip *pMidiClip = m_pEditor->midiClip();
+		qtractorTrack *pTrack = (pMidiClip ? pMidiClip->track() : nullptr);
+		qtractorMidiMonitor *pMidiMonitor = (pTrack
+			? static_cast<qtractorMidiMonitor *> (pTrack->monitor()) : nullptr);
+		if (pMidiMonitor) {
+			const int cy = qtractorScrollView::contentsY();
+			const int ch = qtractorScrollView::contentsHeight() - cy;
+			const int h  = qtractorScrollView::viewport()->height();
+			const int q0 = (cy / m_iItemHeight);
+			int n = 127 - q0;
+			int y = q0 * m_iItemHeight - cy;
+			while (y < h && y < ch && n >= 0) {
+				if (n != m_iNoteOn) {
+					const unsigned char vel = pMidiMonitor->note(n);
+					if (vel > 0) {
+						const int alpha = 64 + (int(vel) * 88) / 127;
+						painter.fillPath(notePath(n), QColor(255, 0, 120, alpha));
+					}
+				}
+				y += m_iItemHeight;
+				--n;
+			}
+		}
+	}
 
 	// Draw note/drum names above the highlight when panel is widened...
 	const int w = qtractorScrollView::viewport()->width();
@@ -280,7 +363,11 @@ void qtractorMidiEditList::drawContents ( QPainter& painter, const QRect& rect )
 		int n = 127 - q0;
 		int y = q0 * m_iItemHeight - cy;
 		while (y < h && y < ch && n >= 0) {
-			painter.setPen(n == m_iNoteOn ? Qt::white : Qt::darkGray);
+			const bool bNoteOn = (n == m_iNoteOn
+				|| (n < 64
+					? (m_iNotesMask[0] & (quint64(1) << n)) != 0
+					: (m_iNotesMask[1] & (quint64(1) << (n - 64))) != 0));
+			painter.setPen(bNoteOn ? Qt::white : Qt::darkGray);
 			const QString sName = m_pEditor->noteName(n);
 			const QString sStd  = qtractorMidiEditor::defaultNoteName(n, false);
 			QString sLabel = sName;

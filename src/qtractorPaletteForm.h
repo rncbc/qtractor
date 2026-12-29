@@ -73,6 +73,11 @@ public:
 	static void addNamedPaletteConf(
 		QSettings *settings, const QString& name, const QString& filename);
 
+	static bool loadNamedPalette(
+		QSettings *settings, const QString& name, QPalette& pal);
+	static bool saveNamedPalette(
+		QSettings *settings, const QString& name, const QPalette& pal);
+
 	static QPalette::ColorRole colorRole(const QString& name);
 
 	class PaletteModel;
@@ -113,11 +118,6 @@ protected:
 		const QString& name, const QString& filename, QPalette& pal);
 	static bool saveNamedPaletteConf(
 		const QString& name, const QString& filename, const QPalette& pal);
-
-	static bool loadNamedPalette(
-		QSettings *settings, const QString& name, QPalette& pal);
-	static bool saveNamedPalette(
-		QSettings *settings, const QString& name, const QPalette& pal);
 
 	void updateNamedPaletteList();
 	void updateGenerateButton();
