@@ -46,7 +46,13 @@ public:
 
 	// Monitor enqueue methods.
 	void enqueue(qtractorMidiEvent::EventType type,
-		unsigned char val, unsigned long tick = 0);
+		unsigned char val, unsigned long tick = 0, unsigned char note = 0xff);
+
+	// Monitor active note velocity accessor.
+	unsigned char note(unsigned char iNote) const
+		{ return m_notes[iNote & 0x7f]; }
+	quint64 notesMask(int i) const
+		{ return m_notesMask[i & 1]; }
 
 	// Monitor dequeue methods.
 	float value_stamp(unsigned long iStamp);
@@ -100,6 +106,9 @@ private:
 	static unsigned int  g_iFrameSlot;
 	static unsigned int  g_iTimeSlot[2];
 	static unsigned long g_iTimeSplit;
+
+	unsigned char m_notes[128];
+	quint64       m_notesMask[2];
 };
 
 

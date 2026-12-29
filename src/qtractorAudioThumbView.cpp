@@ -106,7 +106,7 @@ void qtractorAudioThumbView::updateContents (void)
 
 	qtractorAudioEditView *pEditView = m_pEditor->editView();
 	const int cw = pSession->pixelFromFrame(iClipStart
-		+ pTimeScale->frameFromPixel(pEditView->contentsWidth() + 1)) - x0;
+		+ pTimeScale->frameFromPixel(pEditView->contentsWidth())) - x0 + 1;
 
 	m_pixmap = QPixmap(cw, h);
 	m_pixmap.fill(QFrame::palette().base().color());
@@ -494,6 +494,19 @@ void qtractorAudioThumbView::keyPressEvent ( QKeyEvent *pKeyEvent )
 	default:
 		QFrame::keyPressEvent(pKeyEvent);
 		break;
+	}
+}
+
+
+// Handle zoom with mouse wheel.
+void qtractorAudioThumbView::wheelEvent ( QWheelEvent *pWheelEvent )
+{
+	if (pWheelEvent->modifiers() & Qt::ControlModifier) {
+		const int delta = pWheelEvent->angleDelta().y();
+		if (delta > 0)
+			m_pEditor->zoomIn();
+		else
+			m_pEditor->zoomOut();
 	}
 }
 

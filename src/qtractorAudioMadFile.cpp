@@ -191,9 +191,11 @@ bool qtractorAudioMadFile::input (void)
 
 	long iRead = ::fread(pReadStart, 1, iReadSize, m_pFile);
 	if (iRead > 0) {
-		// Update the input offset, as for next time...
-		m_curr.iInputOffset += iRead;
-		// Time to add some frame mapping, on each 3rd iteration...
+		// Time to add some frame mapping, on each 3rd iteration:
+		// the buffer starts with any remaining bytes followed by
+		// the newly read ones, so map the output position to the
+		// real file offset of the buffer start rather than past
+		// the read data...
 		g_mutex.lock();
 		if ((++m_curr.iDecodeCount % 3) == 0 && (m_pFrameList->count() < 1
 			|| m_pFrameList->last().iOutputOffset < m_curr.iOutputOffset)) {
@@ -202,6 +204,8 @@ bool qtractorAudioMadFile::input (void)
 				m_curr.iOutputOffset,
 				m_curr.iDecodeCount));
 		}
+		// Update the input offset, as for next time...
+		m_curr.iInputOffset += iRead;
 		g_mutex.unlock();
 		// Add some decode buffer guard...
 		if (iRead < (int) iReadSize) {

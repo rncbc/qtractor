@@ -74,7 +74,7 @@ qtractorMidiMonitor::~qtractorMidiMonitor (void)
 
 // Monitor enqueue method.
 void qtractorMidiMonitor::enqueue ( qtractorMidiEvent::EventType type,
-	unsigned char val, unsigned long tick )
+	unsigned char val, unsigned long tick, unsigned char note )
 {
 	// Check whether this is a scheduled value...
 	if (m_iTimeStart < tick && g_iTimeSlot[1] > 0) {
@@ -97,6 +97,19 @@ void qtractorMidiMonitor::enqueue ( qtractorMidiEvent::EventType type,
 		// as a non-enqueued direct value...
 		if (m_item.value < val && type == qtractorMidiEvent::NOTEON)
 			m_item.value = val;
+		// Track active note-on/off state...
+		if ((note & 0x80) == 0) {
+			const int idx = (note >> 6);
+			const quint64 bit = (quint64(1) << (note & 0x3f));
+			if (type == qtractorMidiEvent::NOTEON && val > 0) {
+				m_notes[note] = val;
+				m_notesMask[idx] |= bit;
+			} else if (type == qtractorMidiEvent::NOTEOFF
+				|| (type == qtractorMidiEvent::NOTEON && val == 0)) {
+				m_notes[note] = 0;
+				m_notesMask[idx] &= ~bit;
+			}
+		}
 		// Increment direct count.
 		++(m_item.count);
 		// Done direct.
@@ -165,6 +178,11 @@ void qtractorMidiMonitor::clear (void)
 		m_pQueue[i].value = 0;
 		m_pQueue[i].count = 0;
 	}
+
+	// Reset active note-on/off state...
+	m_notesMask[0] = m_notesMask[1] = 0;
+	for (unsigned int i = 0; i < 128; ++i)
+		m_notes[i] = 0;
 
 	// Reset metering stamps as well...
 	m_fValue = 0.0f;
