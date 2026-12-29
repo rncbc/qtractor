@@ -381,6 +381,9 @@ public:
 	QString sCustomStyleSheet;
 	QString sCustomIconsTheme;
 
+	QString sCustomThemeDir;
+	QString sCustomTheme;
+
 	// OSC options.
 	bool bOscServer;
 	int  iOscServerPort;

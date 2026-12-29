@@ -22,6 +22,7 @@
 #ifndef __qtractorMidiEditList_h
 #define __qtractorMidiEditList_h
 
+#include "qtractorMidiMonitor.h"
 #include "qtractorScrollView.h"
 
 #include <QPainterPath>
@@ -34,6 +35,7 @@ class qtractorMidiEditor;
 class QResizeEvent;
 class QMouseEvent;
 class QKeyEvent;
+class QTimerEvent;
 
 
 //----------------------------------------------------------------------------
@@ -76,6 +78,9 @@ protected:
 
 	// Resize event handler.
 	void resizeEvent(QResizeEvent *pResizeEvent);
+
+	// Timer event handler.
+	void timerEvent(QTimerEvent *pTimerEvent);
 
 	// Draw the time scale.
 	void drawContents(QPainter& painter, const QRect& rect);
@@ -136,6 +141,10 @@ private:
 	// The current note being keyed on.
 	int    m_iNoteOn;
 	int    m_iNoteVel;
+
+	// Live MIDI input monitor state.
+	int      m_iTimerId;
+	quint64  m_iNotesMask[2];
 
 	QPainterPath  m_pathNote;
 };
