@@ -40,6 +40,7 @@
 #include <QLabel>
 #include <QList>
 #include <QRegularExpression>
+#include <QStyleOptionButton>
 
 #include <algorithm>
 
@@ -773,6 +774,7 @@ void qtractorPluginSelectForm::updateTagCloud (void)
 	int iShown = 0;
 	bool bPrevWasActive = false;
 
+// Sustituye el bucle dentro de qtractorPluginSelectForm::updateTagCloud() por este:
 	for (const auto& pair : sortedTags) {
 		const QString& sTag = pair.second;
 		const bool bActive = m_selectedTags.contains(sTag);
@@ -806,11 +808,18 @@ void qtractorPluginSelectForm::updateTagCloud (void)
 		pBtn->blockSignals(true);
 		pBtn->setIcon(bActive ? iconLedOn : iconLedOff);
 		pBtn->setIconSize(QSize(12, 12));
-		pBtn->setMinimumWidth(0);
 		pBtn->setText(bActive ? sTag : QString("%1: %2").arg(sTag).arg(pair.first));
-		pBtn->adjustSize();
-		pBtn->setMinimumWidth(pBtn->sizeHint().width());
 		pBtn->setChecked(bActive);
+
+		QStyleOptionButton opt;
+		opt.initFrom(pBtn);
+		const QFontMetrics fm = pBtn->fontMetrics();
+		const int iTextWidth = fm.horizontalAdvance(pBtn->text());
+		const int iIconWidth = pBtn->icon().isNull() ? 0 : (pBtn->iconSize().width() + 4);
+		const int iMargin = pBtn->style()->pixelMetric(QStyle::PM_ButtonMargin, &opt, pBtn)
+			+ pBtn->style()->pixelMetric(QStyle::PM_DefaultFrameWidth, &opt, pBtn) * 2;
+		pBtn->setFixedWidth(iTextWidth + iIconWidth + iMargin + 6);
+
 		pBtn->blockSignals(false);
 
 		pLayout->insertWidget(pLayout->count() - 1, pBtn);
