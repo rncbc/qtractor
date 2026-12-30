@@ -199,25 +199,30 @@ qtractorPluginSelectForm::qtractorPluginSelectForm ( QWidget *pParent )
 
 	m_pTagInfoLabel = new QLabel(m_pTagBarContainer);
 	m_pTagInfoLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-	m_pTagInfoLabel->setContentsMargins(4, 0, 4, 0);
+	m_pTagInfoLabel->setContentsMargins(6, 0, 6, 0);
+	m_pTagInfoLabel->setAutoFillBackground(true);
+	QPalette pal = m_pTagInfoLabel->palette();
+	pal.setColor(QPalette::Window, QColor(255, 220, 0, 153));
+	pal.setColor(QPalette::WindowText, QColor(0, 0, 0, 153));
+	m_pTagInfoLabel->setPalette(pal);
 	QFont infoFont = font();
 	if (infoFont.pointSize() > 1)
 		infoFont.setPointSize(infoFont.pointSize() - 1);
 	else if (infoFont.pixelSize() > 1)
 		infoFont.setPixelSize(infoFont.pixelSize() - 1);
 	m_pTagInfoLabel->setFont(infoFont);
-	m_pTagInfoLabel->setEnabled(false);
 	m_pTagInfoLabel->hide();
 
 	pBarLayout->addWidget(m_pTagLeftBtn);
 	pBarLayout->addWidget(m_pTagScrollArea, 1);
 	pBarLayout->addWidget(m_pTagRightBtn);
-	pBarLayout->addWidget(m_pTagInfoLabel, 1);
+	pBarLayout->addWidget(m_pTagInfoLabel);
+	pBarLayout->addStretch();
 
 	if (QVBoxLayout *pMainLayout = qobject_cast<QVBoxLayout *>(layout())) {
 		int iTableIndex = pMainLayout->indexOf(m_ui.PluginListView);
 		if (iTableIndex >= 0) {
-			pMainLayout->insertWidget(iTableIndex, pTagBarContainer);
+			pMainLayout->insertWidget(iTableIndex, m_pTagBarContainer);
 			pMainLayout->setStretchFactor(m_ui.PluginListView, 1);
 		}
 	}
@@ -798,6 +803,9 @@ void qtractorPluginSelectForm::updateTagCloud (
 
 		styleTagButton(pBtn, m_pTagCloudWidget);
 		pBtn->setText(QString("#%1").arg(sTag));
+		pBtn->setToolTip(pair.first == 1
+			? tr("1 plugin")
+			: tr("%1 plugins").arg(pair.first));
 
 		QStyleOptionButton opt;
 		opt.initFrom(pBtn);

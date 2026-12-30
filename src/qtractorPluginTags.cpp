@@ -165,11 +165,6 @@ static void qtractor_infer_name_tags (
 
 		// Pianos and keyboards
 		{ "piano",        "piano" },
-		{ "ep ",          "piano" },
-		{ " ep",          "piano" },
-		{ "ep-",          "piano" },
-		{ "-ep",          "piano" },
-		{ "(ep)",         "piano" },
 		{ "rhodes",       "piano" },
 		{ "wurl",         "piano" },
 		{ "clavi",        "piano" },
@@ -263,6 +258,11 @@ static void qtractor_infer_name_tags (
 	static const QRegularExpression rxComp(QStringLiteral("\\bcomp\\b"));
 	if (!cleanTags.contains("compressor") && rxComp.match(sLowerName).hasMatch())
 		cleanTags.append("compressor");
+
+	// Match standalone "ep" word for Electric Piano (avoids "Step", "Sweep", "Deep")
+	static const QRegularExpression rxEp(QStringLiteral("\\bep\\b"));
+	if (!cleanTags.contains("piano") && rxEp.match(sLowerName).hasMatch())
+		cleanTags.append("piano");
 }
 // --- PHASE B2: Hierarchy, conflicts and disambiguation ---
 static void qtractor_resolve_tag_hierarchy (
@@ -313,8 +313,9 @@ static void qtractor_resolve_tag_hierarchy (
 	if (cleanTags.contains("analyser"))
 		qtractor_prepend_unique_tag(cleanTags, "utility");
 
-	// Add 'melodic' if it is a synth/sampler/piano and not a drum machine
-	if ((cleanTags.contains("synth") || cleanTags.contains("sampler")
+	// Add 'melodic' only if it is an actual melodic instrument (not an effect)
+	if (cleanTags.contains("instrument")
+		&& (cleanTags.contains("synth") || cleanTags.contains("sampler")
 			|| cleanTags.contains("piano"))
 		&& !cleanTags.contains("drum"))
 	{

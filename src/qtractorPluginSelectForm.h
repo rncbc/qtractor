@@ -29,6 +29,7 @@
 #include <QHash>
 #include <QScrollArea>
 
+class QLabel;
 
 //----------------------------------------------------------------------------
 // qtractorPluginSelectForm -- UI wrapper form.
@@ -62,7 +63,7 @@ protected slots:
 	void scanned(int iPercent);
 	void stabilize();
 	void accept();
-	void tagToggled(bool bChecked);
+	void tagClicked();
 	void scrollTagsLeft();
 	void scrollTagsRight();
 	void pluginContextMenu(const QPoint& pos);
@@ -75,11 +76,12 @@ private:
 	qtractorPluginList *m_pPluginList;
 
 	QList<QTreeWidgetItem *> m_selectedItems;
-	void updateTagCloud();
-	QSet<QString> m_selectedTags;
+	void updateTagCloud(const QSet<QString>& activeTags, bool bHasFreeText);
+	QWidget *m_pTagBarContainer;
 	QWidget *m_pTagCloudWidget;
 	QScrollArea *m_pTagScrollArea;
 	QHash<QString, QPushButton *> m_tagButtons;
+	QLabel *m_pTagInfoLabel;
 	QToolButton *m_pTagLeftBtn;
 	QToolButton *m_pTagRightBtn;
 };
