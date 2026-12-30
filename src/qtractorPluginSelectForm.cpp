@@ -839,6 +839,9 @@ void qtractorPluginSelectForm::updateTagCloud (
 		} else if (!bAnyTagInRows) {
 			m_pTagInfoLabel->setText(
 				tr("Info: Rescan plugins to populate tags."));
+		} else if (iRowCount < 4) {
+			m_pTagInfoLabel->setText(
+				tr("Info: All available tags applied."));
 		} else {
 			m_pTagInfoLabel->setText(
 				tr("Info: Use the search box to narrow down results."));
