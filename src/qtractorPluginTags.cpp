@@ -154,6 +154,8 @@ static void qtractor_infer_name_tags (
 		{ "sfizz",        "sfz" },
 		{ "liquidsfz",    "sfz" },
 		{ "drum",         "drum" },
+		{ "lsp sampler",  "drum" },
+		{ "lsp multi-sampler",  "drum" },
 		{ "fabla",        "drum" },
 		{ "drumlabooh",   "drum" },
 		{ "geonkick",     "drum" },
@@ -221,9 +223,7 @@ static void qtractor_infer_name_tags (
 		{ "modular",      "rack" },
 		{ "patchbay",     "patchbay" },
 		{ "patch-bay",    "patchbay" },
-		{ "matrix",       "patchbay" },
 		{ "router",       "patchbay" },
-		{ "splitter",     "patchbay" },
 		{ "mixer",        "patchbay" },
 
 		// Advanced stereo imaging
@@ -312,6 +312,11 @@ static void qtractor_resolve_tag_hierarchy (
 	// An analyser is a type of utility
 	if (cleanTags.contains("analyser"))
 		qtractor_prepend_unique_tag(cleanTags, "utility");
+
+	// Carla rack/patchbay host plugins belong to utility rather than fx
+	if (sLowerName.contains("carla-"))
+		qtractor_prepend_unique_tag(cleanTags, "utility");
+
 
 	// Add 'melodic' only if it is an actual melodic instrument (not an effect)
 	if (cleanTags.contains("instrument")

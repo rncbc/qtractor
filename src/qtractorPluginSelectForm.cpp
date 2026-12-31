@@ -439,8 +439,8 @@ void qtractorPluginSelectForm::typeHintChanged ( int iTypeHint )
 #endif
 	qtractorPluginFactory *pPluginFactory
 		= qtractorPluginFactory::getInstance();
-	if (pPluginFactory && pPluginFactory->typeHint() != /* g3n antes: typeHint ahora:*/qtractorPluginType::Any) {
-		pPluginFactory->setTypeHint(/* g3n antes: typeHint ahora:*/qtractorPluginType::Any);
+	if (pPluginFactory && pPluginFactory->typeHint() != qtractorPluginType::Any) {
+		pPluginFactory->setTypeHint(qtractorPluginType::Any);
 		pPluginFactory->clear();
 	}
 
@@ -680,7 +680,7 @@ void qtractorPluginSelectForm::accept (void)
 static int tagPriority ( const QString& sTag )
 {
 	static const QStringList s_curatedTags = {
-		"instrument", "midi", "fx", "utility",
+		"instrument", "fx", "midi", "utility",
 		"synth", "sampler", "melodic", "drum",
 		"harmony", "arp", "sequencer", "router", "filter", "modulator", "pitch",
 		"eq", "reverb", "delay", "chorus",
@@ -839,7 +839,7 @@ void qtractorPluginSelectForm::updateTagCloud (
 		} else if (!bAnyTagInRows) {
 			m_pTagInfoLabel->setText(
 				tr("Info: Rescan plugins to populate tags."));
-		} else if (iRowCount < 4) {
+		} else if (iRowCount < 5) {
 			m_pTagInfoLabel->setText(
 				tr("Info: All available tags applied."));
 		} else {
@@ -869,6 +869,12 @@ void qtractorPluginSelectForm::tagClicked (void)
 
 	pLineEdit->setText(sCurrent);
 	pLineEdit->setFocus();
+	pLineEdit->deselect();
+	pLineEdit->setCursorPosition(sCurrent.length());
+
+	if (qtractorOptions *pOptions = qtractorOptions::getInstance())
+		pOptions->saveComboBoxHistory(m_ui.PluginSearchComboBox);
+
 }
 
 void qtractorPluginSelectForm::scrollTagsLeft (void)
