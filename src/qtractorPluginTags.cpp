@@ -313,6 +313,10 @@ static void qtractor_resolve_tag_hierarchy (
 	if (cleanTags.contains("analyser"))
 		qtractor_prepend_unique_tag(cleanTags, "utility");
 
+	// Spatial plug-ins are utilities for Qtractor's search taxonomy
+	if (cleanTags.contains("spatial"))
+		qtractor_prepend_unique_tag(cleanTags, "utility");
+
 	// Carla rack/patchbay host plugins belong to utility rather than fx
 	if (sLowerName.contains("carla-"))
 		qtractor_prepend_unique_tag(cleanTags, "utility");
@@ -364,7 +368,6 @@ static void qtractor_infer_midi_tags (
 		// Harmony, Scales & Chords
 		{ "scale",     "harmony" },
 		{ "chord",     "harmony" },
-		{ "unison",    "harmony" },
 		{ "harmoniz",  "harmony" },
 		{ "voicing",   "harmony" },
 
@@ -380,7 +383,7 @@ static void qtractor_infer_midi_tags (
 
 		// Dynamics & Articulation
 		{ "velocity",  "velocity" },
-		{ "legato",    "pedal" },
+		{ "legato",    "legato" },
 		{ "pedal",     "pedal" },
 		{ "sostenuto", "pedal" },
 		{ "sustain",   "pedal" },
@@ -414,8 +417,7 @@ static void qtractor_infer_midi_tags (
 
 		// Monitoring & Diagnostics
 		{ "monitor",   "monitor" },
-		{ "meter",     "monitor" },
-		{ "log",       "monitor" }
+		{ "meter",     "monitor" }
 	};
 
 	qtractor_apply_tag_rules(cleanTags, sLowerName, midiNameRules);

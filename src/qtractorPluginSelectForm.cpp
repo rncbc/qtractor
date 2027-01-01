@@ -682,10 +682,10 @@ static int tagPriority ( const QString& sTag )
 	static const QStringList s_curatedTags = {
 		"instrument", "fx", "midi", "utility",
 		"synth", "sampler", "melodic", "drum",
-		"harmony", "arp", "sequencer", "router", "filter", "modulator", "pitch",
-		"eq", "reverb", "delay", "chorus",
+		"harmony", "arp", "sequencer", "router",
+		"eq", "reverb", "delay", "chorus", "pitch",
 		"compressor", "limiter", "amp", "guitar",
-		"analyser", "monitor"
+		"filter", "modulator", "analyser", "spatial", "monitor"
 	};
 	return s_curatedTags.indexOf(sTag);
 }
