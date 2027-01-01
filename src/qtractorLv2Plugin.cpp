@@ -1,7 +1,7 @@
 // qtractorLv2Plugin.cpp
 //
 /****************************************************************************
-   Copyright (C) 2005-2026, rncbc aka Rui Nuno Capela. All rights reserved.
+   Copyright (C) 2005-2027, rncbc aka Rui Nuno Capela. All rights reserved.
 
    This program is free software; you can redistribute it and/or
    modify it under the terms of the GNU General Public License
@@ -942,14 +942,391 @@ static LV2_ControlInputPort_Change_Status qtractor_lv2_port_change_request (
 
 #include <QResizeEvent>
 
+#ifdef CONFIG_LV2_UI_X11
+#include <QAbstractNativeEventFilter>
+#include <QDragEnterEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
+#include <QMimeData>
+#include <xcb/xcb.h>
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+#include <QX11Info>
+#elif QT_VERSION >= QT_VERSION_CHECK(6, 2, 0) && QT_CONFIG(xcb)
+#include <QtGui/qguiapplication_platform.h>
+#endif
+
+// Relay XDND messages to the embedded native UI. The source retains
+// ownershipof XdndSelection, so the UI can request data directly from it.
+class qtractorLv2Plugin::XdndBridge : public QAbstractNativeEventFilter
+{
+public:
+
+	XdndBridge ( QWidget *pWidget, WId wid )
+		: m_pWidget(pWidget), m_wid(wid), m_pXcbConnection(nullptr),
+		  m_iProxy(XCB_WINDOW_NONE), m_iSource(XCB_WINDOW_NONE),
+		  m_iTarget(XCB_WINDOW_NONE), m_iDestination(XCB_WINDOW_NONE),
+		  m_iAccepted(XCB_ATOM_NONE), m_bQtDrag(false)
+	{
+	#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0) && QT_CONFIG(xcb)
+		const QNativeInterface::QX11Application *pX11
+			= qApp->nativeInterface<QNativeInterface::QX11Application> ();
+		m_pXcbConnection = (pX11 ? pX11->connection() : nullptr);
+	#elif QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+		m_pXcbConnection = (QX11Info::isPlatformX11() ? QX11Info::connection() : nullptr);
+	#endif
+		if (m_pXcbConnection == nullptr)
+			return;
+		const char *aszNames[] = {
+			"XdndAware", "XdndProxy", "XdndEnter", "XdndPosition",
+			"XdndLeave", "XdndDrop", "XdndStatus", "XdndFinished",
+			"XdndTypeList", "XdndActionList", "XdndActionDescription",
+			"XdndSelection", "text/uri-list", "XdndActionCopy",
+			"XdndActionMove", "XdndActionLink"
+		};
+		for (unsigned int i = 0; i < AtomCount; ++i) {
+			xcb_intern_atom_cookie_t cookie = ::xcb_intern_atom(
+				m_pXcbConnection, 0, ::strlen(aszNames[i]), aszNames[i]);
+			xcb_intern_atom_reply_t *pReply
+				= ::xcb_intern_atom_reply(m_pXcbConnection, cookie, nullptr);
+			if (pReply) {
+				m_aiAtoms[i] = pReply->atom;
+				::free(pReply);
+			} else {
+				m_aiAtoms[i] = XCB_ATOM_NONE;
+			}
+		}
+		qApp->installNativeEventFilter(this);
+	}
+
+	~XdndBridge (void)
+	{
+		if (m_pXcbConnection == nullptr)
+			return;
+		qApp->removeNativeEventFilter(this);
+		if (m_iTarget != XCB_WINDOW_NONE) {
+			xcb_client_message_event_t event = {};
+			event.response_type = XCB_CLIENT_MESSAGE;
+			event.format = 32;
+			event.window = m_iTarget;
+			event.type = m_aiAtoms[Leave];
+			event.data.data32[0] = m_iProxy;
+			send(m_iDestination, event);
+		}
+		if (m_iProxy != XCB_WINDOW_NONE)
+			::xcb_destroy_window(m_pXcbConnection, m_iProxy);
+		::xcb_flush(m_pXcbConnection);
+	}
+
+	bool nativeEventFilter ( const QByteArray& eventType, void *pMessage,
+	#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+		qintptr */*pResult*/ )
+	#else
+		long */*pResult*/ )
+	#endif
+	{
+		if (m_pXcbConnection == nullptr)
+			return false;
+		if (eventType != "xcb_generic_event_t")
+			return false;
+		xcb_generic_event_t *pEvent
+			= static_cast<xcb_generic_event_t *> (pMessage);
+		if ((pEvent->response_type & 0x7f) != XCB_CLIENT_MESSAGE)
+			return false;
+		xcb_client_message_event_t *pClient
+			= reinterpret_cast<xcb_client_message_event_t *> (pEvent);
+		if (pClient->format != 32)
+			return false;
+		// Replies go to our proxy source. Restore the host target ID for
+		// the original source's XDND state machine.
+		if (m_iProxy != XCB_WINDOW_NONE && pClient->window == m_iProxy
+			&& (pClient->type == m_aiAtoms[Status]
+				|| pClient->type == m_aiAtoms[Finished])) {
+			if (m_bQtDrag && pClient->data.data32[0] == m_iTarget) {
+				if (pClient->type == m_aiAtoms[Status])
+					m_iAccepted = (pClient->data.data32[1] & 1)
+						? pClient->data.data32[4] : XCB_ATOM_NONE;
+				else
+					clear();
+			} else if (m_iSource != XCB_WINDOW_NONE
+				&& pClient->data.data32[0] == m_iTarget) {
+				xcb_client_message_event_t event = *pClient;
+				event.window = m_iSource;
+				event.data.data32[0] = m_pWidget->internalWinId();
+				send(m_iSource, event);
+				if (pClient->type == m_aiAtoms[Finished])
+					clear();
+			}
+			return true;
+		}
+
+		if (pClient->window != m_pWidget->internalWinId())
+			return false;
+		if (pClient->type == m_aiAtoms[Enter]) {
+			clear();
+			const unsigned int iVersion = pClient->data.data32[1] >> 24;
+			if (iVersion < 3 || !m_wid)
+				return false;
+			const xcb_window_t iTarget = xcb_window_t(
+				reinterpret_cast<quintptr> (m_wid));
+			const xcb_atom_t iVersionAtom = propertyValue(iTarget, m_aiAtoms[Aware]);
+			if (iVersionAtom < 3 || !createProxy(pClient->window))
+				return false;
+			m_iTarget = iTarget;
+			m_iDestination = iTarget;
+			const xcb_window_t iProxy = propertyValue(iTarget, m_aiAtoms[Proxy]);
+			if (iProxy != XCB_WINDOW_NONE
+				&& propertyValue(iProxy, m_aiAtoms[Proxy]) == iProxy)
+				m_iDestination = iProxy;
+			m_iSource = pClient->data.data32[0];
+			copyProperty(m_iSource, m_iProxy, m_aiAtoms[TypeList]);
+			copyProperty(m_iSource, m_iProxy, m_aiAtoms[ActionList]);
+			copyProperty(m_iSource, m_iProxy, m_aiAtoms[ActionDescription]);
+			xcb_client_message_event_t event = *pClient;
+			event.window = m_iTarget;
+			event.data.data32[0] = m_iProxy;
+			event.data.data32[1] = (event.data.data32[1] & 0x00ffffff)
+				| (uint32_t(qMin(iVersion, qMin(5u, unsigned(iVersionAtom)))) << 24);
+			send(m_iDestination, event);
+			return true;
+		}
+		if (pClient->type != m_aiAtoms[Position]
+			&& pClient->type != m_aiAtoms[Leave]
+			&& pClient->type != m_aiAtoms[Drop])
+			return false;
+		if (m_iSource == XCB_WINDOW_NONE || pClient->data.data32[0] != m_iSource)
+			return false;
+		xcb_client_message_event_t event = *pClient;
+		event.window = m_iTarget;
+		event.data.data32[0] = m_iProxy;
+		send(m_iDestination, event);
+		if (pClient->type == m_aiAtoms[Leave])
+			clear();
+		return true;
+	}
+
+	// Qt handles drags within the application without sending XDND messages.
+	// Reuse Qt's selection owner and forward the URI-list to the native UI.
+	bool dragDrop ( QDropEvent *pEvent, QEvent::Type type )
+	{
+		if (m_pXcbConnection == nullptr)
+			return false;
+		if (pEvent->source() == nullptr)
+			return false;
+		if (!pEvent->mimeData()->hasUrls())
+			return false;
+		if (type == QEvent::DragEnter) {
+			clear();
+			xcb_get_selection_owner_cookie_t cookie
+				= ::xcb_get_selection_owner(m_pXcbConnection, m_aiAtoms[Selection]);
+			xcb_get_selection_owner_reply_t *pReply
+				= ::xcb_get_selection_owner_reply(m_pXcbConnection, cookie, nullptr);
+			const xcb_window_t iOwner = (pReply ? pReply->owner : XCB_WINDOW_NONE);
+			::free(pReply);
+			const xcb_window_t iTarget = xcb_window_t(
+				reinterpret_cast<quintptr> (m_wid));
+			const uint32_t iVersion = propertyValue(iTarget, m_aiAtoms[Aware]);
+			if (!iOwner || iVersion < 3 || !createProxy(m_pWidget->winId()))
+				return false;
+			m_bQtDrag = true;
+			xcb_atom_t aiActions[3];
+			unsigned int iActions = 0;
+			if (pEvent->possibleActions() & Qt::CopyAction)
+				aiActions[iActions++] = m_aiAtoms[ActionCopy];
+			if (pEvent->possibleActions() & Qt::MoveAction)
+				aiActions[iActions++] = m_aiAtoms[ActionMove];
+			if (pEvent->possibleActions() & Qt::LinkAction)
+				aiActions[iActions++] = m_aiAtoms[ActionLink];
+			::xcb_change_property(m_pXcbConnection, XCB_PROP_MODE_REPLACE,
+				m_iProxy, m_aiAtoms[ActionList], XCB_ATOM_ATOM, 32,
+				iActions, aiActions);
+			::xcb_delete_property(m_pXcbConnection, m_iProxy,
+				m_aiAtoms[ActionDescription]);
+			m_iTarget = m_iDestination = iTarget;
+			const xcb_window_t iProxy = propertyValue(iTarget, m_aiAtoms[Proxy]);
+			if (iProxy && propertyValue(iProxy, m_aiAtoms[Proxy]) == iProxy)
+				m_iDestination = iProxy;
+			xcb_client_message_event_t event = {};
+			event.response_type = XCB_CLIENT_MESSAGE;
+			event.format = 32;
+			event.window = m_iTarget;
+			event.type = m_aiAtoms[Enter];
+			event.data.data32[0] = m_iProxy;
+			event.data.data32[1] = qMin(5u, unsigned(iVersion)) << 24;
+			event.data.data32[2] = m_aiAtoms[UriList];
+			send(m_iDestination, event);
+			pEvent->acceptProposedAction();
+		}
+		if (!m_bQtDrag)
+			return false;
+		xcb_client_message_event_t event = {};
+		event.response_type = XCB_CLIENT_MESSAGE;
+		event.format = 32;
+		event.window = m_iTarget;
+		event.data.data32[0] = m_iProxy;
+		if (type == QEvent::Drop) {
+			event.type = m_aiAtoms[m_iAccepted ? Drop : Leave];
+			send(m_iDestination, event);
+			if (m_iAccepted)
+				acceptAction(pEvent, m_iAccepted);
+			clear();
+			return true;
+		}
+		// XDND positions use native root coordinates, including on HiDPI.
+		xcb_query_pointer_cookie_t cookie
+			= ::xcb_query_pointer(m_pXcbConnection, m_pWidget->winId());
+		xcb_query_pointer_reply_t *pReply
+			= ::xcb_query_pointer_reply(m_pXcbConnection, cookie, nullptr);
+		if (!pReply)
+			return false;
+		event.type = m_aiAtoms[Position];
+		event.data.data32[2] = (uint32_t(uint16_t(pReply->root_x)) << 16)
+			| uint16_t(pReply->root_y);
+		::free(pReply);
+		const Qt::DropAction action = pEvent->proposedAction();
+		event.data.data32[4] = m_aiAtoms[action == Qt::MoveAction
+			? ActionMove : action == Qt::LinkAction ? ActionLink : ActionCopy];
+		send(m_iDestination, event);
+		if (type == QEvent::DragMove) {
+			pEvent->ignore();
+			if (m_iAccepted)
+				acceptAction(pEvent, m_iAccepted);
+		}
+		return true;
+	}
+
+	bool dragLeave (void)
+	{
+		if (!m_bQtDrag)
+			return false;
+		xcb_client_message_event_t event = {};
+		event.response_type = XCB_CLIENT_MESSAGE;
+		event.format = 32;
+		event.window = m_iTarget;
+		event.type = m_aiAtoms[Leave];
+		event.data.data32[0] = m_iProxy;
+		send(m_iDestination, event);
+		clear();
+		return true;
+	}
+
+protected:
+
+	enum AtomIndex {
+		Aware, Proxy, Enter, Position, Leave, Drop, Status, Finished,
+		TypeList, ActionList, ActionDescription, Selection, UriList,
+		ActionCopy, ActionMove, ActionLink, AtomCount
+	};
+
+	void acceptAction ( QDropEvent *pEvent, xcb_atom_t iAction )
+	{
+		if (iAction != m_aiAtoms[ActionCopy] && iAction != m_aiAtoms[ActionMove]
+			&& iAction != m_aiAtoms[ActionLink])
+			return;
+		const Qt::DropAction action = (iAction == m_aiAtoms[ActionMove]
+			? Qt::MoveAction : iAction == m_aiAtoms[ActionLink]
+			? Qt::LinkAction : Qt::CopyAction);
+		if (pEvent->possibleActions() & action) {
+			pEvent->setDropAction(action);
+			pEvent->accept();
+		}
+	}
+
+	void clear ()
+	{
+		m_iAccepted = XCB_ATOM_NONE;
+		m_bQtDrag = false;
+		m_iSource = m_iTarget = m_iDestination = XCB_WINDOW_NONE;
+	}
+
+	bool createProxy ( xcb_window_t iWindow )
+	{
+		if (m_iProxy != XCB_WINDOW_NONE)
+			return true;
+		xcb_get_geometry_cookie_t cookie = ::xcb_get_geometry(m_pXcbConnection, iWindow);
+		xcb_get_geometry_reply_t *pReply
+			= ::xcb_get_geometry_reply(m_pXcbConnection, cookie, nullptr);
+		if (!pReply)
+			return false;
+		const xcb_window_t iRoot = pReply->root;
+		::free(pReply);
+		m_iProxy = ::xcb_generate_id(m_pXcbConnection);
+		::xcb_create_window(m_pXcbConnection, XCB_COPY_FROM_PARENT, m_iProxy,
+			iRoot, 0, 0, 1, 1, 0, XCB_WINDOW_CLASS_INPUT_ONLY,
+			XCB_COPY_FROM_PARENT, 0, nullptr);
+		return true;
+	}
+
+	uint32_t propertyValue ( xcb_window_t iWindow, xcb_atom_t iAtom )
+	{
+		xcb_get_property_cookie_t cookie = ::xcb_get_property(m_pXcbConnection,
+			0, iWindow, iAtom, XCB_GET_PROPERTY_TYPE_ANY, 0, 1);
+		xcb_get_property_reply_t *pReply
+			= ::xcb_get_property_reply(m_pXcbConnection, cookie, nullptr);
+		uint32_t iValue = 0;
+		if (pReply) {
+			if (pReply->format == 32 && ::xcb_get_property_value_length(pReply) >= 4)
+				::memcpy(&iValue, ::xcb_get_property_value(pReply), 4);
+			::free(pReply);
+		}
+		return iValue;
+	}
+
+	void copyProperty ( xcb_window_t iFrom, xcb_window_t iTo, xcb_atom_t iAtom )
+	{
+		// Clear old values before copying properties for the new source.
+		::xcb_delete_property(m_pXcbConnection, iTo, iAtom);
+		xcb_get_property_cookie_t cookie = ::xcb_get_property(m_pXcbConnection,
+			0, iFrom, iAtom, XCB_GET_PROPERTY_TYPE_ANY, 0, 65536);
+		xcb_get_property_reply_t *pReply
+			= ::xcb_get_property_reply(m_pXcbConnection, cookie, nullptr);
+		if (!pReply)
+			return;
+		if (pReply->type != XCB_ATOM_NONE && !pReply->bytes_after) {
+			::xcb_change_property(m_pXcbConnection, XCB_PROP_MODE_REPLACE,
+				iTo, iAtom, pReply->type, pReply->format, pReply->value_len,
+				::xcb_get_property_value(pReply));
+		}
+		::free(pReply);
+	}
+
+	void send ( xcb_window_t iWindow, const xcb_client_message_event_t& event )
+	{
+		::xcb_send_event(m_pXcbConnection, 0, iWindow, XCB_EVENT_MASK_NO_EVENT,
+			reinterpret_cast<const char *> (&event));
+		::xcb_flush(m_pXcbConnection);
+	}
+
+private:
+
+	QWidget *m_pWidget;
+	WId m_wid;
+
+	xcb_connection_t *m_pXcbConnection;
+	xcb_window_t m_iProxy, m_iSource, m_iTarget, m_iDestination;
+	xcb_atom_t m_aiAtoms[AtomCount];
+	xcb_atom_t m_iAccepted;
+	bool m_bQtDrag;
+};
+
+#endif	// CONFIG_LV2_UI_X11
+
+
 class qtractorLv2Plugin::EventFilter : public QObject
 {
 public:
 
 	// Constructor.
-	EventFilter(qtractorLv2Plugin *pLv2Plugin, QWidget *pQtWidget)
+	EventFilter(qtractorLv2Plugin *pLv2Plugin, QWidget *pQtWidget, WId wid)
 		: QObject(), m_pLv2Plugin(pLv2Plugin), m_pQtWidget(pQtWidget)
+	#ifdef CONFIG_LV2_UI_X11
+		, m_pXdndBridge(wid ? new XdndBridge(pQtWidget, wid) : nullptr)
+	#endif
 		{ m_pQtWidget->installEventFilter(this); }
+
+#ifdef CONFIG_LV2_UI_X11
+	// Destructor.
+	virtual ~EventFilter() { if (m_pXdndBridge) delete m_pXdndBridge; }
+#endif
 
 	bool eventFilter(QObject *pObject, QEvent *pEvent)
 	{
@@ -971,6 +1348,19 @@ public:
 					m_pLv2Plugin->lv2_ui_resize(pResizeEvent->size());
 				break;
 			}
+		#ifdef CONFIG_LV2_UI_X11
+			case QEvent::DragEnter:
+			case QEvent::DragMove:
+			case QEvent::Drop:
+				if (m_pXdndBridge->dragDrop(
+						static_cast<QDropEvent *> (pEvent), pEvent->type()))
+					return true;
+				break;
+			case QEvent::DragLeave:
+				if (m_pXdndBridge->dragLeave())
+					return true;
+				break;
+		#endif
 			default:
 				break;
 			}
@@ -980,12 +1370,14 @@ public:
 	}
 
 private:
-	
 	// Instance variables.
 	qtractorLv2Plugin *m_pLv2Plugin;
 	QWidget           *m_pQtWidget;
-};
 
+#ifdef CONFIG_LV2_UI_X11
+	XdndBridge *m_pXdndBridge;
+#endif
+};
 
 #endif	// CONFIG_LV2_UI
 
@@ -1459,22 +1851,15 @@ static void qtractor_lv2_ui_gtk2_on_size_allocate (
 
 #ifdef CONFIG_LV2_UI_X11
 
-#include <xcb/xcb.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-#include <QX11Info>
-#endif
-
 static void qtractor_lv2_ui_size_hints ( WId wid, QSize& size )
 {
 	xcb_connection_t *c = nullptr;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0)
-	const QNativeInterface::QX11Application *ni
+#if QT_VERSION >= QT_VERSION_CHECK(6, 2, 0) && QT_CONFIG(xcb)
+	const QNativeInterface::QX11Application *pX11
 		= qApp->nativeInterface<QNativeInterface::QX11Application> ();
-	if (ni) c = ni->connection();
-#endif
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-	c = QX11Info::connection();
+	c = (pX11 ? pX11->connection() : nullptr);
+#elif QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+	c = (QX11Info::isPlatformX11() ? QX11Info::connection() : nullptr);
 #endif
 	if (c == nullptr)
 		return;
@@ -3666,8 +4051,9 @@ void qtractorLv2Plugin::openEditor ( QWidget *pParent )
 	if (!ui_supported && m_lv2_ui_widget && m_pQtWidget
 		&& m_lv2_ui_type == LV2_UI_TYPE_X11) {
 		// Initialize widget event filter...
-		m_pQtFilter = new EventFilter(this, m_pQtWidget);
-		m_pQtWindow = QWindow::fromWinId(WId(m_lv2_ui_widget));
+		const WId wid = WId(m_lv2_ui_widget);
+		m_pQtFilter = new EventFilter(this, m_pQtWidget, wid);
+		m_pQtWindow = QWindow::fromWinId(wid);
 	//	m_bQtDelete = true;
 		// LV2 UI resize control...
 		QSize size = m_pQtWidget->sizeHint();
@@ -3725,7 +4111,7 @@ void qtractorLv2Plugin::openEditor ( QWidget *pParent )
 		m_pQtWindow = pQtWindow;
 		// done.
 		m_pQtWidget = pQtWidget;
-		m_pQtFilter = new EventFilter(this, m_pQtWidget);
+		m_pQtFilter = new EventFilter(this, m_pQtWidget, wid);
 		m_bQtDelete = true; // owned!
 		// LV2 UI resize control...
 	//	lv2_ui_resize(QSize(alloc.width, alloc.height));
@@ -3737,7 +4123,7 @@ void qtractorLv2Plugin::openEditor ( QWidget *pParent )
 	if (ui_supported && m_lv2_ui_widget
 		&& m_lv2_ui_type != LV2_UI_TYPE_EXTERNAL) {
 		m_pQtWidget = static_cast<QWidget *> (m_lv2_ui_widget);
-		m_pQtFilter = new EventFilter(this, m_pQtWidget);
+		m_pQtFilter = new EventFilter(this, m_pQtWidget, 0);
 		m_bQtDelete = false;
 		// LV2 UI resize control...
 		QSize size = m_pQtWidget->sizeHint();
@@ -4613,6 +4999,7 @@ bool qtractorLv2Plugin::lv2_ui_instantiate (
 		QWidget *pQtWidget = new QWidget(pParent, wflags);
 		pQtWidget->setAttribute(Qt::WA_QuitOnClose, false);
 		pQtWidget->setAttribute(Qt::WA_NativeWindow);
+		pQtWidget->setAcceptDrops(true);
 		// Add/prepare some needed features...
 		if (!m_lv2_ui_no_user_resize) {
 			m_lv2_ui_resize.handle = pQtWidget;
