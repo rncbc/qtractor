@@ -300,15 +300,11 @@ void qtractorOptions::loadOptions (void)
 	// Plugin list weight options.
 	g_pluginWeights.clear();
 	m_settings.beginGroup("/PluginsListWeight");
-	const int iCount = m_settings.childKeys().count();
-	for (int i = 0; i < iCount; ++i) {
-		const QStringList& parts = m_settings.value(
-			"/Item" + QString::number(i + 1)).toString().split('\t');
-		if (parts.count() >= 3) {
-			const int iWeight = parts.at(2).toInt();
-			if (iWeight != 1)
-				g_pluginWeights.insert(parts.at(0) + '\t' + parts.at(1), iWeight);
-		}
+	const QStringList& keys = m_settings.allKeys();
+	for (const QString& sKey : keys) {
+		const int iVal = m_settings.value(sKey, 1).toInt();
+		if (iVal != 1)
+			g_pluginWeights.insert(sKey, iVal);
 	}
 	m_settings.endGroup();
 
@@ -840,13 +836,12 @@ void qtractorOptions::saveOptions (void)
 	// Plugin list weight options.
 	m_settings.beginGroup("/PluginsListWeight");
 	m_settings.remove("");
-	int iItem = 0;
 	for (auto it = g_pluginWeights.constBegin(); it != g_pluginWeights.constEnd(); ++it) {
-		m_settings.setValue("/Item" + QString::number(++iItem),
-			it.key() + '\t' + QString::number(it.value()));
+		QString sKey = it.key();
+		sKey.replace("://", ":");
+		m_settings.setValue(sKey, it.value());
 	}
 	m_settings.endGroup();
-
 
 	// Save/commit to disk.
 	m_settings.sync();
@@ -1530,19 +1525,26 @@ void qtractorOptions::saveOscActions ( QObject *pObject )
 //---------------------------------------------------------------------------
 // Plugin weight persistence helper methods.
 
+static QString normalizePluginWeightKey ( QString sKey )
+{
+	sKey.replace("://", ":");
+	return sKey;
+}
+
+
 int qtractorOptions::pluginWeight ( const QString& sKey ) const
 {
-	return g_pluginWeights.value(sKey, 1);
+	return g_pluginWeights.value(normalizePluginWeightKey(sKey), 1);
 }
 
 
 void qtractorOptions::setPluginWeight ( const QString& sKey, int iWeight )
 {
+	const QString sNormKey = normalizePluginWeightKey(sKey);
 	if (iWeight == 1)
-		g_pluginWeights.remove(sKey);
+		g_pluginWeights.remove(sNormKey);
 	else
-		g_pluginWeights.insert(sKey, iWeight);
+		g_pluginWeights.insert(sNormKey, iWeight);
 }
-
 
 // end of qtractorOptions.cpp
