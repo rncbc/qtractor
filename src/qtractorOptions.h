@@ -190,7 +190,6 @@ public:
 	QString sMidiControlDir;
 	QString sMidiSysexDir;
 	QString sPluginsDir;
-	QMap<QString, int> pluginWeights;
 
 	// Session options.
 	QString sSessionExt;

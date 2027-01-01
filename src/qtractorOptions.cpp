@@ -297,6 +297,21 @@ void qtractorOptions::loadOptions (void)
 	iDummyLv2Hash = m_settings.value("/DummyLv2Hash", 0).toInt();
 	m_settings.endGroup();
 
+	// Plugin list weight options.
+	g_pluginWeights.clear();
+	m_settings.beginGroup("/PluginsListWeight");
+	const int iCount = m_settings.childKeys().count();
+	for (int i = 0; i < iCount; ++i) {
+		const QStringList& parts = m_settings.value(
+			"/Item" + QString::number(i + 1)).toString().split('\t');
+		if (parts.count() >= 3) {
+			const int iWeight = parts.at(2).toInt();
+			if (iWeight != 1)
+				g_pluginWeights.insert(parts.at(0) + '\t' + parts.at(1), iWeight);
+		}
+	}
+	m_settings.endGroup();
+
 	// Instrument file list.
 	const QString sFilePrefix = "/File%1";
 	int iFile = 0;
@@ -676,13 +691,6 @@ void qtractorOptions::saveOptions (void)
 	m_settings.setValue("/DummyLv2Hash", iDummyLv2Hash);
 	m_settings.endGroup();
 
-	// Plugin list weight options.
-	m_settings.beginGroup("/PluginsListWeight");
-	m_settings.remove("");
-	for (auto it = g_pluginWeights.constBegin(); it != g_pluginWeights.constEnd(); ++it)
-		m_settings.setValue(it.key(), it.value());
-	m_settings.endGroup();
-
 	// Instrument file list.
 	const QString sFilePrefix = "/File%1";
 	int iFile = 0;
@@ -832,9 +840,13 @@ void qtractorOptions::saveOptions (void)
 	// Plugin list weight options.
 	m_settings.beginGroup("/PluginsListWeight");
 	m_settings.remove("");
-	for (auto it = pluginWeights.constBegin(); it != pluginWeights.constEnd(); ++it)
-		m_settings.setValue(it.key(), it.value());
+	int iItem = 0;
+	for (auto it = g_pluginWeights.constBegin(); it != g_pluginWeights.constEnd(); ++it) {
+		m_settings.setValue("/Item" + QString::number(++iItem),
+			it.key() + '\t' + QString::number(it.value()));
+	}
 	m_settings.endGroup();
+
 
 	// Save/commit to disk.
 	m_settings.sync();
