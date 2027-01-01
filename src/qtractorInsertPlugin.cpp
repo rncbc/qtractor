@@ -1,7 +1,7 @@
 // qtractorInsertPlugin.cpp
 //
 /****************************************************************************
-   Copyright (C) 2005-2026, rncbc aka Rui Nuno Capela. All rights reserved.
+   Copyright (C) 2005-2027, rncbc aka Rui Nuno Capela. All rights reserved.
    Copyright (C) 2011, Holger Dehnhardt.
 
    This program is free software; you can redistribute it and/or
@@ -453,7 +453,9 @@ const QString& qtractorMidiInsertPluginType::aboutText (void)
 // Constructors.
 qtractorAudioInsertPlugin::qtractorAudioInsertPlugin (
 	qtractorPluginList *pList, qtractorInsertPluginType *pInsertType )
-	: qtractorInsertPlugin(pList, pInsertType), m_pAudioBus(nullptr)
+	: qtractorInsertPlugin(pList, pInsertType), m_pAudioBus(nullptr),
+		m_ppDelayBuffer(nullptr), m_iDelayChannels(0),
+		m_iDelaySize(0), m_iDelayPos(0)
 {
 #ifdef CONFIG_DEBUG
 	qDebug("qtractorAudioInsertPlugin[%p] channels=%u",
@@ -563,6 +565,17 @@ void qtractorAudioInsertPlugin::setChannels ( unsigned short iChannels )
 		m_pLatencyParam = nullptr;
 	}
 
+	// Release the old delay history before changing the channel layout...
+	if (m_ppDelayBuffer) {
+		for (unsigned short i = 0; i < m_iDelayChannels; ++i)
+			delete [] m_ppDelayBuffer[i];
+		delete [] m_ppDelayBuffer;
+		m_ppDelayBuffer = nullptr;
+		m_iDelayChannels = 0;
+		m_iDelaySize = 0;
+		m_iDelayPos = 0;
+	}
+
 	// Set new instance number...
 	setInstances(iInstances);
 	if (iInstances < 1) {
@@ -583,6 +596,13 @@ void qtractorAudioInsertPlugin::setChannels ( unsigned short iChannels )
 	m_pLatencyParam->setDefaultValue(m_fLatencyValue); // Restore!
 	m_pLatencyParam->setValue(m_fLatencyValue, false); //
 	addParam(m_pLatencyParam);
+
+	// Include one extra frame so the maximum delay and zero delay both fit.
+	m_iDelaySize = (pAudioEngine->sampleRate() << 1) + 1;
+	m_iDelayChannels = iChannels;
+	m_ppDelayBuffer = new float * [m_iDelayChannels];
+	for (unsigned short i = 0; i < m_iDelayChannels; ++i)
+		m_ppDelayBuffer[i] = new float [m_iDelaySize];
 
 	// Audio bus name -- it must be unique...
 	int iBusName = 1;
@@ -639,6 +659,9 @@ void qtractorAudioInsertPlugin::deactivate (void)
 void qtractorAudioInsertPlugin::process (
 	float **ppIBuffer, float **ppOBuffer, unsigned int nframes )
 {
+	if (nframes == 0)
+		return;
+
 	if (m_pAudioBus == nullptr)
 		return;
 
@@ -670,7 +693,39 @@ void qtractorAudioInsertPlugin::process (
 
 	const float fDry = m_pDryGainParam->value();
 	const float fWet = m_pWetGainParam->value();
-	(*m_pfnProcessDryWet)(ppOBuffer, ppIBuffer, nframes, iChannels, fDry, fWet);
+
+	// Delay the dry path to match the external return. Keep history even
+	// at zero delay so a live latency change can use preceding samples.
+	const unsigned int iLatency
+		= (m_pLatencyParam ? (unsigned int) m_pLatencyParam->value() : 0);
+	const unsigned int iMaxDelay
+		= (m_iDelaySize > 0 ? m_iDelaySize - 1 : 0);
+	const unsigned int iDelay
+		= (iLatency >= iMaxDelay ? iMaxDelay : iLatency);
+	if (iDelay > 0 && m_ppDelayBuffer) {
+		const unsigned int iDelayPos = m_iDelayPos;
+		for (unsigned short i = 0; i < iChannels; ++i) {
+			float *pXBuffer = m_ppDelayBuffer[i];
+			float *pIBuffer = ppIBuffer[i];
+			float *pOBuffer = ppOBuffer[i];
+			unsigned int iPos = iDelayPos;
+			for (unsigned int n = 0; n < nframes; ++n) {
+				pXBuffer[iPos] = pIBuffer[n];
+				if (iDelay > 0) {
+					const unsigned int iRead
+						= (iPos >= iDelay ? iPos - iDelay
+						: m_iDelaySize - (iDelay - iPos));
+					pOBuffer[n] = fDry * pXBuffer[iRead] + fWet * pOBuffer[n];
+				}
+				if (++iPos >= m_iDelaySize)
+					iPos = 0;
+			}
+			m_iDelayPos = iPos;
+		}
+	} else {
+		(*m_pfnProcessDryWet)(ppOBuffer, ppIBuffer, nframes,
+			iChannels, fDry, fWet);
+	}
 
 //	m_pAudioBus->process_commit(nframes);
 }

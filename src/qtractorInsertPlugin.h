@@ -1,7 +1,7 @@
 // qtractorInsertPlugin.h
 //
 /****************************************************************************
-   Copyright (C) 2005-2026, rncbc aka Rui Nuno Capela. All rights reserved.
+   Copyright (C) 2005-2027, rncbc aka Rui Nuno Capela. All rights reserved.
    Copyright (C) 2011, Holger Dehnhardt.
 
    This program is free software; you can redistribute it and/or
@@ -24,7 +24,6 @@
 #define __qtractorInsertPlugin_h
 
 #include "qtractorPlugin.h"
-
 
 // Forward declarations.
 class qtractorAudioBus;
@@ -184,6 +183,12 @@ private:
 
 	LatencyParam *m_pLatencyParam;
 	float         m_fLatencyValue;
+
+	// Per-channel dry delay history, with a shared write position.
+	float **m_ppDelayBuffer;
+	unsigned short m_iDelayChannels;
+	unsigned int m_iDelaySize;
+	unsigned int m_iDelayPos;
 
 	// Custom optimized processors.
 	void (*m_pfnProcessGain)(float **, unsigned int,
