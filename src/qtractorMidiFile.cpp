@@ -1312,8 +1312,8 @@ void qtractorMidiFile::writeNode (
 		writeInt(4);
 		writeInt(pNode->beatsPerBar, 1);    // Numerator.
 		writeInt(pNode->beatDivisor, 1);    // Denominator.
-		writeInt(32, 1);                    // MIDI clocks per metronome click.
-		writeInt(4, 1);                     // 32nd notes per quarter.
+		writeInt(24, 1);                    // MIDI clocks per metronome click.
+		writeInt(8, 1);                     // 32nd notes per quarter.
 	//	iDeltaTime = 0;
 	}
 }
