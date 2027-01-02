@@ -32,6 +32,7 @@
 #include <QFileInfo>
 #include <QTextStream>
 #include <QPainter>
+#include <QRegularExpression>
 
 #include <QApplication>
 
@@ -70,6 +71,35 @@ qtractorOptions *qtractorOptions::getInstance (void)
 }
 
 static QMap<QString, int> g_pluginWeights;
+
+static QString normalizePluginWeightKey ( const QString& sKey )
+{
+	static const QRegularExpression rxClean("[^A-Za-z0-9._-]+");
+	const QStringList& aParts = sKey.split('\t');
+
+	// Safeguard: Already normalized (loaded from QSettings without '\t')
+	if (aParts.size() < 2)
+		return QString(sKey).replace(rxClean, "_");
+
+	QString sName = aParts[0];
+	QString sPath = aParts[1];
+
+	if (!sPath.startsWith('/')) {
+		// If path does not start with '/', it is an LV2 URI -> sanitize URI only
+		return sPath.section(' ', 0, 0).replace(rxClean, "_");
+	} else {
+		// File path: strip /home/<user>/ prefix or leading '/' (/usr/, /lib/, etc.)
+		if (sPath.startsWith("/home/")) {
+			const int iSlash = sPath.indexOf('/', 6); // 3rd slash (after /home/<user>)
+			sPath.remove(0, (iSlash > 6) ? iSlash + 1 : 1);
+		} else {
+			sPath.remove(0, 1);
+		}
+
+		return sName.replace(rxClean, "_") + "--" + sPath.replace(rxClean, "_");
+	}
+}
+
 
 // Constructor.
 qtractorOptions::qtractorOptions (void)
@@ -297,14 +327,15 @@ void qtractorOptions::loadOptions (void)
 	iDummyLv2Hash = m_settings.value("/DummyLv2Hash", 0).toInt();
 	m_settings.endGroup();
 
-	// Plugin list weight options.
+	// Plugin list weight options. (load)
 	g_pluginWeights.clear();
 	m_settings.beginGroup("/PluginsListWeight");
-	const QStringList& keys = m_settings.allKeys();
+	const QStringList& keys = m_settings.childKeys();
 	for (const QString& sKey : keys) {
-		const int iVal = m_settings.value(sKey, 1).toInt();
-		if (iVal != 1)
-			g_pluginWeights.insert(sKey, iVal);
+		bool bOk = false;
+		const int iWeight = m_settings.value(sKey, 1).toInt(&bOk);
+		if (bOk && iWeight != 1)
+			g_pluginWeights.insert(normalizePluginWeightKey(sKey), iWeight);
 	}
 	m_settings.endGroup();
 
@@ -833,13 +864,11 @@ void qtractorOptions::saveOptions (void)
 	m_settings.setValue("/ServerPort", iOscServerPort);
 	m_settings.endGroup();
 
-	// Plugin list weight options.
+	// Plugin list weight options. (save)
 	m_settings.beginGroup("/PluginsListWeight");
 	m_settings.remove("");
 	for (auto it = g_pluginWeights.constBegin(); it != g_pluginWeights.constEnd(); ++it) {
-		QString sKey = it.key();
-		sKey.replace("://", ":");
-		m_settings.setValue(sKey, it.value());
+		m_settings.setValue(normalizePluginWeightKey(it.key()), it.value());
 	}
 	m_settings.endGroup();
 
@@ -1524,13 +1553,6 @@ void qtractorOptions::saveOscActions ( QObject *pObject )
 
 //---------------------------------------------------------------------------
 // Plugin weight persistence helper methods.
-
-static QString normalizePluginWeightKey ( QString sKey )
-{
-	sKey.replace("://", ":");
-	return sKey;
-}
-
 
 int qtractorOptions::pluginWeight ( const QString& sKey ) const
 {
